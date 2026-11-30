@@ -1,44 +1,24 @@
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-  src: url('/fonts/archivo-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: 'Archivo';
-  font-style: normal;
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-  src: url('/fonts/archivo-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 :root {
-  --ink: #0E2B3B;      /* text, mörka sektioner, huvudknapp */
-  --ink-2: #173B4E;    /* rader i mörka sektioner */
-  --paper: #EEF3F2;    /* sidbakgrund */
-  --grout: #CBD9D6;    /* fog: bakgrund bakom kakelrutor */
-  --white: #FFFFFF;
-  --sun: #FFC933;      /* enda starka accent: knappar, RUT, hover, betygskakel */
-  --mint: #C4E6DA;
-  --water: #9CCBE4;
-  --pale: #E1ECE9;
-  --text-2: #354C56;   /* löptext sekundär */
-  --text-3: #3B525C;   /* småtext */
-  --on-dark-2: #D3E3E0;
-  --on-dark-3: #BFD2CE;
-  --r-tile: 6px;
-  --r-box: 12px;
-  --r-logo: 8px;
-  --gap-tile: 6px;
+  --ink: #12322B;       /* text, mörka sektioner, primärknapp, RUT-tagg */
+  --ink-2: #1C4238;     /* rader och kakel i mörka sektioner, linjer på mörk botten */
+  --paper: #F4F6F0;     /* sidbakgrund */
+  --grout: #D9E2DA;     /* fog: bakgrund bakom kakelväggen */
+  --white: #FFFFFF;     /* kort, firmakort, FAQ-rader */
+  --sun: #FFD23F;       /* enda starka accent: sökknapp, betygsbricka, vald filterknapp, hover */
+  --mint: #BFE5D2;
+  --water: #B8DDF0;
+  --pale: #E6EEE7;      /* taggar, linjer i vita kort, ljusa kakel */
+  --text-2: #3E5650;    /* sekundär text, ingress, adresser */
+  --on-dark: #CFE0D8;   /* sekundär text på mörk botten */
+
+  --r-pill: 999px;      /* knappar, taggar, filter, sökfält, tjänstepiller */
+  --r-tile: 14px;       /* stadskakel, rader, FAQ, betygsbricka 12px */
+  --r-card: 18px;       /* firmakort, statistikkakel, faktakakel, steg-kort */
+  --r-hero: 22px;       /* profilhuvudets kort, kakelväggens behållare */
+  --r-section: 32px;    /* övre hörn på mörka sektioner */
+  --gap: 8px;
   --maxw: 1280px;
   --gutter: clamp(16px, 4vw, 32px);
-  --font-archivo: 'Archivo', system-ui, -apple-system, sans-serif;
 }
 
 *, *::before, *::after {
@@ -55,12 +35,15 @@ body {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-stretch: 100%;
+  font-family: var(--font-familjen), system-ui, -apple-system, sans-serif;
   font-weight: 400;
-  font-size: 18px;
+  font-size: 17.5px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+
+strong, b {
+  font-weight: 600;
 }
 
 a {
@@ -68,54 +51,95 @@ a {
   text-decoration: none;
 }
 
-a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
-.on-dark a:focus-visible, .on-dark button:focus-visible, .on-dark input:focus-visible, .on-dark summary:focus-visible {
+.on-dark a:focus-visible,
+.on-dark button:focus-visible,
+.on-dark input:focus-visible,
+.on-dark summary:focus-visible,
+.on-dark [tabindex]:focus-visible {
   outline-color: var(--sun);
 }
 
-.d {
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-stretch: 70%;
-  font-weight: 800;
-  letter-spacing: -0.012em;
-}
-
-.w {
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-stretch: 112%;
-  font-weight: 450;
-}
-
-.nav-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  text-decoration-thickness: 2px;
-}
-
-.crumbs a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* Kakelboxar och behållare */
+/* Container & sektioner */
 .container {
   max-width: var(--maxw);
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
 
-.grout-box, .wallbox {
-  background: var(--grout);
-  padding: 6px;
-  border-radius: var(--r-box);
+.section-pad {
+  padding-top: 104px;
+  padding-bottom: 104px;
 }
 
-.tile-bevel {
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), inset 0 -3px 0 rgba(14, 43, 59, 0.09);
+.dark-section {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: var(--r-section) var(--r-section) 0 0;
+  padding: 104px 0;
+}
+
+.lead {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* Typografisk skala */
+.h1-home {
+  margin: 0;
+  font-size: clamp(54px, 7vw, 104px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+}
+
+.h1-city {
+  margin: 0;
+  font-size: clamp(58px, 7.4vw, 112px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.94;
+}
+
+.h1-profile {
+  margin: 0;
+  font-size: clamp(54px, 6.6vw, 100px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.94;
+}
+
+.h2-section {
+  margin: 0;
+  font-size: clamp(40px, 4.6vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.h2-split {
+  margin: 0;
+  font-size: clamp(36px, 3.8vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.h2-filter {
+  margin: 0;
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
 }
 
 /* Knappar */
@@ -123,603 +147,615 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
+  gap: 8px;
   height: 56px;
-  padding: 0 24px;
-  border: 2px solid var(--ink);
-  border-radius: var(--r-tile);
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-stretch: 112%;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink);
-  background: transparent;
+  min-height: 44px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: var(--r-pill);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.btn--sm {
+  height: 46px;
+  padding: 0 20px;
+  font-size: 15px;
 }
 
 .btn--primary {
   background: var(--ink);
   color: var(--white);
-  border-color: var(--ink);
+  box-shadow: none;
+}
+
+.btn--secondary {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
 }
 
 .btn--sun {
   background: var(--sun);
   color: var(--ink);
-  border-color: var(--sun);
+  box-shadow: none;
 }
 
 .btn:hover {
   background: var(--sun);
-  border-color: var(--sun);
   color: var(--ink);
-}
-
-.btn--primary:hover {
-  background: var(--sun);
-  border-color: var(--sun);
-  color: var(--ink);
+  box-shadow: none;
 }
 
 .btn--sun:hover {
   background: var(--ink);
-  border-color: var(--ink);
   color: var(--white);
+  box-shadow: none;
 }
 
 /* Taggar */
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
-  border-radius: 4px;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
   background: var(--pale);
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-stretch: 112%;
-  font-weight: 450;
-  font-size: 12.5px;
-  line-height: 1.4;
   color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .tag--rut {
-  background: var(--sun);
+  background: var(--ink);
+  color: var(--white);
   font-weight: 700;
 }
 
-/* Betygsrutor (Pips) */
+/* Filterknappar (FilterPill) */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 18px;
+  border-radius: var(--r-pill);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.filter-pill--active {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.filter-pill-count {
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.filter-pill:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* Betygsbricka (RatingBadge) */
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sun);
+  color: var(--ink);
+  border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  flex: none;
+}
+
+.rating-badge--card {
+  width: 68px;
+  height: 52px;
+  font-size: 26px;
+}
+
+.rating-badge--row {
+  width: 72px;
+  height: 56px;
+  font-size: 28px;
+}
+
+.rating-badge--small {
+  width: 64px;
+  height: 48px;
+  font-size: 24px;
+}
+
+/* Betygsrutor (Pips – bara i firmaprofilens betygskakel) */
 .pips {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .pip {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--ink);
   display: inline-block;
-  width: 16px;
-  height: 16px;
-  border-radius: 3px;
-  background: var(--sun);
-  box-shadow: inset 0 0 0 2px var(--ink);
-  transition: background-color 0.15s;
 }
 
 .pip--empty {
-  background: transparent;
-  box-shadow: inset 0 0 0 2px var(--grout);
+  background: rgba(18, 50, 43, 0.2);
 }
 
-.on-dark .pip {
-  box-shadow: none;
+/* Brödsmula */
+.crumbs {
+  margin: 0 0 32px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--text-2);
 }
 
-.on-dark .pip--empty {
-  background: rgba(255, 255, 255, 0.15);
-  box-shadow: none;
+.crumbs a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.score .pip {
-  width: 24px;
-  height: 24px;
-  border-radius: 4px;
-  background: var(--ink);
-  box-shadow: none;
-}
-
-.score .pip--empty {
-  width: 24px;
-  height: 24px;
-  border-radius: 4px;
-  background: rgba(14, 43, 59, 0.2);
-  box-shadow: none;
+.crumbs a:hover {
+  color: var(--ink);
 }
 
 /* Accordion (FAQ) */
 .accordion {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  background: var(--grout);
-  padding: 6px;
-  border-radius: var(--r-box);
+  gap: var(--gap);
 }
 
 .accordion-item {
   background: var(--white);
   border-radius: var(--r-tile);
-  overflow: hidden;
+  padding: 22px 26px;
 }
 
 .accordion-summary {
   list-style: none;
   cursor: pointer;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 22px 28px;
-}
-
-.accordion-summary span {
-  min-width: 0;
+  align-items: center;
+  gap: 20px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--ink);
 }
 
 .accordion-summary::-webkit-details-marker {
   display: none;
 }
 
-.accordion-summary .plus {
+.accordion-plus {
   flex: none;
-  transition: transform 0.15s ease;
+  transition: transform 150ms ease;
 }
 
-details[open] .accordion-summary .plus {
+.accordion-item[open] .accordion-plus {
   transform: rotate(45deg);
 }
 
 .accordion-content {
-  margin: 0;
-  padding: 0 28px 24px;
-  max-width: 60ch;
-  font-size: 17px;
+  margin: 14px 0 0;
+  font-size: 17.5px;
+  line-height: 1.55;
   color: var(--text-2);
+  max-width: 65ch;
+}
+
+/* Stadskakel (Tile) */
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--ink);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.tile--wall {
+  border-radius: var(--r-tile);
+  box-shadow: inset 0 -4px 0 rgba(18, 50, 43, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.tile--city {
+  border-radius: var(--r-card);
+  padding: 22px 24px;
+  min-height: 112px;
+}
+
+.tile--sun { background: var(--sun); }
+.tile--mint { background: var(--mint); }
+.tile--water { background: var(--water); }
+.tile--white { background: var(--white); }
+.tile--pale { background: var(--pale); }
+
+a.tile:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+a.tile:hover .tile-sub {
+  color: var(--on-dark);
+}
+
+.tile-city-name {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.tile-sub {
+  font-size: 14.5px;
+  color: var(--text-2);
+  margin-top: 8px;
 }
 
 /* FirmLogo */
-.firm-logo-wrap {
-  width: 104px;
-  height: 104px;
-  box-sizing: border-box;
-  padding: 8px;
-  border-radius: var(--r-logo);
-  overflow: hidden;
+.firm-logo {
+  flex: none;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--r-tile);
   background: var(--white);
-  box-shadow: inset 0 0 0 2px var(--grout);
+  box-shadow: inset 0 0 0 2px var(--pale);
+  padding: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: none;
+  overflow: hidden;
+}
+
+.firm-logo--profile {
+  width: 88px;
+  height: 88px;
+  border-radius: var(--r-card);
+}
+
+.firm-logo--fallback {
+  box-shadow: none;
+  padding: 0;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 38px;
+  line-height: 1;
+}
+
+.firm-logo--profile.firm-logo--fallback {
+  font-size: 42px;
 }
 
 .firm-logo-img {
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  display: block;
 }
 
-.firm-logo-fallback {
-  width: 100%;
-  height: 100%;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-stretch: 62%;
-  font-weight: 800;
-  font-size: 60px;
-  line-height: 1;
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), inset 0 -3px 0 rgba(14, 43, 59, 0.09);
-}
-
-@media (max-width: 860px) {
-  .firm-logo-wrap {
-    width: 72px;
-    height: 72px;
-    padding: 6px;
-  }
-  .firm-logo-fallback {
-    font-size: 42px;
-  }
-}
-
-/* Stadssida & Firmalistor */
-.hero2 {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: 64px;
-  align-items: end;
-}
-
-.stats {
+/* Firmakort (CompanyCard) */
+.firm-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  padding: 6px;
-  background: var(--grout);
-  border-radius: var(--r-box);
+  gap: var(--gap);
 }
 
-.stat {
-  box-sizing: border-box;
-  min-width: 0;
-  border-radius: var(--r-tile);
-  padding: 18px 22px;
+.firm-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), inset 0 -3px 0 rgba(14, 43, 59, 0.09);
-}
-
-.stat--wide {
-  grid-column: 1 / -1;
-}
-
-.stat-num {
-  font-size: clamp(88px, 10vw, 150px);
-  line-height: 0.82;
-}
-
-.stat-label {
-  font-size: 14px;
-  line-height: 1.3;
-}
-
-.chips {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 8px;
-}
-
-.chip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  box-sizing: border-box;
-  min-height: 56px;
-  padding: 14px 18px;
+  gap: 16px;
   background: var(--white);
-  border-radius: var(--r-tile);
-  color: var(--ink);
-  text-decoration: none;
-  transition: background-color 0.15s, color 0.15s;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), inset 0 -3px 0 rgba(14, 43, 59, 0.09);
+  border-radius: var(--r-card);
+  padding: 24px;
+  transition: box-shadow 150ms ease;
 }
 
-.chip:hover {
-  background: var(--ink);
-  color: var(--white);
-}
-
-.chip--on {
-  background: var(--sun);
-  color: var(--ink);
-}
-
-.chip-name {
-  font-size: clamp(20px, 2.2vw, 26px);
-  line-height: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.chip-count {
-  font-size: 14px;
-  font-weight: 600;
-  flex-shrink: 0;
-  opacity: 0.85;
-}
-
-.firm {
-  position: relative;
-  display: grid;
-  grid-template-columns: 104px minmax(0, 1fr) auto;
-  gap: 28px;
-  align-items: center;
-  padding: 20px 28px 20px 20px;
-  background: var(--white);
-  border-radius: var(--r-tile);
-  transition: box-shadow 0.15s;
-}
-
-.firm:hover {
+.firm-card:hover {
   box-shadow: inset 0 0 0 3px var(--ink);
 }
 
-.firm-name a::after {
+.firm-card-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+}
+
+.firm-card-info {
+  min-width: 0;
+}
+
+.firm-card-name {
+  margin: 0 0 4px;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  overflow-wrap: break-word;
+}
+
+.firm-card-link::after {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: var(--r-card);
 }
 
-.firm-tags {
-  list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
+.firm-card-address {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.firm-card-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.firm-card-reviews {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.firm-card-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.firm-aside {
+.firm-card-actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   gap: 10px;
-}
-
-.call {
   position: relative;
-  z-index: 1;
-  padding: 10px 16px;
-  border: 2px solid var(--ink);
-  border-radius: var(--r-tile);
-  font-size: 14px;
-  font-weight: 650;
-  color: var(--ink);
-  transition: background-color 0.15s, color 0.15s;
+  z-index: 2;
 }
 
-.call:hover {
-  background: var(--ink);
-  color: var(--white);
-}
-
-.cities {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  padding: 6px;
-  background: var(--grout);
-  border-radius: var(--r-box);
-}
-
-.city {
+/* Klickbara mörka rader ("Högst betyg" & "Fler firmor") */
+.dark-row {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: space-between;
   gap: 20px;
-  min-height: 128px;
-  box-sizing: border-box;
-  padding: 16px 18px;
+  padding: 20px 24px;
+  background: var(--ink-2);
   border-radius: var(--r-tile);
-  color: var(--ink);
-  transition: background-color 0.15s, color 0.15s;
+  color: var(--white);
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
-.city:hover {
-  background: var(--ink) !important;
-  color: var(--white) !important;
+.dark-row-name {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 
-/* Firmaprofil */
-.profile {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 64px;
-  align-items: start;
+.dark-row-sub {
+  font-size: 15px;
+  color: var(--on-dark);
+  margin-top: 4px;
 }
 
-.cta {
+.dark-row-right {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 16px;
+  flex: none;
 }
 
-.facts {
+.dark-row-reviews {
+  font-size: 14.5px;
+  color: var(--on-dark);
+  white-space: nowrap;
+}
+
+.dark-row:hover {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.dark-row:hover .dark-row-sub,
+.dark-row:hover .dark-row-reviews {
+  color: var(--ink);
+}
+
+.dark-row:hover .rating-badge {
+  background: var(--ink);
+  color: var(--sun);
+}
+
+/* Stadsrutnät (4 kolumner -> 2 under 760px) */
+.city-grid-4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  padding: 6px;
-  background: var(--grout);
-  border-radius: var(--r-box);
+  gap: var(--gap);
 }
 
-.fact {
-  box-sizing: border-box;
-  min-width: 0;
-  min-height: 170px;
-  padding: 20px 22px;
-  border-radius: var(--r-tile);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), inset 0 -3px 0 rgba(14, 43, 59, 0.09);
-}
-
-.fact-num {
-  font-size: clamp(52px, 5.6vw, 84px);
-  line-height: 0.85;
-}
-
-.about {
+/* Tvåkolumnslayout för FAQ / Om / Företagsuppgifter */
+.split-layout {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  gap: 64px;
+  gap: 56px;
   align-items: start;
 }
 
-.svtiles {
+/* Stadssida hero */
+.city-hero {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  padding: 6px;
-  background: var(--grout);
-  border-radius: var(--r-box);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: 56px;
+  align-items: end;
 }
 
-.svtile {
-  box-sizing: border-box;
-  min-width: 0;
-  min-height: 150px;
-  padding: 18px 20px;
-  border-radius: var(--r-tile);
+.city-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.stat-tile {
+  aspect-ratio: 1;
+  border-radius: var(--r-card);
+  padding: 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), inset 0 -3px 0 rgba(14, 43, 59, 0.09);
 }
 
-.svtile--2 {
-  grid-column: span 2;
+.stat-tile-label {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
-.kv {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 24px;
-  align-items: baseline;
-  padding: 18px 28px;
-  background: var(--white);
-  border-radius: var(--r-tile);
+.stat-tile-num {
+  font-size: clamp(64px, 6.4vw, 96px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
 }
 
-.big-call {
-  display: inline-block;
-  font-size: clamp(56px, 9vw, 136px);
-  line-height: 0.85;
-  letter-spacing: -0.02em;
-  color: var(--white);
-  transition: color 0.15s;
-}
-
-.big-call:hover {
-  color: var(--sun);
-}
-
-.more {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto auto;
-  gap: 24px;
-  align-items: center;
-  padding: 20px 28px;
-  background: var(--white);
-  border-radius: var(--r-tile);
-  color: var(--ink);
-  transition: background-color 0.15s;
-}
-
-.more:hover {
-  background: var(--sun);
-}
-
-.more:hover .pip {
-  background: var(--ink);
-}
-
-.blog-row-link:hover {
-  background: var(--sun) !important;
-}
-
-.contact-links a:hover {
-  color: var(--sun);
-}
-
-/* Responsiva regler (placerade sist så att de alltid överrider grundstilarna) */
-@media (max-width: 1180px) {
-  .hero2 {
+/* Responsiva brytpunkter */
+@media (max-width: 1100px) {
+  .city-hero {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+    gap: 32px;
   }
-  .profile {
+
+  .firm-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+  }
+
+  .split-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
 }
 
-@media (max-width: 860px) {
-  .firm {
-    grid-template-columns: 72px minmax(0, 1fr);
-    gap: 16px;
-    padding: 16px;
+@media (max-width: 760px) {
+  .section-pad {
+    padding-top: 64px;
+    padding-bottom: 64px;
   }
-  .firm-aside {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
+
+  .dark-section {
+    padding: 64px 0;
   }
-  .cities {
+
+  .city-grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .about {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-  .svtiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .kv {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-  }
-  .more {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px 16px;
-  }
-}
 
-@media (max-width: 600px) {
-  .chips {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
+  .city-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .chip {
-    padding: 12px 14px;
-    min-height: 52px;
-    gap: 8px;
+
+  .stat-tile {
+    padding: 14px;
   }
-  .chip-name {
-    font-size: clamp(15px, 4.2vw, 22px);
+
+  .stat-tile-label {
+    font-size: 13px;
   }
+
+  .stat-tile-num {
+    font-size: clamp(36px, 11vw, 56px);
+  }
+
+  .firm-logo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .firm-logo--fallback {
+    font-size: 30px;
+  }
+
+  .firm-card {
+    padding: 18px;
+  }
+
+  .firm-card-top {
+    gap: 12px;
+  }
+
+  .accordion-item {
+    padding: 18px 20px;
+  }
+
   .accordion-summary {
+    font-size: 19px;
+  }
+
+  .tile--city {
+    padding: 18px;
+    min-height: 96px;
+  }
+
+  .tile-city-name {
+    font-size: 24px;
+  }
+
+  .dark-row {
     padding: 16px 18px;
     gap: 12px;
   }
-  .accordion-content {
-    padding: 0 18px 18px;
+
+  .dark-row-reviews {
+    display: none;
   }
-  .cities {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .facts {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svtiles {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svtile--2 {
-    grid-column: span 1;
-  }
-  .score {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+}
+
+/* Respektera prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

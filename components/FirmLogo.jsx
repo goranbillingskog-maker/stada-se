@@ -7,42 +7,41 @@ const COLOR_BG_MAP = {
 
 export default function FirmLogo({
   company,
-  size = 104,
-  mobileSize = 72,
+  variant = "list", // "list" (80x80, r-tile) | "profile" (88x88, r-card)
   className = "",
   style = {},
 }) {
   const { validLogo, fallbackLetter, fallbackColor, name } = company || {};
   const letter = fallbackLetter || (name ? name.trim()[0].toUpperCase() : "S");
   const bg = COLOR_BG_MAP[fallbackColor] || "var(--mint)";
+  const isProfile = variant === "profile";
+  const pxSize = isProfile ? 88 : 80;
 
-  return (
-    <div
-      className={`firm-logo-wrap ${className}`.trim()}
-      style={{
-        ...style,
-      }}
-    >
-      {validLogo ? (
+  if (validLogo) {
+    return (
+      <div
+        className={`firm-logo ${isProfile ? "firm-logo--profile" : ""} ${className}`.trim()}
+        style={style}
+      >
         <img
           src={validLogo}
           alt={`Logotyp för ${name || "företaget"}`}
-          width={size}
-          height={size}
+          width={pxSize}
+          height={pxSize}
           className="firm-logo-img"
           loading="lazy"
         />
-      ) : (
-        <div
-          className="firm-logo-fallback d"
-          style={{
-            background: bg,
-          }}
-          aria-hidden="true"
-        >
-          {letter}
-        </div>
-      )}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`firm-logo firm-logo--fallback ${isProfile ? "firm-logo--profile" : ""} ${className}`.trim()}
+      style={{ background: bg, ...style }}
+      aria-hidden="true"
+    >
+      {letter}
     </div>
   );
 }

@@ -1,7 +1,14 @@
+import { Familjen_Grotesk } from "next/font/google";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import "./globals.css";
 import { SITE_URL, SITE_NAME } from "../lib/data.js";
+
+const familjen = Familjen_Grotesk({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-familjen",
+});
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -23,7 +30,7 @@ const domainLockScript = `(function(){try{var h=window.location.hostname;if(h===
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="sv">
+    <html lang="sv" className={familjen.variable}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />

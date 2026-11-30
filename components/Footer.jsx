@@ -19,30 +19,24 @@ export default function Footer() {
       className="on-dark"
       style={{
         background: "var(--ink)",
-        color: "var(--white)",
-        padding: "80px 0 40px",
-        borderTop: "1px solid var(--ink-2)",
+        color: "var(--on-dark)",
+        fontSize: "15px",
+        padding: "72px 0 40px",
       }}
     >
-      <div
-        style={{
-          maxWidth: "var(--maxw)",
-          margin: "0 auto",
-          padding: "0 var(--gutter)",
-        }}
-      >
+      <div className="container">
         <div className="foot-grid">
           <div>
-            <div style={{ marginBottom: "20px" }}>
-              <Logo onDark={true} size="large" />
+            <div style={{ marginBottom: "18px" }}>
+              <Logo onDark={true} />
             </div>
             <p
               style={{
                 margin: 0,
-                maxWidth: "40ch",
-                fontSize: "16px",
+                maxWidth: "38ch",
+                fontSize: "15px",
                 lineHeight: 1.6,
-                color: "var(--on-dark-2)",
+                color: "var(--on-dark)",
               }}
             >
               Sveriges katalog över städfirmor. Vi samlar omdömen, tjänster och
@@ -52,27 +46,16 @@ export default function Footer() {
 
           <div>
             <h3
-              className="d"
               style={{
-                margin: "0 0 16px",
-                fontSize: "28px",
-                lineHeight: 1,
+                margin: "0 0 14px",
+                fontSize: "16px",
+                fontWeight: 600,
+                color: "var(--white)",
               }}
             >
               Tjänster
             </h3>
-            <ul
-              style={{
-                margin: 0,
-                padding: 0,
-                listStyle: "none",
-                display: "flex",
-                flexDirection: "column",
-                gap: "10px",
-                fontSize: "16px",
-                color: "var(--on-dark-2)",
-              }}
-            >
+            <ul className="foot-list">
               {SERVICES.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/tjanster/${s.slug}/`}>{s.name}</Link>
@@ -83,27 +66,16 @@ export default function Footer() {
 
           <div>
             <h3
-              className="d"
               style={{
-                margin: "0 0 16px",
-                fontSize: "28px",
-                lineHeight: 1,
-              }}
-            >
-              Städfirmor per stad
-            </h3>
-            <ul
-              style={{
-                margin: 0,
-                padding: 0,
-                listStyle: "none",
-                display: "grid",
-                gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-                gap: "10px 24px",
+                margin: "0 0 14px",
                 fontSize: "16px",
-                color: "var(--on-dark-2)",
+                fontWeight: 600,
+                color: "var(--white)",
               }}
             >
+              Städer
+            </h3>
+            <ul className="foot-cities">
               {FEATURED_CITIES.map((c) => (
                 <li key={c.slug}>
                   <Link href={`/${c.slug}/`}>{c.name}</Link>
@@ -113,7 +85,7 @@ export default function Footer() {
                 <Link
                   href="/#stader"
                   style={{
-                    fontWeight: 700,
+                    fontWeight: 600,
                     color: "var(--sun)",
                   }}
                 >
@@ -124,19 +96,27 @@ export default function Footer() {
           </div>
         </div>
 
-        <p
+        <div
           style={{
-            margin: "64px 0 0",
-            maxWidth: "90ch",
-            fontSize: "14px",
-            lineHeight: 1.55,
-            color: "var(--on-dark-3)",
+            marginTop: "56px",
+            paddingTop: "24px",
+            borderTop: "1px solid var(--ink-2)",
           }}
         >
-          © 2026 Städtorget. Uppgifterna kommer från offentliga källor och
-          företagens egna webbplatser och kan innehålla fel. Städtorget är en
-          oberoende katalog och har inget samröre med de listade företagen.
-        </p>
+          <p
+            style={{
+              margin: 0,
+              maxWidth: "90ch",
+              fontSize: "13.5px",
+              lineHeight: 1.55,
+              color: "var(--on-dark)",
+            }}
+          >
+            © 2026 Städtorget. Uppgifterna kommer från offentliga källor och
+            företagens egna webbplatser och kan innehålla fel. Städtorget är en
+            oberoende katalog och har inget samröre med de listade företagen.
+          </p>
+        </div>
       </div>
 
       <style>{`
@@ -145,14 +125,31 @@ export default function Footer() {
           grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
           gap: 48px;
         }
+        .foot-list {
+          margin: 0;
+          padding: 0;
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .foot-cities {
+          margin: 0;
+          padding: 0;
+          list-style: none;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px 24px;
+        }
         .foot-grid a:hover {
+          color: var(--white);
           text-decoration: underline;
           text-underline-offset: 4px;
         }
-        @media (max-width: 860px) {
+        @media (max-width: 760px) {
           .foot-grid {
             grid-template-columns: minmax(0, 1fr);
-            gap: 40px;
+            gap: 36px;
           }
         }
       `}</style>

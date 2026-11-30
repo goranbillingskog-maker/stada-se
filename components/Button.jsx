@@ -4,6 +4,7 @@ export default function Button({
   children,
   href,
   variant = "secondary", // "primary" | "secondary" | "sun"
+  size = "default",      // "default" (56px) | "sm" (46px)
   type = "button",
   onClick,
   style = {},
@@ -15,11 +16,23 @@ export default function Button({
       ? "btn--primary"
       : variant === "sun"
       ? "btn--sun"
-      : "";
-
-  const combinedClass = `btn ${variantClass} ${className}`.trim();
+      : "btn--secondary";
+  const sizeClass = size === "sm" ? "btn--sm" : "";
+  const combinedClass = `btn ${variantClass} ${sizeClass} ${className}`.trim();
 
   if (href) {
+    const isExternal =
+      href.startsWith("http://") ||
+      href.startsWith("https://") ||
+      href.startsWith("tel:") ||
+      href.startsWith("mailto:");
+    if (isExternal) {
+      return (
+        <a href={href} className={combinedClass} style={style} {...props}>
+          {children}
+        </a>
+      );
+    }
     return (
       <Link href={href} className={combinedClass} style={style} {...props}>
         {children}
