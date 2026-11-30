@@ -11,8 +11,17 @@ import {
 import { SERVICES, companiesForService } from "../../lib/services.js";
 import CompanyCard from "../../components/CompanyCard.jsx";
 import Breadcrumbs from "../../components/Breadcrumbs.jsx";
-import Accordion from "../../components/Accordion.jsx";
+import FilterPill from "../../components/FilterPill.jsx";
+import Tile from "../../components/Tile.jsx";
 import { JsonLd } from "../../components/Ui.jsx";
+import {
+  CityPriceSection,
+  CityRutBox,
+  CitySelectionNote,
+  CityDistrictsSection,
+  CityFaqSection,
+  StockholmMainDistrictsGrid,
+} from "../../components/CityContentBlocks.jsx";
 import cityContent from "../../data/city_content.json";
 
 export const dynamicParams = false;
@@ -21,15 +30,7 @@ export function generateStaticParams() {
   return getCities().map((c) => ({ city: c.slug }));
 }
 
-const OTHER_CITY_COLORS = [
-  "#FFC933", // sun
-  "#C4E6DA", // mint
-  "#9CCBE4", // water
-  "#E1ECE9", // pale
-  "#E1ECE9", // pale
-  "#9CCBE4", // water
-  "#C4E6DA", // mint
-];
+const OTHER_CITY_COLORS = ["mint", "water", "pale"];
 
 export async function generateMetadata({ params }) {
   const { city } = await params;
@@ -98,15 +99,6 @@ export default async function CityPage({ params }) {
 
   const prep = placePreposition(cityInfo.slug);
 
-  const introText = custom
-    ? replacePlaceholders(custom.introtext)
-    : `Här hittar du ${companies.length} städfirmor ${prep} ${cityInfo.name}${
-        cityInfo.avgRating
-          ? `, med ett genomsnittligt Google-betyg på ${String(cityInfo.avgRating).replace(".", ",")} av 5`
-          : ""
-      }. 24 av firmorna erbjuder RUT-avdrag, som halverar arbetskostnaden för dig som privatperson. Jämför betyg och tjänster och kontakta firmorna direkt, helt gratis.`;
-
-  // Live intro fallback matching the live text:
   const liveIntroText = custom
     ? replacePlaceholders(custom.introtext)
     : `Här hittar du ${companies.length} städfirmor ${prep} ${cityInfo.name}${
@@ -187,191 +179,176 @@ export default async function CityPage({ params }) {
     .sort((a, b) => b.count - a.count)
     .slice(0, 7);
 
+  const stockholmMainDistricts = isStockholmMain
+    ? STOCKHOLM_DISTRICTS.map((d) => ({
+        ...d,
+        prep: placePreposition(d.slug),
+        count: getCompaniesByCity(d.slug).length,
+      }))
+    : [];
+
   return (
     <>
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
       {faqJsonLd && <JsonLd data={faqJsonLd} />}
 
-      <section style={{ maxWidth: 1280, margin: "0 auto", padding: "8px clamp(16px, 4vw, 32px) 80px" }}>
+      {/* 1. BRÖDSMULA & HERO */}
+      <section className="container" style={{ paddingTop: "8px", paddingBottom: "72px" }}>
         <Breadcrumbs items={breadcrumbItems} />
-        <div className="hero2">
+
+        <div className="city-hero">
           <div>
-            <h1 className="d" style={{ margin: "0 0 32px", fontSize: "clamp(64px, 8.6vw, 128px)", lineHeight: 0.86, letterSpacing: "-0.02em" }}>
-              <span style={{ display: "block" }}>Städfirmor</span>
-              <span style={{ display: "block" }}>{prep} {cityInfo.name}</span>
+            <h1 className="h1-city" style={{ marginBottom: "24px" }}>
+              Städfirmor {prep} {cityInfo.name}
             </h1>
-            <p style={{ margin: 0, maxWidth: "52ch", fontSize: "19px", color: "var(--text-2)" }}>
+            <p className="lead" style={{ margin: 0, maxWidth: "52ch" }}>
               {liveIntroText}
             </p>
           </div>
-          <div className="stats">
-            <div className="stat stat--wide" style={{ background: "var(--sun)" }}>
-              <span className="stat-num d">{companies.length}</span>
-              <span className="stat-label w">städfirmor {prep} {cityInfo.name}</span>
+
+          <div className="city-stats">
+            <div className="stat-tile" style={{ background: "var(--sun)" }}>
+              <span className="stat-tile-label">Städfirmor</span>
+              <span className="stat-tile-num">{companies.length}</span>
             </div>
+
             {avg ? (
-              <div className="stat" style={{ background: "var(--mint)" }}>
-                <span className="stat-num d">{avg}</span>
-                <span className="stat-label w">i snittbetyg på Google, av 5</span>
+              <div className="stat-tile" style={{ background: "var(--mint)" }}>
+                <span className="stat-tile-label">Snittbetyg på Google</span>
+                <span className="stat-tile-num">{avg}</span>
               </div>
             ) : null}
-            <div className={`stat ${avg ? "" : "stat--wide"}`.trim()} style={{ background: "var(--water)" }}>
-              <span className="stat-num d">{withRut}</span>
-              <span className="stat-label w">firmor med RUT-avdrag</span>
+
+            <div className="stat-tile" style={{ background: "var(--water)" }}>
+              <span className="stat-tile-label">Med RUT-avdrag</span>
+              <span className="stat-tile-num">{withRut}</span>
             </div>
           </div>
         </div>
       </section>
 
+      {/* 2. TJÄNSTEFILTER */}
       {serviceChips.length > 0 && (
-        <section style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px) 56px" }}>
-          <h2 className="d" style={{ margin: "0 0 24px", fontSize: "clamp(40px, 4.4vw, 64px)", lineHeight: 0.9, letterSpacing: "-0.015em" }}>
+        <section className="container" style={{ paddingBottom: "48px" }}>
+          <h2 className="h2-filter" style={{ marginBottom: "20px" }}>
             Vad behöver du städat {prep} {cityInfo.name}?
           </h2>
-          <div className="chips">
-            <a className="chip chip--on" href={`/${cityInfo.slug}/`}>
-              <span className="d chip-name">Alla tjänster</span>
-              <span className="w chip-count">{companies.length}</span>
-            </a>
+          <div className="filter-pills">
+            <FilterPill
+              label="Alla tjänster"
+              count={companies.length}
+              href={`/${cityInfo.slug}/`}
+              active
+            />
             {serviceChips.map((s) => (
-              <Link key={s.slug} className="chip" href={`/tjanster/${s.slug}/${cityInfo.slug}/`}>
-                <span className="d chip-name">{s.name}</span>
-                <span className="w chip-count">{s.count}</span>
-              </Link>
+              <FilterPill
+                key={s.slug}
+                label={s.name}
+                count={s.count}
+                href={`/tjanster/${s.slug}/${cityInfo.slug}/`}
+              />
             ))}
           </div>
         </section>
       )}
 
-      <section style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px) 112px" }}>
-        <p className="w" style={{ margin: "0 0 16px", fontSize: 14, color: "var(--text-3)" }}>
+      {/* 3. FIRMALISTAN + EV. INNEHÅLLSBLOCK */}
+      <section className="container" style={{ paddingBottom: "104px" }}>
+        <p style={{ margin: "0 0 16px", fontSize: "15px", color: "var(--text-2)" }}>
           Listan sorteras efter Google-betyg.
         </p>
-        <div style={{ background: "var(--grout)", padding: 6, borderRadius: 12, display: "flex", flexDirection: "column", gap: 6 }}>
+
+        <div className="firm-grid">
           {companies.map((c) => (
             <CompanyCard key={c.slug} company={c} />
           ))}
         </div>
 
-        {custom?.faq && custom.faq.length > 0 && (
-          <div style={{ marginTop: 64, display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 7fr)", gap: 48 }}>
-            <h2 className="d" style={{ margin: 0, fontSize: "clamp(36px, 4vw, 56px)", lineHeight: 0.95, letterSpacing: "-0.015em" }}>
-              Vanliga frågor om städfirmor {prep} {cityInfo.name}
-            </h2>
-            <Accordion items={custom.faq.map((f) => ({ question: f.q, answer: f.a }))} />
-          </div>
-        )}
+        {/* Komponenter för innehållsblock – visas bara när data finns */}
+        <CityPriceSection cityName={cityInfo.name} prep={prep} prices={custom?.priser} />
+
+        <CityRutBox title={custom?.rutTitle} text={custom?.rutText} />
 
         {custom?.faktaruta && (
-          <div style={{ marginTop: 40, background: "var(--mint)", borderRadius: "var(--r-box)", padding: "28px 32px", color: "var(--ink)" }}>
-            <h2 className="d" style={{ margin: "0 0 12px", fontSize: "clamp(28px, 3vw, 36px)" }}>{custom.faktaruta.title}</h2>
-            <p className="w" style={{ margin: 0, fontSize: 16, lineHeight: 1.6 }}>{custom.faktaruta.text}</p>
+          <div
+            style={{
+              marginTop: "56px",
+              background: "var(--sun)",
+              borderRadius: "var(--r-card)",
+              padding: "28px 32px",
+              color: "var(--ink)",
+            }}
+          >
+            <h2 className="h2-filter" style={{ marginBottom: "12px" }}>
+              {custom.faktaruta.title}
+            </h2>
+            <p style={{ margin: 0, maxWidth: "65ch", lineHeight: 1.55 }}>
+              {custom.faktaruta.text}
+            </p>
           </div>
         )}
 
         {isStockholmDistrict && (
-          <div style={{ marginTop: 40, background: "var(--white)", borderRadius: "var(--r-tile)", padding: "24px 28px", border: "1px solid var(--grout)" }}>
-            <h3 className="d" style={{ fontSize: 24, margin: "0 0 10px" }}>
-              Städfirmor i hela Stockholm
-            </h3>
-            <p className="w" style={{ margin: "0 0 14px", fontSize: 15, color: "var(--text-2)" }}>
-              Behöver du städhjälp i andra delar av länet? Se{" "}
-              <Link href="/stockholm/" style={{ textDecoration: "underline", fontWeight: 600 }}>alla städfirmor i Stockholm</Link> eller utforska närliggande stadsdelar:
-            </p>
-            <div className="chips">
-              {STOCKHOLM_DISTRICTS.filter((d) => d.slug !== cityInfo.slug)
-                .slice(0, 6)
-                .map((d) => (
-                  <Link key={d.slug} className="chip" href={`/${d.slug}/`}>
-                    <span className="d" style={{ fontSize: 18 }}>{d.name}</span>
-                  </Link>
-                ))}
-            </div>
-          </div>
+          <CityDistrictsSection
+            title="Städfirmor i hela Stockholm"
+            intro={
+              <>
+                Behöver du städhjälp i andra delar av länet? Se{" "}
+                <Link href="/stockholm/" style={{ textDecoration: "underline", fontWeight: 600 }}>
+                  alla städfirmor i Stockholm
+                </Link>{" "}
+                eller utforska närliggande stadsdelar:
+              </>
+            }
+            districts={STOCKHOLM_DISTRICTS.filter((d) => d.slug !== cityInfo.slug).slice(0, 6)}
+          />
         )}
 
         {isStockholmMain && (
-          <div style={{ margin: "48px 0 32px" }}>
-            <h2 className="d" style={{ fontSize: "clamp(32px, 3.5vw, 48px)", margin: "0 0 12px" }}>
-              Städfirmor i Stockholms stadsdelar och förorter
-            </h2>
-            <p className="w" style={{ fontSize: 16, color: "var(--text-3)", marginBottom: 24 }}>
-              Hitta och jämför lokala städföretag i specifika delar av Stockholm:
-            </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 12 }}>
-              {STOCKHOLM_DISTRICTS.map((d) => {
-                const dCompanies = getCompaniesByCity(d.slug);
-                const dPrep = placePreposition(d.slug);
-                return (
-                  <div
-                    key={d.slug}
-                    style={{
-                      padding: "16px 20px",
-                      background: "var(--white)",
-                      borderRadius: "var(--r-tile)",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 8,
-                      border: "1px solid var(--grout)",
-                    }}
-                  >
-                    <Link
-                      href={`/${d.slug}/`}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        fontWeight: 700,
-                        fontSize: "1.05rem",
-                      }}
-                    >
-                      <span>Städfirmor {dPrep} {d.name}</span>
-                      <span className="w" style={{ fontSize: "0.85rem", color: "var(--text-3)", fontWeight: 400 }}>
-                        {dCompanies.length} st →
-                      </span>
-                    </Link>
-                    <div className="w" style={{ fontSize: "0.85rem", color: "var(--text-3)", display: "flex", flexWrap: "wrap", gap: 8 }}>
-                      <Link href={`/tjanster/flyttstadning/${d.slug}/`} style={{ textDecoration: "underline" }}>
-                        Flyttstädning {dPrep} {d.name}
-                      </Link>
-                      <span>·</span>
-                      <Link href={`/tjanster/hemstadning/${d.slug}/`} style={{ textDecoration: "underline" }}>
-                        Hemstädning {dPrep} {d.name}
-                      </Link>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          <StockholmMainDistrictsGrid districts={stockholmMainDistricts} />
         )}
+
+        <CityFaqSection cityName={cityInfo.name} prep={prep} faq={custom?.faq} />
+
+        <CitySelectionNote text={custom?.urval} lastUpdated={custom?.lastUpdated} />
       </section>
 
-      <section className="on-dark" style={{ background: "var(--ink)", color: "var(--white)", padding: "96px 0" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px)" }}>
-          <h2 className="d" style={{ margin: "0 0 16px", fontSize: "clamp(48px, 6vw, 88px)", lineHeight: 0.9, letterSpacing: "-0.015em" }}>
+      {/* 4. STÄDFIRMOR I ANDRA STÄDER (mörk sektion) */}
+      <section className="dark-section on-dark">
+        <div className="container">
+          <h2 className="h2-section" style={{ marginBottom: "14px" }}>
             Städfirmor i andra städer
           </h2>
-          <p style={{ margin: "0 0 40px", maxWidth: "52ch", color: "var(--on-dark-2)" }}>
+          <p
+            style={{
+              margin: "0 0 36px",
+              maxWidth: "52ch",
+              fontSize: "20px",
+              lineHeight: 1.5,
+              color: "var(--on-dark)",
+            }}
+          >
             Bor du någon annanstans? Välj din stad.
           </p>
-          <div className="cities">
+
+          <div className="city-grid-4">
             {otherCities.map((c, i) => (
-              <Link
+              <Tile
                 key={c.slug}
-                className="city"
                 href={`/${c.slug}/`}
-                style={{ background: OTHER_CITY_COLORS[i % OTHER_CITY_COLORS.length] }}
+                color={OTHER_CITY_COLORS[i % OTHER_CITY_COLORS.length]}
+                variant="city"
               >
-                <span className="d" style={{ fontSize: 40, lineHeight: 0.95 }}>{c.name}</span>
-                <span className="w" style={{ fontSize: 13 }}>{c.count} firmor</span>
-              </Link>
+                <span className="tile-city-name">{c.name}</span>
+                <span className="tile-sub">{c.count} firmor</span>
+              </Tile>
             ))}
-            <Link className="city" href="/#stader" style={{ background: "var(--white)" }}>
-              <span className="d" style={{ fontSize: 40, lineHeight: 0.95 }}>Alla 45 orter</span>
-              <span className="w" style={{ fontSize: 13 }}>Se hela listan</span>
-            </Link>
+
+            <Tile href="/#stader" color="sun" variant="city">
+              <span className="tile-city-name">Alla {allCities.length} orter</span>
+              <span className="tile-sub">Se hela listan</span>
+            </Tile>
           </div>
         </div>
       </section>
