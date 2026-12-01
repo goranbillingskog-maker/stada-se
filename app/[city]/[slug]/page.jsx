@@ -710,6 +710,9 @@ export default async function CompanyPage({ params }) {
           }
           .profile-rating-card {
             padding: 24px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
           }
           .facts-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));

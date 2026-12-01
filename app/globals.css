@@ -892,6 +892,14 @@ a.tile:hover .tile-sub {
   }
 }
 
+@media (max-width: 480px) {
+  .h1-home,
+  .h1-city,
+  .h1-profile {
+    font-size: clamp(38px, 11vw, 54px);
+  }
+}
+
 /* Respektera prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
