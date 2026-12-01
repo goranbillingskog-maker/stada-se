@@ -81,56 +81,58 @@ export default async function ArticlePage({ params }) {
       <JsonLd data={jsonLd} />
 
       <section className="container" style={{ paddingTop: "8px", paddingBottom: "104px" }}>
-        <Breadcrumbs
-          items={[
-            { label: "Hem", href: "/" },
-            { label: "Blogg", href: "/blogg/" },
-            { label: article.title },
-          ]}
-        />
-
-        <article style={{ maxWidth: "68ch" }}>
-          <header style={{ marginBottom: "40px" }}>
-            <h1 className="h1-city" style={{ marginBottom: "20px" }}>
-              {article.title}
-            </h1>
-            <div
-              style={{
-                fontSize: "14.5px",
-                color: "var(--text-2)",
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "12px",
-              }}
-            >
-              <time dateTime={article.publishedAt}>{article.publishedAt}</time>
-              <span aria-hidden="true">·</span>
-              <span>{article.readTime}</span>
-              <span aria-hidden="true">·</span>
-              <span>Av {article.author}</span>
-            </div>
-          </header>
-
-          <div
-            className="article-body"
-            dangerouslySetInnerHTML={{ __html: article.content }}
+        <div style={{ maxWidth: "68ch", margin: "0 auto" }}>
+          <Breadcrumbs
+            items={[
+              { label: "Hem", href: "/" },
+              { label: "Blogg", href: "/blogg/" },
+              { label: article.title },
+            ]}
           />
 
-          <div style={{ marginTop: "56px", paddingTop: "28px", borderTop: "1px solid var(--grout)" }}>
-            <Link
-              href="/blogg/"
-              style={{
-                fontSize: "16px",
-                fontWeight: 600,
-                color: "var(--ink)",
-                textDecoration: "underline",
-                textUnderlineOffset: "4px",
-              }}
-            >
-              Tillbaka till alla artiklar
-            </Link>
-          </div>
-        </article>
+          <article>
+            <header style={{ marginBottom: "40px" }}>
+              <h1 className="h1-city" style={{ marginBottom: "20px" }}>
+                {article.title}
+              </h1>
+              <div
+                style={{
+                  fontSize: "14.5px",
+                  color: "var(--text-2)",
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "12px",
+                }}
+              >
+                <time dateTime={article.publishedAt}>{article.publishedAt}</time>
+                <span aria-hidden="true">·</span>
+                <span>{article.readTime}</span>
+                <span aria-hidden="true">·</span>
+                <span>Av {article.author}</span>
+              </div>
+            </header>
+
+            <div
+              className="article-body"
+              dangerouslySetInnerHTML={{ __html: article.content }}
+            />
+
+            <div style={{ marginTop: "56px", paddingTop: "28px", borderTop: "1px solid var(--grout)" }}>
+              <Link
+                href="/blogg/"
+                style={{
+                  fontSize: "16px",
+                  fontWeight: 600,
+                  color: "var(--ink)",
+                  textDecoration: "underline",
+                  textUnderlineOffset: "4px",
+                }}
+              >
+                Tillbaka till alla artiklar
+              </Link>
+            </div>
+          </article>
+        </div>
       </section>
     </>
   );
