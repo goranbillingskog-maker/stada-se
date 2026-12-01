@@ -46,6 +46,38 @@ function formatRangeDashes(val) {
   return String(val || "").replace(/(\d)\s*-\s*(\d)/g, "$1–$2");
 }
 
+function formatEmployeesFact(employees) {
+  if (!employees) return null;
+  const raw = String(employees).trim();
+  const shortPart = formatRangeDashes(raw.split("(")[0].split(",")[0].trim());
+  const hasParen = raw.includes("(");
+  const isNational = /nationell|rikstäckande|koncern|totalt/i.test(raw);
+  const label = isNational ? "Anställda (totalt i bolaget)" : "Anställda";
+  const value = shortPart.length > 0 && shortPart.length <= 14 ? shortPart : raw.slice(0, 14);
+  return {
+    value,
+    label,
+    isLarge: value.length <= 10,
+  };
+}
+
+function formatRutFact(rutAvdrag) {
+  if (!rutAvdrag || rutAvdrag === "Okänt") return null;
+  const raw = String(rutAvdrag).trim();
+  if (/^ja\b/i.test(raw)) {
+    const has50 = /50\s*%/.test(raw);
+    return {
+      value: "Ja",
+      label: has50 ? "RUT-avdrag, 50 % på fakturan" : "RUT-avdrag",
+      isLarge: true,
+    };
+  }
+  if (/^nej\b/i.test(raw)) {
+    return { value: "Nej", label: "RUT-avdrag", isLarge: true };
+  }
+  return { value: raw.slice(0, 14), label: "RUT-avdrag", isLarge: raw.length <= 10 };
+}
+
 function formatPriceFact(pricingInfo) {
   if (!pricingInfo) return null;
   const text = String(pricingInfo).trim();
@@ -139,27 +171,35 @@ export default async function CompanyPage({ params }) {
     }
   }
 
-  // Faktakakel (visa bara fält som finns)
+  // Faktakakel (visa bara fält som finns, alltid korta värden så inget spiller över)
+  const employeesFact = formatEmployeesFact(c.employees);
   const priceFact = formatPriceFact(c.pricingInfo);
+  const rutFact = formatRutFact(c.rutAvdrag);
   const factTiles = [
     c.foundedYear
       ? { key: "founded", bg: "var(--mint)", value: String(c.foundedYear), label: "Grundat", isLarge: true }
       : null,
-    c.employees
-      ? { key: "employees", bg: "var(--water)", value: formatRangeDashes(c.employees), label: "Anställda", isLarge: String(c.employees).length <= 12 }
+    employeesFact
+      ? { key: "employees", bg: "var(--water)", value: employeesFact.value, label: employeesFact.label, isLarge: employeesFact.isLarge }
       : null,
     priceFact
       ? { key: "price", bg: "var(--white)", value: priceFact.value, label: priceFact.label, isLarge: priceFact.isLarge }
       : null,
-    c.rutAvdrag && c.rutAvdrag !== "Okänt"
-      ? { key: "rut", bg: "var(--pale)", value: c.rutAvdrag, label: "RUT-avdrag", isLarge: true }
+    rutFact
+      ? { key: "rut", bg: "var(--pale)", value: rutFact.value, label: rutFact.label, isLarge: rutFact.isLarge }
       : null,
   ].filter(Boolean);
 
-  // Om firman (behåll befintlig text oförändrad)
-  const aboutParagraphs = c.about
+  // Om firman (behåll befintlig text oförändrad; om ett enda långt stycke -> första meningen som ingress)
+  let aboutParagraphs = c.about
     ? c.about.split("\n\n").map((p) => p.trim()).filter(Boolean)
     : [];
+  if (aboutParagraphs.length === 1 && aboutParagraphs[0].length > 220) {
+    const match = aboutParagraphs[0].match(/^(.+?[.!?])\s+([\s\S]+)$/);
+    if (match && match[1].length >= 40 && match[2].length >= 40) {
+      aboutParagraphs = [match[1], match[2]];
+    }
+  }
   const aboutFirst = aboutParagraphs[0] || "";
   const aboutRest = aboutParagraphs.slice(1);
 
@@ -572,6 +612,9 @@ export default async function CompanyPage({ params }) {
           justify-content: space-between;
           gap: 10px;
           color: var(--ink);
+          min-width: 0;
+          overflow: hidden;
+          overflow-wrap: break-word;
         }
 
         .fact-val {
