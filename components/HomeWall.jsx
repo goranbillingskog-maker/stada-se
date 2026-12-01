@@ -102,6 +102,7 @@ export default function HomeWall({ totalCities = 45 }) {
           grid-template-rows: repeat(6, minmax(0, 1fr));
           gap: var(--gap);
           padding: var(--gap);
+          min-width: 960px;
           aspect-ratio: 8 / 6;
           background: var(--grout);
           border-radius: var(--r-hero);
@@ -210,15 +211,15 @@ export default function HomeWall({ totalCities = 45 }) {
         }
         .wall-tile--s .wall-tile-name {
           font-size: 16px;
-          font-size: 13.5cqw;
+          font-size: max(13px, 13.5cqw);
         }
         .wall-tile--s .wall-tile-num {
           font-size: 36px;
-          font-size: 30cqw;
+          font-size: max(24px, 30cqw);
         }
         .wall-tile--s .wall-tile-meta {
           font-size: 12px;
-          font-size: max(11px, 10cqw);
+          font-size: max(12px, 10cqw);
         }
 
         /* Bred: Alla 45 orter */
@@ -238,12 +239,6 @@ export default function HomeWall({ totalCities = 45 }) {
           font-size: 16px;
           font-size: clamp(13px, 2.2cqw, 18px);
           line-height: 1.3;
-        }
-
-        @media (max-width: 760px) {
-          .wall {
-            min-width: 640px;
-          }
         }
       `}</style>
     </div>

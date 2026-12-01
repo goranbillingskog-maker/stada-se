@@ -64,7 +64,7 @@ export const ARTICLES = [
   },
   {
     slug: "rut-avdrag-stadning-2026",
-    title: "RUT-avdrag för städning 2026 — så mycket får du dra av | Städtorget",
+    title: "RUT-avdrag för städning 2026 — så mycket får du dra av",
     description: "Så fungerar RUT-avdraget för städning 2026: 50% skattereduktion, maxbelopp och vilka städtjänster som omfattas. Jämför städfirmor på Städtorget.",
     publishedAt: "2026-08-23",
     author: "redaktionen på Städtorget",
