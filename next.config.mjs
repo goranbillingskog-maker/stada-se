@@ -21,6 +21,7 @@ const nextConfig = {
       { source: "/stockholm/nytta-ab/", destination: "/taby/nytta-ab/", permanent: true },
       { source: "/boras/ltma-group-ab/", destination: "/boras/boras-stadservice-en-del-av-ltma-group/", permanent: true },
       { source: "/boras/boras-stadservice/", destination: "/boras/boras-stadservice-en-del-av-ltma-group/", permanent: true },
+      { source: "/umea/umea-cleaningcrew-ab/", destination: "/umea/umea-cleaning-crew-ab/", permanent: true },
     ];
   },
   async headers() {
