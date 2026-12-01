@@ -80,7 +80,7 @@ export default async function ArticlePage({ params }) {
     <>
       <JsonLd data={jsonLd} />
 
-      <section style={{ maxWidth: 1280, margin: "0 auto", padding: "8px clamp(16px, 4vw, 32px) 112px" }}>
+      <section className="container" style={{ paddingTop: "8px", paddingBottom: "104px" }}>
         <Breadcrumbs
           items={[
             { label: "Hem", href: "/" },
@@ -91,31 +91,22 @@ export default async function ArticlePage({ params }) {
 
         <article style={{ maxWidth: "68ch" }}>
           <header style={{ marginBottom: "40px" }}>
-            <h1
-              className="d"
-              style={{
-                fontSize: "clamp(38px, 5vw, 64px)",
-                lineHeight: "0.95",
-                marginBottom: "20px",
-                letterSpacing: "-0.015em",
-              }}
-            >
+            <h1 className="h1-city" style={{ marginBottom: "20px" }}>
               {article.title}
             </h1>
             <div
-              className="w"
               style={{
-                fontSize: "14px",
-                color: "var(--text-3)",
+                fontSize: "14.5px",
+                color: "var(--text-2)",
                 display: "flex",
                 flexWrap: "wrap",
                 gap: "12px",
               }}
             >
               <time dateTime={article.publishedAt}>{article.publishedAt}</time>
-              <span>•</span>
+              <span aria-hidden="true">·</span>
               <span>{article.readTime}</span>
-              <span>•</span>
+              <span aria-hidden="true">·</span>
               <span>Av {article.author}</span>
             </div>
           </header>
@@ -125,18 +116,18 @@ export default async function ArticlePage({ params }) {
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
 
-          <div style={{ marginTop: 64, paddingTop: 32, borderTop: "1px solid var(--grout)" }}>
+          <div style={{ marginTop: "56px", paddingTop: "28px", borderTop: "1px solid var(--grout)" }}>
             <Link
               href="/blogg/"
-              className="w"
               style={{
-                fontSize: "15px",
+                fontSize: "16px",
                 fontWeight: 600,
                 color: "var(--ink)",
                 textDecoration: "underline",
+                textUnderlineOffset: "4px",
               }}
             >
-              ← Tillbaka till alla artiklar
+              Tillbaka till alla artiklar
             </Link>
           </div>
         </article>

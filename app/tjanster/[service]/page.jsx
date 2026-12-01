@@ -10,6 +10,7 @@ import {
 import { ARTICLES } from "../../../data/articles.js";
 import Breadcrumbs from "../../../components/Breadcrumbs.jsx";
 import Accordion from "../../../components/Accordion.jsx";
+import Tile from "../../../components/Tile.jsx";
 import { JsonLd } from "../../../components/Ui.jsx";
 
 export const dynamicParams = false;
@@ -35,23 +36,14 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const CITY_COLORS = [
-  "#FFC933", // sun
-  "#C4E6DA", // mint
-  "#9CCBE4", // water
-  "#FFFFFF", // white
-  "#E1ECE9", // pale
-  "#C4E6DA", // mint
-  "#9CCBE4", // water
-  "#E1ECE9", // pale
-];
+const CITY_COLORS = ["mint", "water", "white", "pale"];
 
 export default async function ServicePage({ params }) {
   const { service } = await params;
   const s = getService(service);
   if (!s) notFound();
 
-  const cities = citiesForService(s.slug);
+  const cities = citiesForService(s.slug).sort((a, b) => b.serviceCount - a.serviceCount);
   const total = companiesForService(s.slug).length;
   const isB2B = ["kontorsstadning", "byggstadning", "trappstadning"].includes(service);
 
@@ -80,7 +72,6 @@ export default async function ServicePage({ params }) {
         }
       : null;
 
-  // Relevant articles
   const relevantArticles = ARTICLES.filter((a) => {
     if (s.slug === "flyttstadning" && a.slug === "flyttstadning-checklista") return true;
     if (!isB2B && a.slug === "rut-avdrag-stadning-2026") return true;
@@ -93,136 +84,133 @@ export default async function ServicePage({ params }) {
       <JsonLd data={breadcrumbJsonLd} />
       {faqJsonLd && <JsonLd data={faqJsonLd} />}
 
-      <section style={{ maxWidth: 1280, margin: "0 auto", padding: "8px clamp(16px, 4vw, 32px) 64px" }}>
+      {/* 1. BRÖDSMULA & HERO */}
+      <section className="container" style={{ paddingTop: "8px", paddingBottom: "64px" }}>
         <Breadcrumbs items={[{ label: "Hem", href: "/" }, { label: s.name }]} />
-        <div style={{ maxWidth: "800px" }}>
-          <h1
-            className="d"
-            style={{
-              margin: "0 0 24px",
-              fontSize: "clamp(56px, 8vw, 110px)",
-              lineHeight: 0.88,
-              letterSpacing: "-0.02em",
-            }}
-          >
+        <div style={{ maxWidth: "880px" }}>
+          <h1 className="h1-city" style={{ marginBottom: "24px" }}>
             {s.name} – jämför firmor i din stad
           </h1>
-          <p style={{ margin: 0, fontSize: 19, color: "var(--text-2)", maxWidth: "56ch" }}>
-            {s.intro} Just nu listar vi {total} städfirmor som erbjuder {s.name.toLowerCase()} i {cities.length} städer och områden. Välj din stad nedan.
+          <p className="lead" style={{ margin: 0, maxWidth: "56ch" }}>
+            {s.intro} Just nu listar vi {total} städfirmor som erbjuder {s.name.toLowerCase()} i{" "}
+            {cities.length} städer och områden. Välj din stad nedan.
           </p>
         </div>
       </section>
 
+      {/* 2. PRISAVSNITT: STORT GULT KORT (22px radie) */}
       {s.priceEstimate && (
-        <section style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px) 64px" }}>
-          <div style={{ background: "var(--grout)", padding: 6, borderRadius: 12 }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 6 }}>
-              <div
-                style={{
-                  background: "var(--sun)",
-                  borderRadius: "var(--r-tile)",
-                  padding: "28px 32px",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  gap: 16,
-                }}
-              >
-                <span className="w" style={{ fontSize: 15, fontWeight: 600 }}>
-                  Ungefärligt pris
-                </span>
-                <span className="d" style={{ fontSize: "clamp(36px, 4.5vw, 64px)", lineHeight: 0.9 }}>
-                  {s.priceEstimate}
-                </span>
-              </div>
-              <div
-                style={{
-                  background: "var(--white)",
-                  borderRadius: "var(--r-tile)",
-                  padding: "28px 32px",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                }}
-              >
-                <h2 className="d" style={{ margin: "0 0 12px", fontSize: "clamp(24px, 2.8vw, 36px)", lineHeight: 1 }}>
-                  Vad kostar {s.name.toLowerCase()}?
-                </h2>
-                <p className="w" style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--text-2)" }}>
-                  {s.priceRange}
-                </p>
-              </div>
+        <section className="container" style={{ paddingBottom: "88px" }}>
+          <div className="svc-price-hero">
+            <div className="svc-price-left">
+              <span style={{ fontSize: "15px", fontWeight: 600 }}>
+                Ungefärligt pris
+              </span>
+              <div className="svc-price-big">{s.priceEstimate}</div>
+            </div>
+            <div className="svc-price-right">
+              <h2 className="h2-filter" style={{ marginBottom: "14px" }}>
+                Vad kostar {s.name.toLowerCase()}?
+              </h2>
+              <p style={{ margin: 0, fontSize: "17.5px", lineHeight: 1.55, color: "var(--ink)" }}>
+                {s.priceRange}
+              </p>
             </div>
           </div>
         </section>
       )}
 
-      <section style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px) 80px" }}>
-        <h2 className="d" style={{ margin: "0 0 24px", fontSize: "clamp(36px, 4.5vw, 64px)", lineHeight: 0.9, letterSpacing: "-0.015em" }}>
+      {/* 3. STADSVÄLJARE (på ljus botten, flest firmor först) */}
+      <section className="container" style={{ paddingBottom: "96px" }}>
+        <h2 className="h2-section" style={{ marginBottom: "28px" }}>
           Välj stad för {s.name.toLowerCase()}
         </h2>
-        <div className="cities">
-          {cities
-            .sort((a, b) => b.serviceCount - a.serviceCount)
-            .map((c, i) => (
-              <Link
-                key={c.slug}
-                className="city"
-                href={`/tjanster/${s.slug}/${c.slug}/`}
-                style={{ background: CITY_COLORS[i % CITY_COLORS.length] }}
-              >
-                <span className="d" style={{ fontSize: 40, lineHeight: 0.95 }}>{c.name}</span>
-                <span className="w" style={{ fontSize: 13 }}>{c.serviceCount} firmor</span>
-              </Link>
-            ))}
+        <div className="city-grid-4">
+          {cities.map((c, i) => (
+            <Tile
+              key={c.slug}
+              href={`/tjanster/${s.slug}/${c.slug}/`}
+              color={CITY_COLORS[i % CITY_COLORS.length]}
+              variant="city"
+            >
+              <span className="tile-city-name">{c.name}</span>
+              <span className="tile-sub">{c.serviceCount} firmor</span>
+            </Tile>
+          ))}
         </div>
       </section>
 
+      {/* 4. FAQ */}
       {s.faq && s.faq.length > 0 && (
-        <section style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px) 96px" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 7fr)", gap: 48 }}>
-            <h2 className="d" style={{ margin: 0, fontSize: "clamp(36px, 4.5vw, 60px)", lineHeight: 0.92, letterSpacing: "-0.015em" }}>
+        <section className="container" style={{ paddingBottom: "96px" }}>
+          <div className="split-layout">
+            <h2 className="h2-split">
               Vanliga frågor om {s.name.toLowerCase()}
             </h2>
-            <Accordion items={s.faq.map((item) => ({ question: item.question, answer: item.answer }))} />
+            <Accordion
+              items={s.faq.map((item) => ({
+                question: item.question,
+                answer: item.answer,
+              }))}
+            />
           </div>
         </section>
       )}
 
+      {/* 5. GUIDER OCH ARTIKLAR */}
       {displayArticles.length > 0 && (
-        <section style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px) 112px" }}>
-          <h2 className="d" style={{ margin: "0 0 24px", fontSize: "clamp(36px, 4.5vw, 64px)", lineHeight: 0.9, letterSpacing: "-0.015em" }}>
+        <section className="container" style={{ paddingBottom: "104px" }}>
+          <h2 className="h2-section" style={{ marginBottom: "24px" }}>
             Guider och artiklar
           </h2>
-          <div style={{ background: "var(--grout)", padding: 6, borderRadius: 12, display: "flex", flexDirection: "column", gap: 6 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--gap)" }}>
             {displayArticles.map((art) => (
               <Link
                 key={art.slug}
                 href={`/blogg/${art.slug}/`}
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  gap: 20,
-                  padding: "20px 28px",
-                  background: "var(--white)",
-                  borderRadius: "var(--r-tile)",
-                  textDecoration: "none",
-                  transition: "background-color 0.15s",
-                }}
-                className="blog-row-link"
+                className="blog-row"
               >
-                <span className="d" style={{ fontSize: "clamp(20px, 2.4vw, 30px)", lineHeight: 1.1 }}>
-                  {art.title}
-                </span>
-                <span className="w" style={{ fontSize: 14, color: "var(--text-3)", flex: "none" }}>
-                  {art.publishedAt} →
-                </span>
+                <span className="blog-row-title">{art.title}</span>
+                <span className="blog-row-meta">{art.publishedAt}</span>
               </Link>
             ))}
           </div>
         </section>
       )}
+
+      <style>{`
+        .svc-price-hero {
+          display: grid;
+          grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+          gap: 40px;
+          align-items: center;
+          background: var(--sun);
+          color: var(--ink);
+          border-radius: var(--r-hero);
+          padding: 40px;
+        }
+
+        .svc-price-left {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .svc-price-big {
+          font-size: clamp(44px, 5.2vw, 72px);
+          font-weight: 500;
+          letter-spacing: -0.05em;
+          line-height: 0.95;
+        }
+
+        @media (max-width: 1100px) {
+          .svc-price-hero {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 24px;
+            padding: 28px;
+          }
+        }
+      `}</style>
     </>
   );
 }

@@ -9,8 +9,10 @@ import {
   citiesForService,
   CITY_COORDS,
 } from "../../../../lib/services.js";
-import { CompanyCard, Breadcrumbs, JsonLd } from "../../../../components/Ui.jsx";
-import { ServiceIcon } from "../../../../components/Illustrations.jsx";
+import CompanyCard from "../../../../components/CompanyCard.jsx";
+import Breadcrumbs from "../../../../components/Breadcrumbs.jsx";
+import Accordion from "../../../../components/Accordion.jsx";
+import { JsonLd } from "../../../../components/Ui.jsx";
 import serviceCityContent from "../../../../data/service_city_content.json";
 
 export const dynamicParams = false;
@@ -61,10 +63,9 @@ export async function generateMetadata({ params }) {
 }
 
 function getRelatedLinks(serviceSlug, citySlug) {
-  // Find other cities close to this one
   const currentCoords = CITY_COORDS[citySlug];
   const allCitiesWithService = citiesForService(serviceSlug);
-  
+
   let relatedCities = [];
   if (currentCoords) {
     const [lat1, lon1] = currentCoords;
@@ -87,7 +88,6 @@ function getRelatedLinks(serviceSlug, citySlug) {
       .slice(0, 2);
   }
 
-  // Find another service in this city
   const relatedService = SERVICES.find((s) => {
     if (s.slug === serviceSlug) return false;
     return companiesForService(s.slug, citySlug).length > 0;
@@ -114,7 +114,6 @@ export default async function ServiceCityPage({ params }) {
   const isB2B = ["kontorsstadning", "byggstadning", "trappstadning"].includes(s.slug);
   const prep = placePreposition(cityInfo.slug);
 
-  // Load custom content if it exists
   const contentKey = `${s.slug}/${cityInfo.slug}`;
   const customContent = serviceCityContent[contentKey] || null;
 
@@ -157,20 +156,20 @@ export default async function ServiceCityPage({ params }) {
     ],
   };
 
-  // Generate FAQ schema if custom content has FAQs
-  const faqJsonLd = customContent && customContent.faq && customContent.faq.length > 0 ? {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: customContent.faq.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  } : null;
+  const faqJsonLd =
+    customContent && customContent.faq && customContent.faq.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: customContent.faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }
+      : null;
 
   const { relatedCities, relatedService } = getRelatedLinks(s.slug, cityInfo.slug);
-
-  const isPilot = s.slug === "hemstadning" && cityInfo.slug === "stockholm";
 
   return (
     <>
@@ -178,7 +177,7 @@ export default async function ServiceCityPage({ params }) {
       <JsonLd data={breadcrumbJsonLd} />
       {faqJsonLd && <JsonLd data={faqJsonLd} />}
 
-      <section style={{ maxWidth: 1280, margin: "0 auto", padding: "8px clamp(16px, 4vw, 32px) 80px" }}>
+      <section className="container" style={{ paddingTop: "8px", paddingBottom: "104px" }}>
         <Breadcrumbs
           items={[
             { label: "Hem", href: "/" },
@@ -186,91 +185,112 @@ export default async function ServiceCityPage({ params }) {
             { label: cityInfo.name },
           ]}
         />
-        <div style={{ maxWidth: "800px", marginBottom: 32 }}>
-          <h1
-            className="d"
-            style={{
-              margin: "0 0 20px",
-              fontSize: "clamp(56px, 8vw, 110px)",
-              lineHeight: 0.88,
-              letterSpacing: "-0.02em",
-            }}
-          >
+
+        <div style={{ maxWidth: "840px", marginBottom: "48px" }}>
+          <h1 className="h1-city" style={{ marginBottom: "20px" }}>
             {s.name} {prep} {cityInfo.name}
           </h1>
-          <p style={{ margin: 0, fontSize: 19, color: "var(--text-2)" }}>
+          <p className="lead" style={{ margin: 0 }}>
             {introText}
           </p>
         </div>
 
-        <p className="w" style={{ margin: "0 0 16px", fontSize: 14, color: "var(--text-3)" }}>
+        <p style={{ margin: "0 0 16px", fontSize: "15px", color: "var(--text-2)" }}>
           Listan sorteras efter Google-betyg.
         </p>
-        <div style={{ background: "var(--grout)", padding: 6, borderRadius: 12, display: "flex", flexDirection: "column", gap: 6, marginBottom: 40 }}>
+
+        <div className="firm-grid" style={{ marginBottom: "48px" }}>
           {companies.map((c) => (
             <CompanyCard key={c.slug} company={c} hideRut={isB2B} />
           ))}
         </div>
 
         {s.slug === "flyttstadning" && cityInfo.slug === "sodermalm" && (
-          <p style={{ marginTop: -16, marginBottom: 32, fontSize: "0.95rem", color: "var(--text-3)" }}>
+          <p style={{ margin: "0 0 36px", fontSize: "15.5px", color: "var(--text-2)" }}>
             Fler städfirmor som utför flyttstädning på Södermalm tillkommer löpande. Se även alla{" "}
-            <Link href="/sodermalm/" style={{ textDecoration: "underline" }}>städfirmor på Södermalm</Link>.
+            <Link href="/sodermalm/" style={{ textDecoration: "underline" }}>
+              städfirmor på Södermalm
+            </Link>
+            .
           </p>
         )}
 
         {customContent?.faq && customContent.faq.length > 0 && (
-          <div style={{ marginTop: 64, marginBottom: 40, display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 7fr)", gap: 48 }}>
-            <h2 className="d" style={{ margin: 0, fontSize: "clamp(36px, 4vw, 56px)", lineHeight: 0.95, letterSpacing: "-0.015em" }}>
+          <div className="split-layout" style={{ marginTop: "72px", marginBottom: "48px" }}>
+            <h2 className="h2-split">
               Vanliga frågor om {s.name.toLowerCase()} {prep} {cityInfo.name}
             </h2>
-            <div style={{ background: "var(--grout)", padding: 6, borderRadius: 12, display: "flex", flexDirection: "column", gap: 6 }}>
-              {customContent.faq.map((f, index) => (
-                <details key={index} style={{ background: "var(--white)", borderRadius: "var(--r-tile)", padding: "20px 24px" }}>
-                  <summary style={{ fontWeight: 700, cursor: "pointer", fontSize: 17 }}>{f.q}</summary>
-                  <p style={{ margin: "12px 0 0", color: "var(--text-2)", fontSize: 16, lineHeight: 1.6 }}>{f.a}</p>
-                </details>
-              ))}
-            </div>
+            <Accordion
+              items={customContent.faq.map((f) => ({ question: f.q, answer: f.a }))}
+            />
           </div>
         )}
 
         {customContent?.faktaruta && (
-          <div style={{ marginTop: 32, marginBottom: 40, background: "var(--mint)", borderRadius: "var(--r-box)", padding: "28px 32px", color: "var(--ink)" }}>
-            <h2 className="d" style={{ margin: "0 0 12px", fontSize: "clamp(28px, 3vw, 36px)" }}>{customContent.faktaruta.title}</h2>
-            <p className="w" style={{ margin: 0, fontSize: 16, lineHeight: 1.6 }}>{customContent.faktaruta.text}</p>
+          <div
+            style={{
+              marginTop: "40px",
+              marginBottom: "40px",
+              background: "var(--mint)",
+              borderRadius: "var(--r-card)",
+              padding: "28px 32px",
+              color: "var(--ink)",
+            }}
+          >
+            <h2 className="h2-filter" style={{ marginBottom: "12px" }}>
+              {customContent.faktaruta.title}
+            </h2>
+            <p style={{ margin: 0, maxWidth: "65ch", lineHeight: 1.55 }}>
+              {customContent.faktaruta.text}
+            </p>
           </div>
         )}
 
-        <div style={{ marginTop: 40, background: "var(--white)", borderRadius: "var(--r-tile)", padding: "24px 28px", border: "1px solid var(--grout)" }}>
-          <h3 className="d" style={{ fontSize: 24, margin: "0 0 10px" }}>Relaterade städtjänster</h3>
-          <p className="w" style={{ margin: "0 0 14px", fontSize: 15, color: "var(--text-2)" }}>
+        <div
+          style={{
+            marginTop: "48px",
+            background: "var(--white)",
+            borderRadius: "var(--r-card)",
+            padding: "26px 28px",
+          }}
+        >
+          <h3 style={{ fontSize: "24px", fontWeight: 600, letterSpacing: "-0.03em", margin: "0 0 10px" }}>
+            Relaterade städtjänster
+          </h3>
+          <p style={{ margin: "0 0 10px", fontSize: "16px", color: "var(--text-2)" }}>
             Hitta även {s.name.toLowerCase()} i:{" "}
             {relatedCities.map((rc, idx) => (
               <span key={rc.slug}>
                 {idx > 0 ? ", " : ""}
-                <Link href={`/tjanster/${s.slug}/${rc.slug}/`} style={{ textDecoration: "underline" }}>{rc.name}</Link>
+                <Link href={`/tjanster/${s.slug}/${rc.slug}/`} style={{ textDecoration: "underline", color: "var(--ink)" }}>
+                  {rc.name}
+                </Link>
               </span>
             ))}
           </p>
           {relatedService ? (
-            <p className="w" style={{ margin: 0, fontSize: 15, color: "var(--text-2)" }}>
+            <p style={{ margin: 0, fontSize: "16px", color: "var(--text-2)" }}>
               Behöver du andra städtjänster {prep} {cityInfo.name}? Jämför även{" "}
-              <Link href={`/tjanster/${relatedService.slug}/${cityInfo.slug}/`} style={{ textDecoration: "underline" }}>
+              <Link href={`/tjanster/${relatedService.slug}/${cityInfo.slug}/`} style={{ textDecoration: "underline", color: "var(--ink)" }}>
                 {relatedService.name.toLowerCase()} {prep} {cityInfo.name}
-              </Link>.
+              </Link>
+              .
             </p>
           ) : null}
         </div>
 
-        <p className="w" style={{ margin: "32px 0 0", fontSize: 14, color: "var(--text-3)" }}>
+        <p style={{ margin: "28px 0 0", fontSize: "15px", color: "var(--text-2)" }}>
           Se även{" "}
-          <Link href={`/${cityInfo.slug}/`} style={{ textDecoration: "underline" }}>alla städfirmor {prep} {cityInfo.name}</Link>{" "}
-          eller <Link href={`/tjanster/${s.slug}/`} style={{ textDecoration: "underline" }}>{s.name.toLowerCase()} i andra städer</Link>.
+          <Link href={`/${cityInfo.slug}/`} style={{ textDecoration: "underline", color: "var(--ink)" }}>
+            alla städfirmor {prep} {cityInfo.name}
+          </Link>{" "}
+          eller{" "}
+          <Link href={`/tjanster/${s.slug}/`} style={{ textDecoration: "underline", color: "var(--ink)" }}>
+            {s.name.toLowerCase()} i andra städer
+          </Link>
+          .
         </p>
       </section>
     </>
   );
 }
-
-

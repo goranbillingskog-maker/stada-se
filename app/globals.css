@@ -751,6 +751,147 @@ a.tile:hover .tile-sub {
   }
 }
 
+/* Blogg- & artikelrader (vita rader, hover gul) */
+.blog-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 26px;
+  background: var(--white);
+  border-radius: var(--r-tile);
+  color: var(--ink);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.blog-row:hover {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.blog-row-title {
+  display: block;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.blog-row-meta {
+  font-size: 14.5px;
+  color: var(--text-2);
+  flex: none;
+  white-space: nowrap;
+}
+
+.blog-row:hover .blog-row-meta {
+  color: var(--ink);
+}
+
+/* Artikelkropp (bloggartiklar & Om oss) */
+.article-body {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.article-body p {
+  margin: 0 0 22px;
+}
+
+.article-body h2 {
+  margin: 52px 0 16px;
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.article-body h3 {
+  margin: 36px 0 12px;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.article-body a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 500;
+}
+
+.article-body a:hover {
+  background: var(--sun);
+}
+
+.article-body ul,
+.article-body ol {
+  margin: 0 0 24px;
+  padding-left: 24px;
+}
+
+.article-body li {
+  margin-bottom: 8px;
+}
+
+.article-body blockquote,
+.article-body .fact-box {
+  margin: 32px 0;
+  padding: 24px 28px;
+  background: var(--mint);
+  border-radius: var(--r-card);
+  border: 0;
+  color: var(--ink);
+}
+
+.article-body blockquote p:last-child,
+.article-body .fact-box p:last-child {
+  margin-bottom: 0;
+}
+
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 32px 0;
+  background: var(--white);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+
+.article-body th,
+.article-body td {
+  text-align: left;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--pale);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.article-body th {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.article-body tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .blog-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 18px 20px;
+  }
+  .blog-row-title {
+    font-size: 21px;
+  }
+  .article-body h2 {
+    font-size: 30px;
+  }
+}
+
 /* Respektera prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

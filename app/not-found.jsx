@@ -1,16 +1,8 @@
 import Link from "next/link";
 import { getCities } from "../lib/data.js";
+import Tile from "../components/Tile.jsx";
 
-const CITY_COLORS = [
-  "#FFC933", // sun
-  "#C4E6DA", // mint
-  "#9CCBE4", // water
-  "#FFFFFF", // white
-  "#E1ECE9", // pale
-  "#C4E6DA", // mint
-  "#9CCBE4", // water
-  "#FFFFFF", // white
-];
+const CITY_COLORS = ["mint", "water", "white", "pale"];
 
 export default function NotFound() {
   const topCities = getCities()
@@ -18,57 +10,55 @@ export default function NotFound() {
     .slice(0, 8);
 
   return (
-    <section style={{ maxWidth: 1280, margin: "0 auto", padding: "48px clamp(16px, 4vw, 32px) 112px" }}>
-      <div style={{ maxWidth: 640, marginBottom: 48 }}>
+    <section className="container" style={{ paddingTop: "48px", paddingBottom: "104px" }}>
+      <div style={{ maxWidth: "680px", marginBottom: "56px" }}>
         <span
-          className="d"
           style={{
             display: "block",
-            fontSize: "clamp(88px, 12vw, 160px)",
-            lineHeight: 0.8,
+            fontSize: "clamp(120px, 18vw, 200px)",
+            fontWeight: 500,
+            letterSpacing: "-0.06em",
+            lineHeight: 0.85,
             color: "var(--ink)",
-            marginBottom: 16,
+            marginBottom: "20px",
           }}
         >
           404
         </span>
-        <h1
-          className="d"
-          style={{
-            margin: "0 0 16px",
-            fontSize: "clamp(36px, 4vw, 56px)",
-            lineHeight: 0.95,
-          }}
-        >
+        <h1 className="h2-section" style={{ marginBottom: "16px" }}>
           Sidan hittades inte
         </h1>
-        <p className="w" style={{ margin: 0, fontSize: 18, color: "var(--text-2)" }}>
+        <p className="lead" style={{ margin: 0 }}>
           Sidan du letar efter finns inte eller har flyttats. Gå till{" "}
-          <Link href="/" style={{ textDecoration: "underline", fontWeight: 600 }}>
+          <Link
+            href="/"
+            style={{
+              textDecoration: "underline",
+              textUnderlineOffset: "4px",
+              fontWeight: 600,
+              color: "var(--ink)",
+            }}
+          >
             startsidan
           </Link>{" "}
           eller välj en stad nedan:
         </p>
       </div>
 
-      <h2 className="d" style={{ margin: "0 0 20px", fontSize: 28 }}>
+      <h2 className="h2-filter" style={{ marginBottom: "20px" }}>
         Populära städer
       </h2>
-      <div className="cities">
+      <div className="city-grid-4">
         {topCities.map((c, i) => (
-          <Link
+          <Tile
             key={c.slug}
-            className="city"
             href={`/${c.slug}/`}
-            style={{ background: CITY_COLORS[i % CITY_COLORS.length] }}
+            color={CITY_COLORS[i % CITY_COLORS.length]}
+            variant="city"
           >
-            <span className="d" style={{ fontSize: 40, lineHeight: 0.95 }}>
-              {c.name}
-            </span>
-            <span className="w" style={{ fontSize: 13 }}>
-              {c.count} firmor
-            </span>
-          </Link>
+            <span className="tile-city-name">{c.name}</span>
+            <span className="tile-sub">{c.count} firmor</span>
+          </Tile>
         ))}
       </div>
     </section>

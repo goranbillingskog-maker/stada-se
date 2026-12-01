@@ -11,77 +11,33 @@ export const metadata = {
 
 export default function BloggPage() {
   return (
-    <section style={{ maxWidth: 1280, margin: "0 auto", padding: "8px clamp(16px, 4vw, 32px) 112px" }}>
+    <section className="container" style={{ paddingTop: "8px", paddingBottom: "104px" }}>
       <Breadcrumbs items={[{ label: "Hem", href: "/" }, { label: "Blogg" }]} />
-      <div style={{ maxWidth: 860, marginBottom: 48 }}>
-        <h1
-          className="d"
-          style={{
-            margin: "0 0 20px",
-            fontSize: "clamp(56px, 8vw, 110px)",
-            lineHeight: 0.88,
-            letterSpacing: "-0.02em",
-          }}
-        >
+      <div style={{ maxWidth: "820px", marginBottom: "48px" }}>
+        <h1 className="h1-city" style={{ marginBottom: "20px" }}>
           Blogg & guider
         </h1>
-        <p style={{ margin: 0, fontSize: 19, color: "var(--text-2)", maxWidth: "56ch" }}>
+        <p className="lead" style={{ margin: 0, maxWidth: "56ch" }}>
           Här samlar vi artiklar, guider och tips för att hjälpa dig att välja rätt städfirma, förstå RUT-avdraget och få bästa möjliga städresultat.
         </p>
       </div>
 
-      <div
-        style={{
-          background: "var(--grout)",
-          padding: 6,
-          borderRadius: 12,
-          display: "flex",
-          flexDirection: "column",
-          gap: 6,
-        }}
-      >
+      <div style={{ display: "flex", flexDirection: "column", gap: "var(--gap)" }}>
         {ARTICLES.map((article) => (
           <Link
             key={article.slug}
             href={`/blogg/${article.slug}/`}
-            className="blog-row-link"
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 24,
-              padding: "24px 28px",
-              background: "var(--white)",
-              borderRadius: "var(--r-tile)",
-              textDecoration: "none",
-              transition: "background-color 0.15s",
-            }}
+            className="blog-row"
           >
             <div>
-              <span
-                className="d"
-                style={{
-                  display: "block",
-                  fontSize: "clamp(24px, 2.8vw, 36px)",
-                  lineHeight: 1.05,
-                  marginBottom: 8,
-                }}
-              >
+              <span className="blog-row-title" style={{ marginBottom: "6px" }}>
                 {article.title}
               </span>
-              <p
-                className="w"
-                style={{ margin: 0, fontSize: 15, color: "var(--text-2)", maxWidth: "60ch" }}
-              >
+              <p style={{ margin: 0, fontSize: "15.5px", color: "var(--text-2)", maxWidth: "62ch" }}>
                 {article.description}
               </p>
             </div>
-            <span
-              className="w"
-              style={{ fontSize: 14, color: "var(--text-3)", flex: "none" }}
-            >
-              {article.publishedAt} →
-            </span>
+            <span className="blog-row-meta">{article.publishedAt}</span>
           </Link>
         ))}
       </div>
