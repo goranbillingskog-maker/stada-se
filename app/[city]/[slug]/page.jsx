@@ -12,6 +12,7 @@ import {
 } from "../../../lib/data.js";
 import FirmLogo from "../../../components/FirmLogo.jsx";
 import Pips from "../../../components/Pips.jsx";
+import RatingBadge from "../../../components/RatingBadge.jsx";
 import Breadcrumbs from "../../../components/Breadcrumbs.jsx";
 import { JsonLd } from "../../../components/Ui.jsx";
 
@@ -39,13 +40,41 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const TILE_COLORS = ["var(--mint)", "var(--water)", "var(--white)", "var(--pale)"];
+const SERVICE_PILL_COLORS = ["var(--mint)", "var(--water)", "var(--white)", "var(--pale)"];
+
+function formatRangeDashes(val) {
+  return String(val || "").replace(/(\d)\s*-\s*(\d)/g, "$1–$2");
+}
+
+function formatPriceFact(pricingInfo) {
+  if (!pricingInfo) return null;
+  const text = String(pricingInfo).trim();
+  const hourlyMatch = text.match(/(?:från\s+)?(\d[\d\s]*)\s*kr\s*(?:\/\s*(?:h|tim|timme)|per\s+timme)/i);
+  if (hourlyMatch) {
+    const amount = hourlyMatch[1].trim();
+    const hasRut = /rut/i.test(text);
+    const hasFrom = /från/i.test(text);
+    return {
+      value: `${amount} kr`,
+      label: `${hasFrom ? "från " : ""}${amount} kr per timme${hasRut ? " efter RUT-avdrag" : ""}`,
+      isLarge: true,
+    };
+  }
+  if (text.length <= 24) {
+    return { value: formatRangeDashes(text), label: "Pris", isLarge: false };
+  }
+  if (/kostnadsfri offert|individuell offert|offert/i.test(text)) {
+    return { value: "Offert", label: "Pris enligt offert", isLarge: true };
+  }
+  return null;
+}
 
 export default async function CompanyPage({ params }) {
   const { city, slug } = await params;
   const c = getCompany(city, slug);
   if (!c) notFound();
   const cityInfo = getCity(city);
+  const prep = placePreposition(c.citySlug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -78,7 +107,7 @@ export default async function CompanyPage({ params }) {
       {
         "@type": "ListItem",
         position: 2,
-        name: `Städfirmor ${placePreposition(c.citySlug)} ${c.city}`,
+        name: `Städfirmor ${prep} ${c.city}`,
         item: `${SITE_URL}/${c.citySlug}/`,
       },
       {
@@ -93,13 +122,13 @@ export default async function CompanyPage({ params }) {
   const breadcrumbItems = [
     { label: "Hem", href: "/" },
     {
-      label: `Städfirmor ${placePreposition(c.citySlug)} ${cityInfo?.name ?? c.city}`,
+      label: `Städfirmor ${prep} ${cityInfo?.name ?? c.city}`,
       href: `/${c.citySlug}/`,
     },
     { label: c.name },
   ];
 
-  // Service descriptions map
+  // Tjänstebeskrivningar
   const descMap = new Map();
   if (c.serviceDescriptions) {
     for (const part of c.serviceDescriptions.split("|")) {
@@ -110,23 +139,46 @@ export default async function CompanyPage({ params }) {
     }
   }
 
-  // Facts
-  const hasAnyFacts = Boolean(c.foundedYear || c.employees || c.pricingInfo || (c.rutAvdrag && c.rutAvdrag !== "Okänt"));
+  // Faktakakel (visa bara fält som finns)
+  const priceFact = formatPriceFact(c.pricingInfo);
+  const factTiles = [
+    c.foundedYear
+      ? { key: "founded", bg: "var(--mint)", value: String(c.foundedYear), label: "Grundat", isLarge: true }
+      : null,
+    c.employees
+      ? { key: "employees", bg: "var(--water)", value: formatRangeDashes(c.employees), label: "Anställda", isLarge: String(c.employees).length <= 12 }
+      : null,
+    priceFact
+      ? { key: "price", bg: "var(--white)", value: priceFact.value, label: priceFact.label, isLarge: priceFact.isLarge }
+      : null,
+    c.rutAvdrag && c.rutAvdrag !== "Okänt"
+      ? { key: "rut", bg: "var(--pale)", value: c.rutAvdrag, label: "RUT-avdrag", isLarge: true }
+      : null,
+  ].filter(Boolean);
 
-  // About paragraphs
-  const aboutParagraphs = c.about ? c.about.split("\n\n").map((p) => p.trim()).filter(Boolean) : [];
+  // Om firman (behåll befintlig text oförändrad)
+  const aboutParagraphs = c.about
+    ? c.about.split("\n\n").map((p) => p.trim()).filter(Boolean)
+    : [];
   const aboutFirst = aboutParagraphs[0] || "";
   const aboutRest = aboutParagraphs.slice(1);
 
-  // Info rows for company details
+  // Första tjänstens beskrivning (om den finns)
+  const firstService = c.services && c.services.length > 0 ? c.services[0] : null;
+  const firstServiceDesc = firstService ? descMap.get(firstService.toLowerCase()) : null;
+
+  // Företagsuppgifter (visa bara fält som finns)
   const infoRows = [
     c.legalName && ["Juridiskt namn", c.legalName],
     c.orgNumber && ["Organisationsnummer", c.orgNumber],
     c.legalForm && ["Bolagsform", c.legalForm],
-    c.address && ["Adress", `${c.address}${c.postalCode ? `, ${c.postalCode}` : ""} ${formatCompanyLocation(c)}`],
+    c.address && [
+      "Adress",
+      `${c.address}${c.postalCode ? `, ${c.postalCode}` : ""} ${formatCompanyLocation(c)}`,
+    ],
     c.foundedYear && ["Grundat", c.foundedYear],
     c.founder && ["Grundare", c.founder],
-    c.employees && ["Antal anställda", c.employees],
+    c.employees && ["Antal anställda", formatRangeDashes(c.employees)],
     c.rutAvdrag && c.rutAvdrag !== "Okänt" && ["RUT-avdrag", c.rutAvdrag],
     c.certifications?.length > 0 && ["Certifieringar", c.certifications.join(", ")],
     c.languages?.length > 0 && ["Språk", c.languages.join(", ")],
@@ -134,7 +186,7 @@ export default async function CompanyPage({ params }) {
     c.bookingMethod && ["Bokning", c.bookingMethod],
   ].filter(Boolean);
 
-  // Other top firms in same city
+  // Fler högt betygsatta firmor i samma område/stad (minst 10 omdömen, utan aktuell firma)
   let otherTopFirms = getCompaniesByCity(c.citySlug)
     .filter((other) => other.slug !== c.slug && other.rating && other.reviews && other.reviews >= 10)
     .slice(0, 3);
@@ -150,110 +202,143 @@ export default async function CompanyPage({ params }) {
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
 
-      <section style={{ maxWidth: 1280, margin: "0 auto", padding: "8px clamp(16px, 4vw, 32px) 56px" }}>
+      {/* 1. BRÖDSMULA, PROFILHUVUD & FAKTAKAKEL */}
+      <section className="container" style={{ paddingTop: "8px", paddingBottom: "96px" }}>
         <Breadcrumbs items={breadcrumbItems} />
-        <div className="profile">
-          <div>
-            <div style={{ marginBottom: 20 }}>
-              <FirmLogo company={c} size={104} />
+
+        <div className={`profile-head ${c.rating ? "" : "profile-head--single"}`.trim()}>
+          {/* Vänster: vitt profilkort */}
+          <div className="profile-main-card">
+            <div style={{ marginBottom: "24px" }}>
+              <FirmLogo company={c} variant="profile" />
             </div>
-            <h1 className="d" style={{ margin: "0 0 24px", fontSize: "clamp(56px, 9vw, 132px)", lineHeight: 0.86, letterSpacing: "-0.02em" }}>
+
+            <h1 className="h1-profile" style={{ marginBottom: "14px", overflowWrap: "break-word" }}>
               {c.name}
             </h1>
-            <p style={{ margin: "0 0 8px", fontSize: 22, fontWeight: 600 }}>
-              Städfirma {placePreposition(c.citySlug)} {formatCompanyLocation(c)}
+
+            <p style={{ margin: "0 0 6px", fontSize: "22px", fontWeight: 600, lineHeight: 1.25 }}>
+              Städfirma {prep} {formatCompanyLocation(c)}
             </p>
+
             {c.address ? (
-              <p className="w" style={{ margin: "0 0 32px", fontSize: 14, color: "var(--text-3)" }}>
+              <p style={{ margin: "0 0 28px", fontSize: "15.5px", color: "var(--text-2)" }}>
                 {c.address}{c.postalCode ? `, ${c.postalCode}` : ""} {c.city}
               </p>
-            ) : null}
-            <div className="cta w">
-              {c.phone ? (
-                <a className="btn btn--primary" href={`tel:${c.phone.replace(/[^+\d]/g, "")}`}>
-                  Ring {c.phone}
-                </a>
-              ) : null}
-              {c.email ? (
-                <a className="btn" href={`mailto:${c.email}`}>Mejla</a>
-              ) : null}
-              {c.website && c.hasOwnWebsite !== false ? (
-                <a className="btn" href={c.website} target="_blank" rel="noopener nofollow">
-                  Besök webbplatsen
-                </a>
-              ) : null}
-            </div>
-            <p style={{ margin: "20px 0 0", maxWidth: "52ch", fontSize: 15, color: "var(--text-3)" }}>
+            ) : (
+              <div style={{ height: "24px" }} />
+            )}
+
+            {(c.phone || c.email || (c.website && c.hasOwnWebsite !== false)) && (
+              <div className="profile-cta">
+                {c.phone ? (
+                  <a className="btn btn--primary" href={`tel:${c.phone.replace(/[^+\d]/g, "")}`}>
+                    Ring {c.phone}
+                  </a>
+                ) : null}
+                {c.email ? (
+                  <a className="btn btn--secondary" href={`mailto:${c.email}`}>
+                    Mejla
+                  </a>
+                ) : null}
+                {c.website && c.hasOwnWebsite !== false ? (
+                  <a
+                    className="btn btn--secondary"
+                    href={c.website}
+                    target="_blank"
+                    rel="noopener nofollow"
+                  >
+                    Besök webbplatsen
+                  </a>
+                ) : null}
+              </div>
+            )}
+
+            <p style={{ margin: "20px 0 0", maxWidth: "52ch", fontSize: "14.5px", color: "var(--text-2)" }}>
               Du kontaktar företaget direkt. Städtorget är en oberoende katalog och tar inte emot din förfrågan.
             </p>
+
             {c.notice ? (
-              <div style={{ marginTop: 20, padding: "14px 18px", background: "rgba(255, 201, 51, 0.2)", border: "1px solid var(--sun)", borderRadius: 8, color: "var(--ink)", fontSize: "0.95rem", lineHeight: 1.5 }}>
+              <div
+                style={{
+                  marginTop: "20px",
+                  padding: "14px 18px",
+                  background: "var(--pale)",
+                  borderRadius: "var(--r-tile)",
+                  color: "var(--ink)",
+                  fontSize: "15px",
+                  lineHeight: 1.5,
+                }}
+              >
                 <strong>Viktig information:</strong> {c.notice}
               </div>
             ) : null}
           </div>
 
+          {/* Höger: gult betygskort */}
           {c.rating ? (
-            <div className="wallbox">
-              <div className="score">
-                <span className="d" style={{ fontSize: "clamp(88px, 15vw, 220px)", lineHeight: 0.8 }}>
-                  {c.rating.toFixed(1).replace(".", ",")}
-                </span>
-                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                  <Pips rating={c.rating} size={24} variant="score" />
-                  {c.reviews ? (
-                    <span className="w" style={{ fontSize: 14 }}>{c.reviews} omdömen på Google</span>
-                  ) : null}
-                </div>
+            <div className="profile-rating-card">
+              <div style={{ fontSize: "16px", fontWeight: 600 }}>Betyg på Google</div>
+
+              <div className="profile-rating-num">
+                {c.rating.toFixed(1).replace(".", ",")}
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                <Pips rating={c.rating} />
+                {c.reviews ? (
+                  <span style={{ fontSize: "15px", color: "var(--ink)" }}>
+                    {c.reviews.toLocaleString("sv-SE")} omdömen
+                  </span>
+                ) : null}
               </div>
             </div>
           ) : null}
         </div>
+
+        {/* Faktakakel direkt under profilhuvudet */}
+        {factTiles.length > 0 && (
+          <div className="facts-grid">
+            {factTiles.map((f) => (
+              <div key={f.key} className="fact-card" style={{ background: f.bg }}>
+                <span className={`fact-val ${f.isLarge ? "" : "fact-val--sm"}`.trim()}>
+                  {f.value}
+                </span>
+                <span className="fact-label">{f.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
-      {hasAnyFacts && (
-        <section style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px) 112px" }}>
-          <div className="facts">
-            {c.foundedYear ? (
-              <div className="fact" style={{ background: "var(--mint)" }}>
-                <span className="w" style={{ fontSize: 15, fontWeight: 600 }}>Grundat</span>
-                <span className="fact-num d">{c.foundedYear}</span>
-              </div>
-            ) : null}
-            {c.employees ? (
-              <div className="fact" style={{ background: "var(--water)" }}>
-                <span className="w" style={{ fontSize: 15, fontWeight: 600 }}>Anställda</span>
-                <span className="fact-num d">{c.employees}</span>
-              </div>
-            ) : null}
-            {c.pricingInfo ? (
-              <div className="fact" style={{ background: "var(--white)" }}>
-                <span className="w" style={{ fontSize: 15, fontWeight: 600 }}>Prisinformation</span>
-                <span className="fact-num d" style={{ fontSize: "clamp(28px, 3vw, 44px)" }}>{c.pricingInfo}</span>
-              </div>
-            ) : null}
-            {c.rutAvdrag && c.rutAvdrag !== "Okänt" ? (
-              <div className="fact" style={{ background: "var(--pale)" }}>
-                <span className="w" style={{ fontSize: 15, fontWeight: 600 }}>Erbjuder RUT-avdrag</span>
-                <span className="fact-num d">{c.rutAvdrag}</span>
-              </div>
-            ) : null}
-          </div>
-        </section>
-      )}
-
+      {/* 2. OM FIRMAN */}
       {c.about ? (
-        <section style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px) 112px" }}>
-          <div className="about">
-            <h2 className="d" style={{ margin: 0, fontSize: "clamp(44px, 4.8vw, 68px)", lineHeight: 0.9, letterSpacing: "-0.015em" }}>
-              Om {c.name}
-            </h2>
-            <div>
-              <p style={{ margin: "0 0 20px", maxWidth: "46ch", fontSize: 24, lineHeight: 1.4, fontWeight: 500 }}>
+        <section className="container" style={{ paddingBottom: "96px" }}>
+          <div className="split-layout">
+            <h2 className="h2-split">Om {c.name}</h2>
+            <div style={{ maxWidth: "38em" }}>
+              <p
+                style={{
+                  margin: aboutRest.length > 0 ? "0 0 18px" : 0,
+                  fontSize: "25px",
+                  fontWeight: 500,
+                  letterSpacing: "-0.015em",
+                  lineHeight: 1.4,
+                  color: "var(--ink)",
+                }}
+              >
                 {aboutFirst}
               </p>
-              {aboutRest.length > 0 && aboutRest.map((p, idx) => (
-                <p key={idx} style={{ margin: "0 0 16px", maxWidth: "58ch", fontSize: 17, color: "var(--text-2)" }}>
+              {aboutRest.map((p, idx) => (
+                <p
+                  key={idx}
+                  style={{
+                    margin: idx < aboutRest.length - 1 ? "0 0 16px" : 0,
+                    fontSize: "17.5px",
+                    lineHeight: 1.55,
+                    color: "var(--text-2)",
+                  }}
+                >
                   {p}
                 </p>
               ))}
@@ -262,131 +347,396 @@ export default async function CompanyPage({ params }) {
         </section>
       ) : null}
 
+      {/* 3. TJÄNSTER (stora piller) */}
       {c.services && c.services.length > 0 ? (
-        <section style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px) 112px" }}>
-          <h2 className="d" style={{ margin: "0 0 12px", fontSize: "clamp(44px, 5.2vw, 76px)", lineHeight: 0.9, letterSpacing: "-0.015em" }}>
+        <section className="container" style={{ paddingBottom: "96px" }}>
+          <h2 className="h2-split" style={{ marginBottom: "12px" }}>
             Tjänster
           </h2>
           {c.serviceAreas ? (
-            <p style={{ margin: "0 0 32px", maxWidth: "52ch", color: "var(--text-2)" }}>
-              Verksamhetsområde: {c.serviceAreas}.
+            <p style={{ margin: "0 0 24px", maxWidth: "56ch", color: "var(--text-2)" }}>
+              {c.serviceAreas}
+            </p>
+          ) : (
+            <div style={{ height: "12px" }} />
+          )}
+
+          <div className="service-pills">
+            {c.services.map((s, idx) => (
+              <span
+                key={s}
+                className="service-pill"
+                style={{
+                  background:
+                    idx === 0
+                      ? "var(--sun)"
+                      : SERVICE_PILL_COLORS[(idx - 1) % SERVICE_PILL_COLORS.length],
+                }}
+              >
+                {s}
+              </span>
+            ))}
+          </div>
+
+          {firstService && firstServiceDesc ? (
+            <p style={{ margin: "18px 0 0", maxWidth: "60ch", fontSize: "15.5px", color: "var(--text-2)" }}>
+              {firstService}: {firstServiceDesc}
             </p>
           ) : null}
-          <div className="svtiles">
-            {c.services.map((s, idx) => {
-              const desc = descMap.get(s.toLowerCase());
-              const isFirst = idx === 0;
-              return (
-                <div
-                  key={s}
-                  className={`svtile ${isFirst ? "svtile--2" : ""}`.trim()}
-                  style={{ background: isFirst ? "var(--sun)" : TILE_COLORS[(idx - 1) % TILE_COLORS.length] }}
-                >
-                  <span className="d" style={{ fontSize: isFirst ? "clamp(38px, 4vw, 56px)" : "clamp(30px, 3vw, 40px)", lineHeight: 0.9 }}>
-                    {s}
-                  </span>
-                  {desc && <span className="w" style={{ fontSize: 13, maxWidth: "40ch" }}>{desc}</span>}
-                </div>
-              );
-            })}
-          </div>
         </section>
       ) : null}
 
+      {/* KUNDOMDÖMEN (bevaras om data finns) */}
       {c.reviewSnippets && c.reviewSnippets.length > 0 ? (
-        <section style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px) 112px" }}>
-          <h2 className="d" style={{ margin: "0 0 24px", fontSize: "clamp(44px, 5.2vw, 76px)", lineHeight: 0.9, letterSpacing: "-0.015em" }}>
-            Vad kunder säger
-          </h2>
-          <div style={{ background: "var(--grout)", padding: 6, borderRadius: 12, display: "flex", flexDirection: "column", gap: 6 }}>
-            {c.reviewSnippets.map((q, i) => (
-              <blockquote key={i} style={{ margin: 0, padding: "20px 24px", background: "var(--white)", borderRadius: "var(--r-tile)", fontStyle: "italic", fontSize: 16, color: "var(--text-2)" }}>
-                ”{q}”
-              </blockquote>
-            ))}
+        <section className="container" style={{ paddingBottom: "96px" }}>
+          <div className="split-layout">
+            <h2 className="h2-split">Vad kunder säger</h2>
+            <div style={{ display: "flex", flexDirection: "column", gap: "var(--gap)" }}>
+              {c.reviewSnippets.map((q, i) => (
+                <blockquote
+                  key={i}
+                  style={{
+                    margin: 0,
+                    padding: "22px 26px",
+                    background: "var(--mint)",
+                    borderRadius: "var(--r-card)",
+                    fontSize: "17.5px",
+                    lineHeight: 1.55,
+                    color: "var(--ink)",
+                  }}
+                >
+                  ”{q}”
+                </blockquote>
+              ))}
+            </div>
           </div>
         </section>
       ) : null}
 
+      {/* 4. FÖRETAGSUPPGIFTER */}
       {infoRows.length > 0 && (
-        <section style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px) 112px" }}>
-          <h2 className="d" style={{ margin: "0 0 32px", fontSize: "clamp(44px, 5.2vw, 76px)", lineHeight: 0.9, letterSpacing: "-0.015em" }}>
-            Företagsuppgifter
-          </h2>
-          <div style={{ background: "var(--grout)", padding: 6, borderRadius: 12, display: "flex", flexDirection: "column", gap: 6 }}>
-            {infoRows.map(([label, val]) => (
-              <div key={label} className="kv">
-                <span className="w" style={{ fontSize: 14, color: "var(--text-3)" }}>{label}</span>
-                <span style={{ fontWeight: 600 }}>{val}</span>
+        <section className="container" style={{ paddingBottom: "104px" }}>
+          <div className="split-layout">
+            <h2 className="h2-split">Företagsuppgifter</h2>
+            <div>
+              <div className="details-card">
+                {infoRows.map(([label, val], idx) => (
+                  <div
+                    key={label}
+                    className={`details-row ${idx === infoRows.length - 1 ? "details-row--last" : ""}`.trim()}
+                  >
+                    <span className="details-label">{label}</span>
+                    <span className="details-val">{val}</span>
+                  </div>
+                ))}
               </div>
-            ))}
+              {c.lastVerified ? (
+                <p style={{ margin: "14px 0 0", fontSize: "14px", color: "var(--text-2)" }}>
+                  Uppgifterna verifierades senast {c.lastVerified}.
+                </p>
+              ) : null}
+            </div>
           </div>
-          {c.lastVerified ? (
-            <p className="w" style={{ margin: "16px 0 0", fontSize: 13, color: "var(--text-3)" }}>
-              Uppgifterna verifierades senast {c.lastVerified}.
-            </p>
-          ) : null}
         </section>
       )}
 
-      <section className="on-dark" style={{ background: "var(--ink)", color: "var(--white)", padding: "96px 0" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px)" }}>
-          <h2 className="d" style={{ margin: "0 0 32px", fontSize: "clamp(48px, 6vw, 88px)", lineHeight: 0.9, letterSpacing: "-0.015em" }}>
-            Kontakta {c.name}
-          </h2>
-          {c.phone ? (
-            <a className="big-call d" href={`tel:${c.phone.replace(/[^+\d]/g, "")}`}>
-              {c.phone}
-            </a>
-          ) : null}
-          <div className="contact-links w" style={{ margin: "40px 0 0", display: "flex", flexWrap: "wrap", gap: "12px 40px", fontSize: 16, fontWeight: 550 }}>
-            {c.email ? <a href={`mailto:${c.email}`}>{c.email}</a> : null}
-            {c.website && c.hasOwnWebsite !== false ? (
-              <a href={c.website} target="_blank" rel="noopener nofollow">
-                {c.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+      {/* 5. MÖRK SEKTION: KONTAKT + FLER HÖGT BETYGSATTA FIRMOR */}
+      <section className="dark-section on-dark">
+        <div className="container">
+          <div style={{ marginBottom: otherTopFirms.length > 0 ? "88px" : 0 }}>
+            <h2 className="h2-section" style={{ marginBottom: "24px" }}>
+              Kontakta {c.name}
+            </h2>
+
+            {c.phone ? (
+              <a
+                className="big-phone"
+                href={`tel:${c.phone.replace(/[^+\d]/g, "")}`}
+              >
+                {c.phone}
               </a>
             ) : null}
-            {c.address ? <span>{c.address}{c.postalCode ? `, ${c.postalCode}` : ""} {c.city}</span> : null}
+
+            <div className="contact-meta">
+              {c.email ? (
+                <a href={`mailto:${c.email}`} className="contact-link">
+                  {c.email}
+                </a>
+              ) : null}
+              {c.website && c.hasOwnWebsite !== false ? (
+                <a
+                  href={c.website}
+                  target="_blank"
+                  rel="noopener nofollow"
+                  className="contact-link"
+                >
+                  {c.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                </a>
+              ) : null}
+              {c.address ? (
+                <span>
+                  {c.address}{c.postalCode ? `, ${c.postalCode}` : ""} {c.city}
+                </span>
+              ) : null}
+            </div>
+
+            <p style={{ margin: "24px 0 0", maxWidth: "56ch", fontSize: "14.5px", color: "var(--on-dark)" }}>
+              Du kontaktar företaget direkt. Städtorget är en oberoende katalog och tar inte emot din förfrågan.
+            </p>
           </div>
-          <p style={{ margin: "32px 0 0", maxWidth: "58ch", fontSize: 15, color: "var(--on-dark-2)" }}>
-            Du kontaktar företaget direkt. Städtorget är en oberoende katalog och tar inte emot din förfrågan.
-          </p>
+
+          {otherTopFirms.length > 0 && (
+            <div>
+              <h2 className="more-heading">
+                Fler högt betygsatta firmor {prep} {cityInfo?.name ?? c.city}
+              </h2>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: "var(--gap)" }}>
+                {otherTopFirms.map((other) => (
+                  <Link
+                    key={other.slug}
+                    href={`/${other.citySlug}/${other.slug}/`}
+                    className="dark-row"
+                  >
+                    <span className="more-firm-name">{other.name}</span>
+                    <div className="dark-row-right">
+                      {other.reviews ? (
+                        <span className="dark-row-reviews">
+                          {other.reviews.toLocaleString("sv-SE")} omdömen
+                        </span>
+                      ) : null}
+                      <RatingBadge rating={other.rating} size="small" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      {otherTopFirms.length > 0 && (
-        <section style={{ maxWidth: 1280, margin: "0 auto", padding: "112px clamp(16px, 4vw, 32px)" }}>
-          <h2 className="d" style={{ margin: "0 0 12px", fontSize: "clamp(44px, 5.2vw, 76px)", lineHeight: 0.9, letterSpacing: "-0.015em" }}>
-            Fler högt betygsatta firmor {placePreposition(c.citySlug)} {cityInfo?.name ?? c.city}
-          </h2>
-          <p style={{ margin: "0 0 32px", maxWidth: "52ch", color: "var(--text-2)" }}>
-            Jämför gärna med fler firmor innan du bestämmer dig.
-          </p>
-          <div style={{ background: "var(--grout)", padding: 6, borderRadius: 12, display: "flex", flexDirection: "column", gap: 6 }}>
-            {otherTopFirms.map((other) => (
-              <Link key={other.slug} className="more" href={`/${other.citySlug}/${other.slug}/`}>
-                <span className="d" style={{ fontSize: "clamp(30px, 3vw, 44px)", lineHeight: 0.95 }}>
-                  {other.name}
-                </span>
-                <span className="w" style={{ fontSize: 14 }}>
-                  {formatCompanyLocation(other)}
-                </span>
-                {other.rating ? (
-                  <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                    <Pips rating={other.rating} size={18} />
-                    <span className="d" style={{ fontSize: 40, lineHeight: 0.9 }}>
-                      {other.rating.toFixed(1).replace(".", ",")}
-                    </span>
-                  </span>
-                ) : <span />}
-                <span className="w" style={{ fontSize: 14, textAlign: "right" }}>
-                  {other.reviews ? `${other.reviews} omdömen` : ""}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      <style>{`
+        .profile-head {
+          display: grid;
+          grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+          gap: var(--gap);
+          align-items: stretch;
+        }
+
+        .profile-head--single {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .profile-main-card {
+          background: var(--white);
+          border-radius: var(--r-hero);
+          padding: 40px;
+        }
+
+        .profile-cta {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+
+        .profile-rating-card {
+          background: var(--sun);
+          color: var(--ink);
+          border-radius: var(--r-hero);
+          padding: 32px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 24px;
+        }
+
+        .profile-rating-num {
+          font-size: clamp(120px, 12vw, 180px);
+          font-weight: 500;
+          letter-spacing: -0.07em;
+          line-height: 0.8;
+        }
+
+        .facts-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: var(--gap);
+          margin-top: var(--gap);
+        }
+
+        .fact-card {
+          border-radius: var(--r-card);
+          padding: 22px 24px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 10px;
+          color: var(--ink);
+        }
+
+        .fact-val {
+          font-size: clamp(42px, 4.4vw, 62px);
+          font-weight: 500;
+          letter-spacing: -0.05em;
+          line-height: 0.95;
+        }
+
+        .fact-val--sm {
+          font-size: clamp(24px, 2.6vw, 34px);
+          letter-spacing: -0.03em;
+          line-height: 1.1;
+        }
+
+        .fact-label {
+          font-size: 15px;
+          color: var(--text-2);
+          line-height: 1.35;
+        }
+
+        .service-pills {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--gap);
+        }
+
+        .service-pill {
+          display: inline-flex;
+          align-items: center;
+          padding: 14px 24px;
+          border-radius: var(--r-pill);
+          font-size: 22px;
+          font-weight: 600;
+          letter-spacing: -0.02em;
+          line-height: 1.1;
+          color: var(--ink);
+        }
+
+        .details-card {
+          background: var(--white);
+          border-radius: var(--r-card);
+          padding: 8px 24px;
+        }
+
+        .details-row {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+          gap: 16px;
+          padding: 16px 0;
+          border-bottom: 1px solid var(--pale);
+          align-items: baseline;
+        }
+
+        .details-row--last {
+          border-bottom: 0;
+        }
+
+        .details-label {
+          font-size: 15px;
+          color: var(--text-2);
+        }
+
+        .details-val {
+          font-weight: 600;
+          color: var(--ink);
+          overflow-wrap: break-word;
+        }
+
+        .big-phone {
+          display: inline-block;
+          font-size: clamp(56px, 8.4vw, 128px);
+          font-weight: 500;
+          letter-spacing: -0.06em;
+          line-height: 1;
+          color: var(--sun);
+          margin-bottom: 24px;
+        }
+
+        .big-phone:hover {
+          text-decoration: underline;
+          text-underline-offset: 8px;
+          text-decoration-thickness: 4px;
+        }
+
+        .contact-meta {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          font-size: 16px;
+          color: var(--on-dark);
+        }
+
+        .contact-link {
+          width: fit-content;
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
+
+        .contact-link:hover {
+          color: var(--sun);
+        }
+
+        .more-heading {
+          margin: 0 0 24px;
+          font-size: clamp(30px, 3vw, 42px);
+          font-weight: 600;
+          letter-spacing: -0.035em;
+          line-height: 1.05;
+        }
+
+        .more-firm-name {
+          font-size: 26px;
+          font-weight: 600;
+          letter-spacing: -0.03em;
+          line-height: 1.15;
+        }
+
+        @media (max-width: 1100px) {
+          .profile-head {
+            grid-template-columns: minmax(0, 1fr);
+          }
+          .profile-rating-card {
+            flex-direction: row;
+            align-items: center;
+            flex-wrap: wrap;
+          }
+          .profile-rating-num {
+            font-size: clamp(80px, 14vw, 120px);
+          }
+        }
+
+        @media (max-width: 760px) {
+          .profile-main-card {
+            padding: 24px;
+          }
+          .profile-rating-card {
+            padding: 24px;
+          }
+          .facts-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .fact-card {
+            padding: 18px;
+          }
+          .service-pill {
+            padding: 10px 18px;
+            font-size: 17px;
+          }
+          .details-card {
+            padding: 6px 18px;
+          }
+          .details-row {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 4px;
+            padding: 14px 0;
+          }
+          .big-phone {
+            font-size: clamp(40px, 11vw, 56px);
+          }
+          .more-firm-name {
+            font-size: 21px;
+          }
+        }
+      `}</style>
     </>
   );
 }
