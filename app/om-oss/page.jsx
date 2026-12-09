@@ -3,7 +3,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.jsx";
 export const metadata = {
   title: "Om oss",
   description:
-    "Städtorget är en oberoende katalog över städfirmor i Sveriges största städer. Läs om hur vi samlar in och verifierar uppgifterna.",
+    "Städtorget är en oberoende katalog över städfirmor i Sveriges största städer. Läs om hur vi samlar in och uppdaterar uppgifterna.",
   alternates: { canonical: "/om-oss/" },
 };
 
@@ -30,11 +30,11 @@ export default function OmOssPage() {
 
             <h2>Hur aktuella är uppgifterna?</h2>
             <p>
-              Varje företagsprofil visar när uppgifterna senast verifierades. Hittar du
+              Varje företagsprofil visar när uppgifterna senast uppdaterades. Hittar du
               något som inte stämmer, eller driver du en städfirma som vill uppdatera
-              sin profil? Hör av dig till{" "}
+              eller avpublicera sin profil? Hör av dig till{" "}
               <a href="mailto:info@stadtorget.se">info@stadtorget.se</a>{" "}
-              så rättar vi det.
+              så åtgärdar vi det omgående.
             </p>
 
             <h2>För städfirmor</h2>

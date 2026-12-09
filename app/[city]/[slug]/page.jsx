@@ -470,11 +470,19 @@ export default async function CompanyPage({ params }) {
                   </div>
                 ))}
               </div>
-              {c.lastVerified ? (
-                <p style={{ margin: "14px 0 0", fontSize: "14px", color: "var(--text-2)" }}>
-                  Uppgifterna verifierades senast {c.lastVerified}.
-                </p>
-              ) : null}
+              <p style={{ margin: "14px 0 0", fontSize: "14px", color: "var(--text-2)" }}>
+                {c.lastVerified
+                  ? `Uppgifterna hämtades från offentliga källor och uppdaterades senast ${c.lastVerified}. `
+                  : "Uppgifterna hämtades från offentliga källor. "}
+                Stämmer något inte?{" "}
+                <a
+                  href="mailto:info@stadtorget.se"
+                  style={{ color: "inherit", textDecoration: "underline" }}
+                >
+                  Hör av dig till info@stadtorget.se
+                </a>{" "}
+                så rättar eller avpublicerar vi profilen.
+              </p>
             </div>
           </div>
         </section>
