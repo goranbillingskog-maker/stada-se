@@ -3,6 +3,12 @@ const nextConfig = {
   trailingSlash: true,
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.stadtorget.se" }],
+        destination: "https://stadtorget.se/:path*",
+        permanent: true,
+      },
       { source: "/stockholm/vasaglansen-ab/", destination: "/vasastan/vasaglansen-ab/", permanent: true },
       { source: "/stockholm/hembry-ab/", destination: "/vasastan/hembry-ab/", permanent: true },
       { source: "/stockholm/stadfen-ab/", destination: "/vasastan/stadfen-ab/", permanent: true },

@@ -12,8 +12,42 @@ import {
 import CompanyCard from "../../../../components/CompanyCard.jsx";
 import Breadcrumbs from "../../../../components/Breadcrumbs.jsx";
 import Accordion from "../../../../components/Accordion.jsx";
+import {
+  CityPriceSection,
+  CitySelectionNote,
+  ServiceChecklistSection,
+} from "../../../../components/CityContentBlocks.jsx";
 import { JsonLd } from "../../../../components/Ui.jsx";
 import serviceCityContent from "../../../../data/service_city_content.json";
+import { getServiceCityContent } from "../../../../lib/serviceCityContent.js";
+
+function renderInlineLinks(text) {
+  if (!text) return null;
+  const parts = [];
+  const regex = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let lastIndex = 0;
+  let match;
+  let key = 0;
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    parts.push(
+      <Link
+        key={key++}
+        href={match[2]}
+        style={{ textDecoration: "underline", color: "var(--ink)" }}
+      >
+        {match[1]}
+      </Link>
+    );
+    lastIndex = regex.lastIndex;
+  }
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts;
+}
 
 export const dynamicParams = false;
 
@@ -30,6 +64,7 @@ export async function generateMetadata({ params }) {
   const isB2B = ["kontorsstadning", "byggstadning", "trappstadning"].includes(service);
   const contentKey = `${s.slug}/${cityInfo.slug}`;
   const customContent = serviceCityContent[contentKey] || null;
+  const richContent = getServiceCityContent(s.slug, cityInfo.slug);
   const prep = placePreposition(cityInfo.slug);
 
   const rated = list.filter((c) => c.rating);
@@ -41,15 +76,20 @@ export async function generateMetadata({ params }) {
   const replacePlaceholders = (text) => {
     if (!text) return "";
     return text
+      .replaceAll("{antal}", list.length)
       .replaceAll("[ANTAL FÖRETAG]", list.length)
       .replaceAll("[BETYG]", avg || "[VÄRDE SAKNAS]");
   };
 
-  const title = customContent?.title
+  const title = richContent?.titleTag
+    ? { absolute: replacePlaceholders(richContent.titleTag) }
+    : customContent?.title
     ? replacePlaceholders(customContent.title)
     : `${s.name} ${prep} ${cityInfo.name} – jämför ${list.length} städfirmor`;
 
-  const description = customContent?.description
+  const description = richContent?.metaDescription
+    ? replacePlaceholders(richContent.metaDescription)
+    : customContent?.description
     ? replacePlaceholders(customContent.description)
     : isB2B
     ? `${s.name} ${prep} ${cityInfo.name}: jämför ${list.length} städfirmor med Google-omdömen och priser. Kontakta firmorna direkt – helt gratis.`
@@ -116,17 +156,30 @@ export default async function ServiceCityPage({ params }) {
 
   const contentKey = `${s.slug}/${cityInfo.slug}`;
   const customContent = serviceCityContent[contentKey] || null;
+  const richContent = getServiceCityContent(s.slug, cityInfo.slug);
 
   const replacePlaceholders = (text) => {
     if (!text) return "";
     return text
+      .replaceAll("{antal}", companies.length)
       .replaceAll("[ANTAL FÖRETAG]", companies.length)
       .replaceAll("[BETYG]", avg || "[VÄRDE SAKNAS]");
   };
 
-  const introText = customContent
+  const introText = richContent?.intro
+    ? renderInlineLinks(replacePlaceholders(richContent.intro))
+    : customContent
     ? replacePlaceholders(customContent.introtext)
     : `${s.intro} ${prep.charAt(0).toUpperCase() + prep.slice(1)} ${cityInfo.name} listar vi ${companies.length} städfirmor som erbjuder ${s.name.toLowerCase()}${avg ? `, med ett genomsnittligt betyg på ${avg} av 5` : ""}.${withRut && !isB2B ? ` ${withRut} av dem erbjuder RUT-avdrag.` : ""} Jämför och kontakta firmorna direkt nedan.`;
+
+  const faqItems =
+    richContent?.faq && richContent.faq.length > 0
+      ? richContent.faq
+      : customContent?.faq && customContent.faq.length > 0
+      ? customContent.faq.map((f) => ({ question: f.q, answer: f.a }))
+      : [];
+
+  const rutSection = customContent?.faktaruta || richContent?.rutBox || null;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -157,14 +210,14 @@ export default async function ServiceCityPage({ params }) {
   };
 
   const faqJsonLd =
-    customContent && customContent.faq && customContent.faq.length > 0
+    faqItems.length > 0
       ? {
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: customContent.faq.map((f) => ({
+          mainEntity: faqItems.map((f) => ({
             "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
           })),
         }
       : null;
@@ -215,18 +268,35 @@ export default async function ServiceCityPage({ params }) {
           </p>
         )}
 
-        {customContent?.faq && customContent.faq.length > 0 && (
+        {richContent?.prices && richContent.prices.length > 0 && (
+          <CityPriceSection
+            cityName={cityInfo.name}
+            prep={prep}
+            heading={richContent.priceHeading}
+            columns={richContent.priceColumns}
+            prices={richContent.prices}
+            note={richContent.priceNote}
+            badge="Ungefärliga priser"
+          />
+        )}
+
+        {richContent?.checklist && richContent.checklist.length > 0 && (
+          <ServiceChecklistSection
+            title={richContent.checklistHeading}
+            items={richContent.checklist}
+          />
+        )}
+
+        {faqItems.length > 0 && (
           <div className="split-layout" style={{ marginTop: "72px", marginBottom: "48px" }}>
             <h2 className="h2-split">
               Vanliga frågor om {s.name.toLowerCase()} {prep} {cityInfo.name}
             </h2>
-            <Accordion
-              items={customContent.faq.map((f) => ({ question: f.q, answer: f.a }))}
-            />
+            <Accordion items={faqItems} />
           </div>
         )}
 
-        {customContent?.faktaruta && (
+        {rutSection && (
           <div
             style={{
               marginTop: "40px",
@@ -238,10 +308,10 @@ export default async function ServiceCityPage({ params }) {
             }}
           >
             <h2 className="h2-filter" style={{ marginBottom: "12px" }}>
-              {customContent.faktaruta.title}
+              {rutSection.title}
             </h2>
             <p style={{ margin: 0, maxWidth: "65ch", lineHeight: 1.55 }}>
-              {customContent.faktaruta.text}
+              {rutSection.text}
             </p>
           </div>
         )}
@@ -290,6 +360,10 @@ export default async function ServiceCityPage({ params }) {
           </Link>
           .
         </p>
+
+        {richContent?.updated && (
+          <CitySelectionNote lastUpdated={richContent.updated} />
+        )}
       </section>
     </>
   );
