@@ -21,6 +21,16 @@ import { JsonLd } from "../../../../components/Ui.jsx";
 import serviceCityContent from "../../../../data/service_city_content.json";
 import { getServiceCityContent } from "../../../../lib/serviceCityContent.js";
 
+function splitIntro(text) {
+  if (!text) return { lead: "", rest: "" };
+  const sentences = text.split(/(?<=\.)\s+/);
+  if (sentences.length <= 2) return { lead: text, rest: "" };
+  return {
+    lead: sentences.slice(0, 2).join(" "),
+    rest: sentences.slice(2).join(" "),
+  };
+}
+
 function renderInlineLinks(text) {
   if (!text) return null;
   const parts = [];
@@ -166,11 +176,18 @@ export default async function ServiceCityPage({ params }) {
       .replaceAll("[BETYG]", avg || "[VÄRDE SAKNAS]");
   };
 
-  const introText = richContent?.intro
-    ? renderInlineLinks(replacePlaceholders(richContent.intro))
+  const resolvedRichIntro = richContent?.intro
+    ? replacePlaceholders(richContent.intro)
+    : null;
+  const splitRichIntro = resolvedRichIntro ? splitIntro(resolvedRichIntro) : null;
+
+  const introText = splitRichIntro
+    ? renderInlineLinks(splitRichIntro.lead)
     : customContent
     ? replacePlaceholders(customContent.introtext)
     : `${s.intro} ${prep.charAt(0).toUpperCase() + prep.slice(1)} ${cityInfo.name} listar vi ${companies.length} städfirmor som erbjuder ${s.name.toLowerCase()}${avg ? `, med ett genomsnittligt betyg på ${avg} av 5` : ""}.${withRut && !isB2B ? ` ${withRut} av dem erbjuder RUT-avdrag.` : ""} Jämför och kontakta firmorna direkt nedan.`;
+
+  const introRest = splitRichIntro?.rest ? renderInlineLinks(splitRichIntro.rest) : null;
 
   const faqItems =
     richContent?.faq && richContent.faq.length > 0
@@ -239,7 +256,7 @@ export default async function ServiceCityPage({ params }) {
           ]}
         />
 
-        <div style={{ maxWidth: "840px", marginBottom: "48px" }}>
+        <div style={{ maxWidth: "840px", marginBottom: richContent ? "32px" : "48px" }}>
           <h1 className="h1-city" style={{ marginBottom: "20px" }}>
             {s.name} {prep} {cityInfo.name}
           </h1>
@@ -248,15 +265,25 @@ export default async function ServiceCityPage({ params }) {
           </p>
         </div>
 
-        <p style={{ margin: "0 0 16px", fontSize: "15px", color: "var(--text-2)" }}>
-          Listan sorteras efter Google-betyg.
-        </p>
+        <div id="firmor" style={{ scrollMarginTop: "24px" }}>
+          <p style={{ margin: "0 0 16px", fontSize: "15px", color: "var(--text-2)" }}>
+            Listan sorteras efter Google-betyg.
+          </p>
 
-        <div className="firm-grid" style={{ marginBottom: "48px" }}>
-          {companies.map((c) => (
-            <CompanyCard key={c.slug} company={c} hideRut={isB2B} />
-          ))}
+          <div className="firm-grid" style={{ marginBottom: "48px" }}>
+            {companies.map((c) => (
+              <CompanyCard key={c.slug} company={c} hideRut={isB2B} />
+            ))}
+          </div>
         </div>
+
+        {introRest && (
+          <div style={{ maxWidth: "68ch", marginBottom: "16px" }}>
+            <p style={{ margin: 0, fontSize: "17px", lineHeight: 1.65, color: "var(--text-2)" }}>
+              {introRest}
+            </p>
+          </div>
+        )}
 
         {s.slug === "flyttstadning" && cityInfo.slug === "sodermalm" && (
           <p style={{ margin: "0 0 36px", fontSize: "15.5px", color: "var(--text-2)" }}>
@@ -281,10 +308,25 @@ export default async function ServiceCityPage({ params }) {
         )}
 
         {richContent?.checklist && richContent.checklist.length > 0 && (
-          <ServiceChecklistSection
-            title={richContent.checklistHeading}
-            items={richContent.checklist}
-          />
+          <>
+            <ServiceChecklistSection
+              title={richContent.checklistHeading}
+              items={richContent.checklist}
+            />
+            <p style={{ margin: "20px 0 0", fontSize: "15.5px" }}>
+              <a
+                href="#firmor"
+                style={{
+                  display: "inline-block",
+                  fontWeight: 600,
+                  color: "var(--ink)",
+                  textDecoration: "underline",
+                }}
+              >
+                Jämför de {companies.length} firmorna ovan ↑
+              </a>
+            </p>
+          </>
         )}
 
         {faqItems.length > 0 && (
@@ -362,7 +404,11 @@ export default async function ServiceCityPage({ params }) {
         </p>
 
         {richContent?.updated && (
-          <CitySelectionNote lastUpdated={richContent.updated} />
+          <CitySelectionNote
+            title="Så väljer vi ut firmorna"
+            text="Städfirmorna i listan sorteras efter Google-betyg och antal omdömen. Inga placeringar är betalda — Städtorget är helt gratis att använda och du kontaktar firman direkt."
+            lastUpdated={richContent.updated}
+          />
         )}
       </section>
     </>
