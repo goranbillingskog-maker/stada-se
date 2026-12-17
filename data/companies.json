@@ -34,7 +34,9 @@
     "place_id": "ChIJU-PErpDNX0YRZe4xRdPgHnQ",
     "data_confidence": "Low - website found matches business name and city but could not be crawled successfully in this research pass (site returned no extractable content on attempted pages); org number, phone, email, employees, founding year, and other operational details could not be confirmed from independent registry sources within this pass. Address/city match Google data.",
     "sources": "https://www.rslokalvard.se|https://maps.google.com/?cid=8367372355704581733",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Clean Move AB",
@@ -108,7 +110,8 @@
     "place_id": "ChIJHa_suGLPX0YR2P6coD2RcRs",
     "data_confidence": "Medium - legal entity, org number, board members (Klas Mattias Gertson, Lars Gert Olof Persson) and strong third-party review data (Reco.se) confirmed via registry and review platform. Phone, email, founding year, employees, and detailed service descriptions could not be fully extracted from the live website in this research pass. Address matches Google data.",
     "sources": "https://www.fixochfint.se|https://www.reco.se|https://maps.google.com/?cid=1977521405266034392",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "GG24 Städfirma",
@@ -219,7 +222,9 @@
     "place_id": "ChIJZ7iC1KLJX0YRXVJ6N7VCt2g",
     "data_confidence": "Medium - company, website, and Uppsala office address/staff independently confirmed. However, there is a significant discrepancy between the pre-filled Google rating (5.0, 4 reviews, copied here per instructions) and a much lower Uppsala-specific Reco.se rating (2.0/5, 1 review, marked unverified/low credibility with an overbilling complaint). Company-wide review sentiment is mixed across platforms. No genuine attributable review snippets could be included without risking a skewed impression, so review_snippets was left empty; see other_ratings and about for the full context of this conflict.",
     "sources": "https://www.hemrex.se|https://www.reco.se|https://maps.google.com/?cid=7545573046769832541",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Putspolarna i Uppsala AB",
@@ -256,7 +261,8 @@
     "place_id": "ChIJ8zoHmWO6IEQRS8habbhbqqo",
     "data_confidence": "Medium - website and address/phone confirmed genuine match, but company is very new (2024) so org_number, employee count and founder names could not be found in any business registry (allabolag/hitta/ratsit); no attributed customer review quotes located yet despite strong 4.9 Google rating.",
     "sources": "https://www.putspolarna.se/|https://www.putspolarna.se/om-oss|https://www.putspolarna.se/flyttstad|https://www.putspolarna.se/abonnemang|https://www.putspolarna.se/policies?tab=integritet|https://www.putspolarna.se/policies?tab=villkor",
-    "last_verified": "2026-07-03"
+    "last_verified": "2026-07-03",
+    "garanti": true
   },
   {
     "company_name": "Upplands Fönsterputs AB",
@@ -330,7 +336,9 @@
     "place_id": "ChIJOWZddENM_UIRsIathpsdpUE",
     "data_confidence": "Medium - org_number and founding date confirmed via registry (hitta.se), but the registered legal address (Torgny Segerstedts Allé 27B) differs from the pre-filled Google/operational address (Bäverns gränd 15B); this is explained by Bolio AB's confirmed takeover of Take It Easy's home-cleaning customer base, but the exact current legal/operational status of Take It Easy AB as a standalone entity could not be fully verified.",
     "sources": "https://www.hitta.se/verksamhet/take-it-easy-ab-hcqxdllrs?revealNumber=46765586877|https://www.reco.se/bolio|https://bolio.se/kontakt/|https://bolio.se/om-oss/",
-    "last_verified": "2026-07-03"
+    "last_verified": "2026-07-03",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Bolio Uppsala - Hemstäd, flyttstäd & fönsterputs",
@@ -367,7 +375,9 @@
     "place_id": "ChIJ-WaUHDDNX0YR1fLRCS6DE7o",
     "data_confidence": "High - website, registered address, org_number, founding date and employee count all confirmed via multiple registries (hitta.se, allabolag); relationship with Take It Easy AB independently confirmed via Bolio's own Reco.se review response.",
     "sources": "https://bolio.se/|https://bolio.se/om-oss/|https://bolio.se/kontakt/|https://www.reco.se/bolio|https://www.hitta.se/verksamhet/bolio-ab-acssteemn|https://www.hitta.se/verksamhet/bolio-ab-acssteemn",
-    "last_verified": "2026-07-03"
+    "last_verified": "2026-07-03",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "N&L Städservice AB",
@@ -404,7 +414,8 @@
     "place_id": "ChIJezJksTTLX0YROs697a3Aj2Q",
     "data_confidence": "Medium - org_number, founder, founding year, employee count and financials strongly confirmed via allabolag/ratsit matching the exact address; however phone number was sourced from a third-party directory (not the company's own site, whose subpages returned 404 on crawl) and no logo/image URLs or attributed review quotes could be located.",
     "sources": "https://nlstadservice.se/|https://www.allabolag.se/foretag/nl-st%C3%A4dservice-ab/uppsala/st%C3%A4dservice/2KIUWTBI5YH6T|https://www.ratsit.se/5594563487-N%26L_Stadservice_AB|https://www.xn--allastdfretag-gfb6y.se/foretag/n-l-stadservice-ab",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Greensafe AB Städfirma Uppsala Stockholm Enköping",
@@ -478,7 +489,8 @@
     "place_id": "ChIJ9aQXYmPNX0YRRxp1mdsMBHg",
     "data_confidence": "Medium - website content, founding story, org_number and phone confirmed via allabolag/merinfo, but the company's registered legal address is actually Stallarholmsvägen 31 in Bandhagen/Stockholm (c/o UTE Tak Stockholm AB) rather than the Uppsala address used for local operations/Google listing; founder names were not identified (only board member Hanna Hackman found in registry).",
     "sources": "https://stadtagen.se/|https://stadtagen.se/om-oss/|https://www.allabolag.se/5591030365/stadtagen-uppsala-ab|https://www.merinfo.se/foretag/St%C3%A4dtagen-Uppsala-AB-5591030365/2kgr6n1-1msk6/styrelse-koncern|https://www.allabolag.se/5591030365/adresser",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Upplands Cleaning AB",
@@ -552,7 +564,8 @@
     "place_id": "ChIJfc7n_KXOX0YRvO5dVxXE10Q",
     "data_confidence": "Low - Rozen Clean har sitt registrerade huvudkontor i Stockholm (Labradorgatan 24) och den Uppsala-adress som anges i Google-data (Storgatan 27) kunde inte oberoende bekräftas via bolagets egen webbplats eller andra källor; en annan katalogtjänst anger dessutom en tredje Uppsala-adress (Gräslöksgatan 1). Telefonnummer specifikt för Uppsala-kontoret saknas. Recensionscitat är hämtade från bolagets allmänna omdömen och kan avse andra orter än Uppsala.",
     "sources": "https://rozenclean.se/|https://rozenclean.se/kontakt|https://www.allabolag.se/foretag/rozen-clean-ab/stockholm/stadning/",
-    "last_verified": "2026-07-03"
+    "last_verified": "2026-07-03",
+    "garanti": true
   },
   {
     "company_name": "Städ & Fönsterputs i Uppland AB",
@@ -626,7 +639,8 @@
     "place_id": "ChIJLTYpywbMX0YR-qlZD_r0CbY",
     "data_confidence": "Medium - webbplats, grundare, grundandeår och kontaktuppgifter väl bekräftade. Bolagets registrerade adress hos Bolagsverket avviker (c/o redovisningsbyrå på Västra Ågatan 16) från den besöksadress (Kungsängens Gård 6B) som anges i Google-data, vilket är vanligt förekommande för svenska aktiebolag. Org.nr och exakt antal anställda kunde inte säkerställas.",
     "sources": "https://klockrent.nu/|https://klockrent.nu/kontakt/|https://klockrent.nu/om-oss/",
-    "last_verified": "2026-07-03"
+    "last_verified": "2026-07-03",
+    "garanti": true
   },
   {
     "company_name": "CK Home & Garden Service",
@@ -774,7 +788,8 @@
     "place_id": "ChIJdYQ2_mOhU0YRUihhLUUlurg",
     "data_confidence": "Medium — saknar telefon/e-post och exakt postnummer; org.nr och anställdatal verifierat via Allabolag",
     "sources": "https://malmomaids.se/|https://www.allabolag.se/foretag/malm%C3%B6-maids-and-home-services-ab/malm%C3%B6/st%C3%A4dservice/2KHISFMI5YH6T",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Hemfrid",
@@ -811,7 +826,8 @@
     "place_id": "ChIJNc0_7v6jU0YRpiwXRoZHLKI",
     "data_confidence": "Medium — nationellt bolag utan Malmö-specifik adress; siffror avser hela koncernen, inte enbart Malmö-kontoret",
     "sources": "syna.se | boolag.se | prospektly.se | hemfrid.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "WilFix",
@@ -852,7 +868,9 @@
     "has_own_website": "Ja",
     "website_opportunity": "Nej",
     "website_type": "Professionell webbplats",
-    "website_notes": ""
+    "website_notes": "",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "SeBra Fönsterputs",
@@ -963,7 +981,8 @@
     "place_id": "ChIJ9-qeDaNvlqkRp61YoRQNlnQ",
     "data_confidence": "Low — omsättning endast 19 tkr och 0 anställda registrerat (mycket litet bolag), tyder på nystartad/begränsad verksamhet",
     "sources": "https://www.scandiclean.se/|https://www.hitta.se/verksamhet/scandiclean-ab-fapyfhcst",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Malmö Städ",
@@ -1000,7 +1019,8 @@
     "place_id": "ChIJSd21TcqjU0YRdl4RYLUMbgc",
     "data_confidence": "Low — inget organisationsnummer hittat trots sökning (varken på webbplatsen eller Allabolag); kan vara enskild firma eller registrerad under annat namn",
     "sources": "https://xn--malmstd-bxa3n.se/",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Totalstäd i Malmö",
@@ -1259,7 +1279,8 @@
     "place_id": "ChIJ5VnFtjehU0YRoc1mx653uzc",
     "data_confidence": "High — fullständig kontaktinfo, adress, org.nr och tjänsteutbud verifierat direkt via egen webbplats samt korsverifierat mot Allabolag",
     "sources": "https://easycleansyd.se/|https://www.allabolag.se/foretag/easy-clean-syd-ab/malm%C3%B6/st%C3%A4dservice/2KGD9SGI5YH6T",
-    "last_verified": "2026-07-04"
+    "last_verified": "2026-07-04",
+    "garanti": true
   },
   {
     "company_name": "Öresundsrengöring",
@@ -1296,7 +1317,8 @@
     "place_id": "ChIJaRJh-R6hU0YRf_lXCgjKwgI",
     "data_confidence": "High — org.nr, adress, omsättning och betyg korsverifierade mellan hitta.se och egen webbplats",
     "sources": "https://www.hitta.se/verksamhet/oresunds-rengoring-jjcqbbyfh|https://oresundsrengoring.com/",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "flytthjalp": true
   },
   {
     "company_name": "KS Städ & Fönsterputsning",
@@ -1370,7 +1392,8 @@
     "place_id": "ChIJk_kX-QrMX0YR8NtIFo_s3fk",
     "data_confidence": "High - official website (mellstad.se) confirmed matching Uppsala office and registry (Allabolag org.nr 556068-8300, postadress Adilsgatan 9a matches exactly). Minor gap: company narrative says founded 1957 while formal Aktiebolag registration date per Allabolag is 1959-05-13 (likely incorporation lagged actual business start by 2 years, common pattern - used 1957 as founding per company's own history). Employees figure varies by source (235 vs 300 group-wide); used Allabolag's per-entity figure.",
     "sources": "https://mellstad.se/|https://mellstad.se/vara-kontor/uppsala/|https://www.allabolag.se/foretag/mellansvenska-st%C3%A4d-aktiebolag/uppsala/st%C3%A4dservice/2JYOUJWI5YH6T|https://maps.google.com/?cid=18004806984595463152",
-    "last_verified": "2026-07-03"
+    "last_verified": "2026-07-03",
+    "garanti": true
   },
   {
     "company_name": "Uppsala Clean Master Service HB",
@@ -1407,7 +1430,8 @@
     "place_id": "ChIJySdURSnKX0YRhxlgMDfFC84",
     "data_confidence": "Medium - website (cleanmaster.se) confirmed via matching phone number (018-418 04 18 appears in both Allabolag registry and site) and Uppsala/Stockholm service area, though the site does not display the exact street address or org.nr for direct cross-check. Founded_year is uncertain: company claims \"over 20 years experience\" (would imply pre-2006) while Hitta.se registry-style listing shows \"aktiv sedan 2010\"; used 2010 as the more concrete/verifiable date since the 20-year claim may describe operator experience rather than this HB entity's start. No founder name could be confirmed. No genuine review snippets found.",
     "sources": "https://cleanmaster.se/|https://www.allabolag.se/bokslut/uppsala-clean-master-service-handelsbolag/uppsala/stc3a4dservice/4GDNQO7I5YH6T|https://maps.google.com/?cid=14847177437382449543",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Coreclean AB",
@@ -1481,7 +1505,8 @@
     "place_id": "ChIJU0bvci5QXkYRu11kBGRHI7M",
     "data_confidence": "High - website, registry (org.nr, VD, grundare) och Google-recensioner bekräftade. Notera: HomeMaid Uppsala är ett lokalkontor under det nationella bolaget HomeMaid AB (publ); org.nr, grundare och antal anställda avser hela koncernen, inte enbart Uppsala-kontoret.",
     "sources": "https://homemaid.se/kontakta-oss/u-o/uppsala|https://homemaid.se/|https://www.hitta.se/homemaid+ab/uppsala/knvxapvz",
-    "last_verified": "2026-07-03"
+    "last_verified": "2026-07-03",
+    "garanti": true
   },
   {
     "company_name": "NOX",
@@ -1518,7 +1543,9 @@
     "place_id": "ChIJ8Tds0fPLX0YRG79CGm7Vjc8",
     "data_confidence": "High - website, registry (org.nr, registreringsdatum) och recensioner bekräftade. Grundarenas namn anges inte publikt (beskrivs endast som \"tre 20-åriga killar\"); anställda enligt registret (34) skiljer sig från företagets egen uppgift på hemsidan (ca 60).",
     "sources": "https://www.noxab.se/|https://www.noxab.se/om-oss/",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Hemfrid i Uppsala AB",
@@ -1555,7 +1582,8 @@
     "place_id": "ChIJuQDalvnLX0YR_VfOtz5hLDE",
     "data_confidence": "Medium - website och registry bekräftade, men Hemfrid i Uppsala är ett lokalkontor under det nationella bolaget Hemfrid i Sverige AB (ingen egen org.nr för Uppsala). Grundarens namn (person) hittades ej i källorna; endast grundningsår 1996 är dokumenterat. Anställda avser hela koncernen.",
     "sources": "https://www.hemfrid.se/|https://se.linkedin.com/company/hemfrid-ab",
-    "last_verified": "2026-07-03"
+    "last_verified": "2026-07-03",
+    "garanti": true
   },
   {
     "company_name": "Mälardalen Rent - Cleaning Company Uppsala",
@@ -1592,7 +1620,9 @@
     "place_id": "ChIJ_8eZV1DJX0YRpt546R47CoI",
     "data_confidence": "High - website och registry bekräftade (adress, telefon matchar). Ingen grundares namn eller sociala medier hittades trots riktad sökning. Registreringsår (2011) skiljer sig från företagets marknadsföringsuppgift om \"20 års branschvana\".",
     "sources": "https://www.malardalenrent.se/|https://www.hitta.se",
-    "last_verified": "2026-07-03"
+    "last_verified": "2026-07-03",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Ren Jämt i Uppsala AB",
@@ -1666,7 +1696,9 @@
     "place_id": "ChIJ1Xfh-CrlPkcRkZkAfJtXJk4",
     "data_confidence": "Medium - website och adress bekräftade, men bolagsstrukturen är oklar. Företagets hemsida anger org.nr 559438-2946, som enligt en registerkälla tillhör ett näraliggande bolag (Bostadsskötarna i Sverige AB) i en pågående sammanslagning (\"Städcentrum och Bostadsskötarna blir ett\"). En separat, oberoende nyhetsartikel (UNT) beskriver registreringen av \"Städcentrum i Uppland AB\" i augusti 2023 med Pooya Nasseri Mashadi som styrelseledamot. Uppgifter om anställda (8) och grundare bygger på dessa delvis motstridiga källor.",
     "sources": "https://stadcentrum.se/|https://www.unt.se/naringsliv/nyetableringar/artikel/stadcentrum-i-uppland-ab-nytt-foretag-startar-i-uppsala/r3m2q18l",
-    "last_verified": "2026-07-03"
+    "last_verified": "2026-07-03",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Fejax AB - Cleaning Company Uppsala",
@@ -1703,7 +1735,8 @@
     "place_id": "ChIJJxKxjVXJX0YRdbF6zyLC3Bo",
     "data_confidence": "Medium - website, adress och telefon bekräftade; registry bekräftar org.nr och grundningsår. Notera: bolagets registrerade namn hos Bolagsverket är \"FEJAX Aktiebolag\" medan hemsidan även använder varumärkesnamnet \"Fejax Allservice AB\" i vissa sammanhang. Registret anger endast 1 anställd trots företagets långa historia och kända grundare. Inga sociala medier kunde bekräftas tillhöra företaget (skiljs från grundarens personliga mediekanaler).",
     "sources": "https://www.fejax.se/|https://www.bolagsfakta.se|https://www.hitta.se",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "HomeMaid",
@@ -1740,7 +1773,8 @@
     "place_id": "ChIJwZ_6Zq-mU0YRz1-1GGQyc10",
     "data_confidence": "High — stort börsnoterat bolag med fullständig och samstämmig registerdata, betyg och adress verifierade via flera källor",
     "sources": "https://www.hitta.se/verksamhet/homemaid-ab-akgbzlmmn|https://karriar.homemaid.se/locations/malmo",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Kvalitetsputs",
@@ -1777,7 +1811,8 @@
     "place_id": "ChIJl_oigWOhU0YR-u4bF3WD4A0",
     "data_confidence": "Medium — kontaktinfo och registerdata verifierad men två olika gatunummer (5 resp. 3) förekommer mellan källor; grundningsår saknas",
     "sources": "https://www.kvalitetsputs.com/|https://www.hitta.se/f%C3%B6retagsinformation/kvalitetsputs+i%20sverige%20ab/5595441857",
-    "last_verified": "2026-07-04"
+    "last_verified": "2026-07-04",
+    "garanti": true
   },
   {
     "company_name": "God Service",
@@ -1814,7 +1849,8 @@
     "place_id": "ChIJq6qq6tajU0YRCozPnUpjZg8",
     "data_confidence": "Medium — registerdata (org.nr, adress, anställdantal) väl verifierad via två källor, men ingen egen webbplats hittad för tjänstedetaljer/priser",
     "sources": "https://www.allabolag.se/foretag/god-service-i-sverige-ab/malm%C3%B6/parkanl%C3%A4ggningar/2K2Y9I2I63IJW|https://www.ratsit.se/5567846042-God_Service_i_Sverige_AB",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Städmästarna Syd",
@@ -1888,7 +1924,8 @@
     "place_id": "ChIJDxxPbminU0YR3VBe_savi4Q",
     "data_confidence": "High — org.nr, kontaktuppgifter och Reco-betyg korsverifierade mellan egen webbplats och tredjepartskällor (servicefinder)",
     "sources": "https://call2clean.se/|https://servicefinder.se/foretag/7166425",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Grande Kraft",
@@ -1925,7 +1962,8 @@
     "place_id": "ChIJgWZJ7BajU0YRphceTctDqq4",
     "data_confidence": "Low — telefonnummer, e-post och org.nr ej publikt synliga på webbplatsen (endast kontaktformulär); adress verifierad via egen kontaktsida",
     "sources": "https://grandekraft.se/|https://grandekraft.se/kontakta-oss/",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Green Service",
@@ -1999,7 +2037,8 @@
     "place_id": "",
     "data_confidence": "Medium — bolagets marknadsföring anger verksamhet sedan 1991, men Allabolags registreringsdatum är 2025-07-01 (sannolikt en juridisk om-registrering av ett längre etablerat varumärke); grundningsår 1991 använt enligt bolagets egen historik med denna reservation noterad",
     "sources": "https://www.stadpoolen.com/|https://www.allabolag.se/foretag/st%C3%A4dpoolen-i-sk%C3%A5ne-ab/malm%C3%B6/st%C3%A4dservice/2KJC55UI5YH6T",
-    "last_verified": "2026-07-04"
+    "last_verified": "2026-07-04",
+    "garanti": true
   },
   {
     "company_name": "Radiant Städ Malmö",
@@ -2036,7 +2075,9 @@
     "place_id": "",
     "data_confidence": "High — org.nr, adress och kontaktinfo korsverifierade mellan egen webbplats och Ratsit; 5.0 betyg synligt på egen sajt men reviewantal ej specificerat",
     "sources": "https://www.radiantstad.com/|https://www.ratsit.se/9698022523-Radiant_Stad_Handelsbolag|https://www.radiantstad.com/kontakta-oss",
-    "last_verified": "2026-11-09"
+    "last_verified": "2026-11-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "365247 Effektiv Städ Skåne",
@@ -2148,7 +2189,8 @@
     "place_id": "ChIJk9I4MOjJX0YRNGusZDtIWFg",
     "data_confidence": "Medium - website (svenskahemochstad.se) confirmed matching via org.nr 556952-8549 stated on the contact page and multi-city service area including Uppsala explicitly listed; identity match is solid. Gap: founded_year and founder could not be confirmed via available registry search in this session (org.nr confirmed but incorporation date not located). Important quality flag: independently verified Trustpilot rating (2.9/5, 34 reviews) is notably poor with multiple genuine, attributed complaints about billing and no-shows - included transparently as other_ratings/review_snippets since these are real, sourced, dated reviews, not fabricated.",
     "sources": "https://svenskahemochstad.se/|https://svenskahemochstad.se/kontakt/|https://se.trustpilot.com/review/svenskahemochstad.se|https://maps.google.com/?cid=6365917493217487668",
-    "last_verified": "2026-07-03"
+    "last_verified": "2026-07-03",
+    "garanti": true
   },
   {
     "company_name": "Star Städ i Uppsala AB",
@@ -2296,7 +2338,9 @@
     "place_id": "ChIJ7cmHEQahU0YRcthbowehbS0",
     "data_confidence": "Medium — kombinerat städ/flytt-bolag (ej renodlad städfirma), men stark recensionshistorik (265 omdömen) och verifierat org.nr/adress",
     "sources": "https://kolnanstad.se/kontakta-oss/|https://www.allabolag.se/foretag/k%C3%B6lnan-st%C3%A4d-flytt-ab/malm%C3%B6/st%C3%A4dservice/2KHHK5UI5YH6T|Google Places",
-    "last_verified": "2026-07-04"
+    "last_verified": "2026-07-04",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Kafönsterputs&städ",
@@ -2407,7 +2451,8 @@
     "place_id": "ChIJhe5WsdyjU0YRD94B2co6F8U",
     "data_confidence": "Low — ingen egen hemsida återfunnen; observera att en snarlik enskild firma 'Globalstäd Skåne' (Lundavägen 44A) finns i samma område vilket kan orsaka sammanblandning",
     "sources": "https://www.allabolag.se/foretag/globalst%C3%A4d-service-ab/malm%C3%B6/st%C3%A4dservice/2KHEW7JI5YH6T|https://www.hitta.se/verksamhet/globalstad-skane-ctxykkctu|Google Places",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Nils Flyttstäd AB",
@@ -2592,7 +2637,8 @@
     "place_id": "ChIJu1J9TiydX0YRKmKnAfwoHeE",
     "data_confidence": "High",
     "sources": "Google Places|vasaglansen.se|allabolag.se|hitta.se",
-    "last_verified": "2026-07-04"
+    "last_verified": "2026-07-04",
+    "garanti": true
   },
   {
     "company_name": "Hemfrid i Sverige AB",
@@ -2629,7 +2675,8 @@
     "place_id": "ChIJB1tInuh3X0YRGJrJIjZqNRM",
     "data_confidence": "High",
     "sources": "Google Places|hemfrid.se|allabolag.se|hitta.se",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Hembry AB",
@@ -2703,7 +2750,8 @@
     "place_id": "ChIJ722mIuJ3X0YR3qHeq-YaaQo",
     "data_confidence": "Medium",
     "sources": "Google Places|stadfen.se|allabolag.se",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Städade Hem",
@@ -2740,7 +2788,8 @@
     "place_id": "ChIJJZeInfiB9UYRdAOjrva4T80",
     "data_confidence": "High",
     "sources": "Google Places|stadadehem.se (start, hemstädning, om-oss)|allabolag.se",
-    "last_verified": "2026-07-04"
+    "last_verified": "2026-07-04",
+    "garanti": true
   },
   {
     "company_name": "RenyX AB",
@@ -2815,7 +2864,8 @@
     "place_id": "ChIJTaTL-eh3X0YRQAcJG66l_os",
     "data_confidence": "High",
     "sources": "Google Places|homemaid.se (kontakta-oss, hemstädning, flyttstädning)|hitta.se",
-    "last_verified": "2026-07-04"
+    "last_verified": "2026-07-04",
+    "garanti": true
   },
   {
     "company_name": "Cleanflat Sverige AB",
@@ -2852,7 +2902,8 @@
     "place_id": "ChIJnfI4LbmRX0YRUGcBdO4O__Y",
     "data_confidence": "High",
     "sources": "Google Places|cleanflat.se (start, kontakta-oss)|allabolag.se|reco.se",
-    "last_verified": "2026-07-04"
+    "last_verified": "2026-07-04",
+    "garanti": true
   },
   {
     "company_name": "Carolas Hem- & Företagsservice AB",
@@ -2889,7 +2940,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "lokalvardsguiden.se | boolag.se | carolashemservice.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Flytt & Städ Västmanland AB",
@@ -3460,7 +3512,9 @@
     "place_id": "ChIJKSATiRedX0YRUx1GDzRSbXI",
     "data_confidence": "Medium",
     "sources": "Google Places|xn--flyttstdningistockholm-64b.nu (Stadfabriken.se)|easeaid.se",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Hello Clean Hemstädning",
@@ -3912,7 +3966,8 @@
     "place_id": "ChIJxbFGa42bX0YRWtP_FBvI9-g",
     "data_confidence": "High",
     "sources": "Google Places|stadbolagett.se (start, om-oss, kontakta-oss)|allabolag.se",
-    "last_verified": "2026-07-04"
+    "last_verified": "2026-07-04",
+    "garanti": true
   },
   {
     "company_name": "Scandinavian Cleaning",
@@ -3986,7 +4041,8 @@
     "place_id": "ChIJ____P6WbX0YRo5TGMRT-_Bw",
     "data_confidence": "High",
     "sources": "Google Places|skinandehem.se (start, om-skinande-hem, kontakta-oss)|allabolag.se",
-    "last_verified": "2026-07-04"
+    "last_verified": "2026-07-04",
+    "garanti": true
   },
   {
     "company_name": "Clean Choice",
@@ -4023,7 +4079,8 @@
     "place_id": "ChIJj8iAErqQX0YRxr6jGIKPmiA",
     "data_confidence": "High",
     "sources": "Google Places|cleanchoice.se (start, stadfirma-taby, hemstadning-sollentuna)|reco.se|LinkedIn",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Nytta AB",
@@ -5836,7 +5893,8 @@
     "place_id": "ChIJKztOx3xpWkYRmmghpEi1gww",
     "data_confidence": "Medium — Kärnuppgifter (webbplats, telefon verifierat mot Google Maps-platsen, grundarhistorik NEO Tjänster→SEM 2016) bekräftade från flera källor. Saknas: exakt org.nr-verifiering mot ett primärregister i denna session, antal anställda, priser, sociala medier och språk. Telefonnummer 010-199 72 32 är ett nationellt/växelnummer men verifierat matcha exakt denna Google-plats.",
     "sources": "syna.se | prospektly.se | semstad.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Dreamclean (Del av Hemfrid)",
@@ -5873,7 +5931,8 @@
     "place_id": "ChIJ5c6G08kSWkYRzbifhQXWVIA",
     "data_confidence": "Low/Medium — VIKTIG LUCKA: Dreamclean-varumärket är enligt dreamclean.nu numera helt uppgått i Hemfrid (\"Dreamclean är nu en del av Hemfrid\"). Reco.se listar dock en fristående 'Dreamclean' på Huskvarnavägen 60 (inte samma adress som denna Google-post på Österängsvägen 4, vilket är Hemfrids egen adress). Det är oklart om denna Google-post är en kvarvarande/duplicerad profil för samma verksamhet som nu drivs som Hemfrid, eller en tidigare fristående enhet. Org.nr, grundår, anställda kunde inte fastställas för just denna post utan att riskera sammanblandning med fel juridisk person. Lämnat tomt enligt instruktion att aldrig gissa.",
     "sources": "https://www.dreamclean.nu|https://www.reco.se/dreamclean|https://hemfrid.se/en/dreamclean",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Hemfrid i Jönköping AB",
@@ -5910,7 +5969,8 @@
     "place_id": "ChIJF_2tvNFtWkYR0rw44jglF5o",
     "data_confidence": "Medium — Verksamheten på denna adress drivs under det nationella bolaget Hemfrid i Sverige AB (org.nr 556529-8444); ingen separat registrerad juridisk person \"Hemfrid i Jönköping AB\" kunde hittas i registerkällor, vilket förklarar skillnaden mot Google-postens visningsnamn. Handelsnamnet (company_name) är oförändrat bevarat enligt instruktion. Saknas: lokal kontorstelefon (nationellt kundtjänstnummer använt), e-post, antal anställda på orten, priser, certifieringar.",
     "sources": "https://www.hemfrid.se|https://www.hitta.se (Hemfrid i Sverige AB)|https://www.dreamclean.nu",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Tidsbrist AB",
@@ -5947,7 +6007,9 @@
     "place_id": "ChIJ7zUNA-9tWkYRa1N-zXFCkNA",
     "data_confidence": "Low/Medium — Egen webbplats (tidsbrist.se) bekräftad med tjänsteutbud och kundomdömen, men org.nr kunde inte slutgiltigt fastställas mot ett primärregister (allabolag/ratsit) i denna session, och telefon/e-post kunde inte extraheras med säkerhet från kontaktsidan. Grundår, anställda, priser och certifieringar saknas. Lämnat tomt enligt instruktion att aldrig gissa.",
     "sources": "https://www.tidsbrist.se|https://www.tidsbrist.se/kundomdomen/",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Städkul",
@@ -6206,7 +6268,8 @@
     "place_id": "ChIJ55qLXMNtWkYRy3yOIZ7rk84",
     "data_confidence": "Low-Medium - Address and phone (+46103308444) independently confirmed across 4 aggregator directory listings (allaproffs.hk-r.se, kollen.hk-r.se, hittat.hk-r.se, stenkoll.hk-r.se), all consistently describing the business as 'QT Service - Flytt & Städ'. However the actual website URL could not be extracted (aggregators mask the link as generic text 'Besök QT Servicess hemsida'), and a domain candidate (qtservices.se) could not be confirmed as belonging to this specific Jönköping firm vs. being expired/repurposed. No allabolag.se/ratsit.se registry entry found under this name. Legal name, org number, founded year, employees left blank.",
     "sources": "allaproffs.hk-r.se/qt-services---212962; kollen.hk-r.se/qt-services---212962; hittat.hk-r.se/qt-services---212962; stenkoll.hk-r.se/qt-services---212962",
-    "last_verified": "2026-07-04"
+    "last_verified": "2026-07-04",
+    "flytthjalp": true
   },
   {
     "company_name": "Mr Cleaning AB",
@@ -6243,7 +6306,8 @@
     "place_id": "ChIJXyBgyiBtWkYRlPJXzgcu9ys",
     "data_confidence": "High - Website (mrcleaning.se) and registry (hitta.se, org.nr 559553-1400, SNI 49420 Flyttjänster + 81210 Lokalvård, registered 2025-11-05, F-skatt/moms Ja) both confirm identical address (Gnejsvägen 2, Jönköping) and phone number. Gap: no founder name, employee count, RUT-avdrag status, languages, or social media links disclosed on-site or in registry.",
     "sources": "https://mrcleaning.se/; https://mrcleaning.se/om-oss/; https://mrcleaning.se/kontakt/; hitta.se/verksamhet/mr-cleaning-sweden-ab-cqteeico",
-    "last_verified": "2026-07-04"
+    "last_verified": "2026-07-04",
+    "garanti": true
   },
   {
     "company_name": "Vätterbygdens Städ AB",
@@ -6280,7 +6344,8 @@
     "place_id": "ChIJ-S3eNExtWkYROALFZqHiDkI",
     "data_confidence": "Medium-High - Website (vatterbygdensstad.se) confirms company name, Jönköping focus and service list; org number (559339-5097, Aktiebolag) identified via prior registry search matching legal name exactly. Address on backbone (Gjuterigatan 9) not independently re-confirmed via a registry address field in this pass, and phone/email/founder/employee count not published on-site or found in registry excerpt.",
     "sources": "https://vatterbygdensstad.se/; https://vatterbygdensstad.se/om-oss; https://vatterbygdensstad.se/kontakt",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Darya Städ",
@@ -6317,7 +6382,8 @@
     "place_id": "ChIJBe5riaJtWkYRjPvf9t0oPW8",
     "data_confidence": "High – website and contact details verified",
     "sources": "http://www.ladarya.se|Google Places",
-    "last_verified": "2026-08-18"
+    "last_verified": "2026-08-18",
+    "garanti": true
   },
   {
     "company_name": "SENOVA AB",
@@ -6354,7 +6420,8 @@
     "place_id": "ChIJ9UvmhNdtWkYRMxBRX8gXy4A",
     "data_confidence": "High - Website (senova.se) confirms exact address (Kungsgatan 9D, 553 31 Jönköping matches backbone Kungsgatan 9), phone (036-400 46) and email (info@senova.se, faktura@senova.se). Registry (SYNA/hitta.se, org.nr 559530-7314, SNI 81210 Lokalvård, registered 2025-05-13, Aktiebolag, F-skatt/moms Ja) confirms legal name and address match. Board: George Nisan (VD/styrelseordförande), Basel Andraos, Peter Chanko (styrelseledamöter) - not populated as 'founder' since registry does not explicitly label a founder role, only board/executive positions. Gap: employee count, booking method, pricing, certifications, RUT status, and social links not published.",
     "sources": "https://senova.se/; https://senova.se/tjanster; upplysningar.syna.se/foretag/5595307314/senova-ab; hitta.se/företagsinformation/senova+ab/5595307314",
-    "last_verified": "2026-07-04"
+    "last_verified": "2026-07-04",
+    "garanti": true
   },
   {
     "company_name": "Transist - Flytt & Städ firma",
@@ -6391,7 +6458,9 @@
     "place_id": "ChIJNUueVDAd_WURWRagC8FeC-E",
     "data_confidence": "Medium - IMPORTANT DISCREPANCY: website (transistab.se) confirms a dedicated 'flytt-jonkoping' service page and phone number pattern matching Jönköping-area service, but the only matching registry entity found ('Transist handelsbolag', org.nr 969801-6160) is registered in TRANÅS (Bäckagatan 36, phone 036-338 00 38), not Jönköping, and is a Handelsbolag (not the 'firma' implied by backbone name). It is unclear whether the Sälggatan 5, Jönköping address (backbone) represents a genuine branch/service office or if this business primarily operates from Tranås and simply serves Jönköping customers. Org number, legal_form, and phone are reported from the Tranås registry entry with this caveat; legal_name may not exactly correspond to the Jönköping-listed 'Transist - Flytt & Städ firma' trading name. Founder, employees, email not found.",
     "sources": "https://transistab.se/; https://transistab.se/tjanster/flytt-jonkoping; https://transistab.se/tjanster/flytt-tranas (registry/address for Bäckagatan 36, Tranås, org.nr 969801-6160)",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Asoxxa AB",
@@ -6465,7 +6534,9 @@
     "place_id": "ChIJ4WtrZbdtWkYRf08h27TWCCY",
     "data_confidence": "High — Website (klassiskastad.se) directly confirms name, address area, services, contact details, and RUT eligibility. Minor uncertainty: practical start year (2017, stated on site/registry context) vs. possible later formal AB-registration date could differ slightly; exact org number sourced from registry aggregator (allabolag-type source) and not independently re-verified on Bolagsverket; employees count and certifications not stated anywhere found.",
     "sources": "lokalvardsguiden.se | prospektly.se | stadfirmakollen.se | klassiskastad.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Städdax I Jönköping AB",
@@ -6502,7 +6573,8 @@
     "place_id": "ChIJGV1cMaBtWkYRKIxSUPSIK2A",
     "data_confidence": "Medium — Company website's dedicated kontakt/ page confirms 'Östra Storgatan 154, 554 52 Jönköping', matching the backbone address exactly, plus phone/email. However, the same website's homepage footer lists a different address ('Östra storgatan 57, 554 64 Jönköping'), an unresolved internal inconsistency (likely an outdated footer) — flagged here rather than acted on, since kontakt/ page and backbone data agree. RUT-avdrag not explicitly stated on site despite offering home cleaning (typically RUT-eligible in Sweden), so left as Okänt rather than assumed. Founded year, employees, and founder not found.",
     "sources": "https://staddax.com/ | https://staddax.com/kontakt/ | allabolag.se (org.nr lookup)",
-    "last_verified": "2026-07-04"
+    "last_verified": "2026-07-04",
+    "garanti": true
   },
   {
     "company_name": "Proputs Fönsterputs AB",
@@ -6539,7 +6611,8 @@
     "place_id": "ChIJGXAjmjIMxkQRnN6V0uuLu7Y",
     "data_confidence": "Medium — Website (proputs.nu) confirms company name, service focus (window cleaning + solar panel washing), Jönköping location, and founder name Halit Kapan (corroborated by independent customer reviews naming him). Org number, phone, email, founded year, employees, and RUT-avdrag status were not found on the site or via registry search within available sources — left blank rather than guessed.",
     "sources": "https://www.proputs.nu/ | customer review corroboration (founder name)",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Ekbergs Fönsterputs & Städ AB",
@@ -6617,7 +6690,8 @@
     "place_id": "ChIJA-6MDqVzWkYRffOgfXR21qE",
     "data_confidence": "High – website and contact info verified",
     "sources": "https://ecomiljostad.se|Google Places",
-    "last_verified": "2026-08-18"
+    "last_verified": "2026-08-18",
+    "garanti": true
   },
   {
     "company_name": "Prisma Fönsterputs",
@@ -7596,7 +7670,9 @@
     "place_id": "ChIJ01lowOaXU0YRFN_567ukStc",
     "data_confidence": "Medium – website confirmed, org_number not found in public registries",
     "sources": "meservice.se|hitta.se|stadningguiden.se|foretagsproffs.advokater24.nu|https://www.meservice.se/kontakt",
-    "last_verified": "2026-11-09"
+    "last_verified": "2026-11-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Nara Clean AB",
@@ -7670,7 +7746,9 @@
     "place_id": "ChIJu0IFhuaXU0YRRiasGCXYXDY",
     "data_confidence": "High – website confirmed, detailed pricing and services verified",
     "sources": "primeroab.se|primeroflytt.se|flyttfirmalund.eu",
-    "last_verified": "2026-07-24"
+    "last_verified": "2026-07-24",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Home Helper Skåne AB",
@@ -7707,7 +7785,8 @@
     "place_id": "ChIJT8artdSRU0YRwmLp4Od988M",
     "data_confidence": "High – website, registry and contact details confirmed",
     "sources": "homehelper.se|hitta.se|svenskahantverkare.se",
-    "last_verified": "2026-07-24"
+    "last_verified": "2026-07-24",
+    "garanti": true
   },
   {
     "company_name": "Limani Städ AB",
@@ -7744,7 +7823,8 @@
     "place_id": "ChIJZQF499q9U0YRNzSSuQVV_JE",
     "data_confidence": "High – website, registry (ratsit.se) and contact details confirmed",
     "sources": "listad.nu|hitta.se|ratsit.se",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Proffs städning",
@@ -7818,7 +7898,8 @@
     "place_id": "ChIJb7t6xtqXU0YRIeEmigXd4io",
     "data_confidence": "High – website, registry and contact details confirmed. Note: Google Maps-adress är Landskronastråtet men besöksadress i register är Scheelevägen 19.",
     "sources": "svenskastadsallskapet.se|hitta.se|foretagsproffs.advokater24.nu|http://foretagsbas.se/foretag/Svenska_Staedsaellskapet/684474",
-    "last_verified": "2026-11-09"
+    "last_verified": "2026-11-09",
+    "garanti": true
   },
   {
     "company_name": "HUMOLD",
@@ -7892,7 +7973,8 @@
     "place_id": "ChIJ5yFseS-WU0YRTe5uyxiu714",
     "data_confidence": "High – website, contact details and org_number confirmed",
     "sources": "unitedstad.se|svenskahantverkare.se|foretagsproffs.advokater24.nu",
-    "last_verified": "2026-07-24"
+    "last_verified": "2026-07-24",
+    "garanti": true
   },
   {
     "company_name": "Cleantec - Kontorsstädning & allt inom städ",
@@ -7929,7 +8011,8 @@
     "place_id": "ChIJNUbsEmWXU0YRtoaAhf10Sss",
     "data_confidence": "High – website confirmed at Prennegatan 2E, registry data from hitta.se verified org nr",
     "sources": "cleantecsweden.se|hitta.se/verksamhet/cleantec-group-ab|stadningguiden.se",
-    "last_verified": "2026-07-24"
+    "last_verified": "2026-07-24",
+    "garanti": true
   },
   {
     "company_name": "HomeMaid Lund - Hemstäd, flyttstäd & fönsterputs",
@@ -7966,7 +8049,8 @@
     "place_id": "ChIJucrLiMOXU0YRlRvi8OM-RPY",
     "data_confidence": "High – nationellt bolag, org nr bekräftat via hitta.se, Lund-adress på Traktorvägen 11",
     "sources": "hitta.se/verksamhet/homemaid-ab-lund|homemaid.se",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "EMA Städtjänst AB",
@@ -8188,7 +8272,8 @@
     "place_id": "ChIJB1PRosa9U0YRbZ_SrWF8Epg",
     "data_confidence": "Medium – website bekräftad, org nr från allabolag.se (Helsingborg-bolag), Lund-adress Höstbruksvägen 10 bekräftad via tupalo.se men ej direkt på webbplats",
     "sources": "qleanex.se|allabolag.se/foretag/qleanex-facility-service|tupalo.se/lund/qleanex-stadfirma-lund",
-    "last_verified": "2026-07-24"
+    "last_verified": "2026-07-24",
+    "garanti": true
   },
   {
     "company_name": "Städhjälpen i Lund - Städfirma",
@@ -8225,7 +8310,8 @@
     "place_id": "ChIJdWUdrreXU0YRD7c0HjheR80",
     "data_confidence": "Medium – website bekräftad med kontaktuppgifter, men org-nummer och legal_form ej hittad i öppna register; adress Tullgatan 13a ej synlig på webbplatsen",
     "sources": "stadhjalpen.nu|stadhjalpen.nu/stadfirma-lund|stadhjalpen.nu/kontakt",
-    "last_verified": "2026-07-24"
+    "last_verified": "2026-07-24",
+    "garanti": true
   },
   {
     "company_name": "Stor&Liten Högtryck AB",
@@ -8299,7 +8385,8 @@
     "place_id": "ChIJD1npSrWXU0YRbRj9rhyidzo",
     "data_confidence": "High – webbplats bekräftad, org.nr. verifierat via allabolag.se och hitta.se; grundare/styrelse bekräftad.",
     "sources": "https://www.5starstad.se/|https://www.allabolag.se/foretag/five-star-st%C3%A4d-i-sk%C3%A5ne-ab/lund/st%C3%A4dservice/2KG9289I5YH6T|https://www.hitta.se/verksamhet/five-star-stad-i-skane-ab-fhkoopqbx",
-    "last_verified": "2026-07-24"
+    "last_verified": "2026-07-24",
+    "garanti": true
   },
   {
     "company_name": "M&R Städ AB",
@@ -8336,7 +8423,8 @@
     "place_id": "ChIJafO-HtuXU0YR8Hv6JLuUYRM",
     "data_confidence": "Medium – webbplats bekräftad, org.nr. verifierat via hitta.se. Juridiskt namn är M&r Group AB (ej M&R Städ AB). Grundarnamn bekräftat. Anställda 1 (liten omsättning 880 tkr 2024).",
     "sources": "https://www.mrstad.se/|https://www.mrstad.se/kontakt/|https://hitta.se/verksamhet/mochr-stad-ab-nrvfjmmop|https://www.svenskahantverkare.se/stadfirma/lund/mr-stad-ab",
-    "last_verified": "2026-07-24"
+    "last_verified": "2026-07-24",
+    "garanti": true
   },
   {
     "company_name": "Garanti-Städ i Lund AB",
@@ -8373,7 +8461,8 @@
     "place_id": "ChIJQ206vZ2XU0YRQpt9pDi3yPI",
     "data_confidence": "High – webbplats bekräftad, org.nr. verifierat via hitta.se och allabolag.se. VD-namn från webbplatsen. E-post ej publicerad.",
     "sources": "https://www.garantistad.se/|https://www.hitta.se/verksamhet/garanti-stad-i-lund-ab-hcqrbfmp|https://www.hitta.se/f%C3%B6retagsinformation/garanti-st%C3%A4d+i%20lund%20ab/5565133328",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "55Plus Lund",
@@ -8410,7 +8499,8 @@
     "place_id": "ChIJpxbm0eWXU0YRWUB4cOFhQco",
     "data_confidence": "Medium – webbplats bekräftad (55plus.se/lund). Org.nr./juridiskt namn verifierat via hitta.se (Bengt L Nilsson AB). Google-adress Sunnanväg 5 stämmer ej med hitta.se-adress Traktorvägen 12 – båda sparade; Google-adress är backbone-värde och behålls. E-post ej publicerad.",
     "sources": "https://www.55plus.se/lund/|https://www.55plus.se/lund/hemstadning/|https://www.55plus.se/lund/hustomning/|https://www.hitta.se/verksamhet/55plus-lund-fnqxicrrs",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Rydgren och Son Fönsterputs AB",
@@ -12564,7 +12654,8 @@
     "place_id": "ChIJi5VEPjKjUUYR4JjvXWvWBks",
     "data_confidence": "High — website, allabolag och hitta.se bekräftar org nr, anställda, adress och kontakt",
     "sources": "https://maid2clean.se/ | https://www.allabolag.se/foretag/ab-maid-2-clean | https://www.hitta.se/verksamhet/maid-2-clean-innquhnrs",
-    "last_verified": "2026-07-25"
+    "last_verified": "2026-07-25",
+    "garanti": true
   },
   {
     "company_name": "Smutsfri, flyttstäd, flytthjälp & kontorsstäd i Halmstad",
@@ -12601,7 +12692,8 @@
     "place_id": "ChIJ9coDyEWjUUYROVUWIkzTUqo",
     "data_confidence": "High — website, hitta.se, setmore och allabolag bekräftar kontakt, adress och org nr",
     "sources": "https://smutsfri.se/ | https://smutsfri.se/kontakt | https://smutsfri.setmore.com/ | https://www.hitta.se/verksamhet/smutsfri-halland-ab-almgrrsyz",
-    "last_verified": "2026-07-25"
+    "last_verified": "2026-07-25",
+    "flytthjalp": true
   },
   {
     "company_name": "Serviceföretaget Pima AB",
@@ -12675,7 +12767,8 @@
     "place_id": "ChIJx3Md5PH14YIRsuAgeBzZHVw",
     "data_confidence": "High — website bekräftar adress, telefon, email, grundår, priser och tjänster",
     "sources": "https://josefsfonsterputs.se/ | https://josefsfonsterputs.se/kontakta-fonsterputsare/ | https://josefsfonsterputs.se/om-oss/",
-    "last_verified": "2026-07-25"
+    "last_verified": "2026-07-25",
+    "garanti": true
   },
   {
     "company_name": "Knebels Fönsterputs",
@@ -12786,7 +12879,8 @@
     "place_id": "ChIJMar32CKjUUYR___RXwhKURc",
     "data_confidence": "High – website confirmed at Kungsgatan 20 Halmstad with phone/email; national chain with public registry",
     "sources": "homemaid.se/kontakta-oss/h-k/halmstad/ | investors.homemaid.se",
-    "last_verified": "2026-07-25"
+    "last_verified": "2026-07-25",
+    "garanti": true
   },
   {
     "company_name": "Halmstad Städ – Flyttstädning, hemstädning, fönsterputsning",
@@ -12860,7 +12954,8 @@
     "place_id": "ChIJqzNX2vOjUUYRoLm_XSr2DwU",
     "data_confidence": "High – website confirmed at adress, full registry data from bolagsfakta.se/letabolag.se",
     "sources": "hsstad.se/kontakt | bolagsfakta.se/5592823339-HS_Stad_Halmstad_AB | letabolag.se",
-    "last_verified": "2026-07-25"
+    "last_verified": "2026-07-25",
+    "garanti": true
   },
   {
     "company_name": "Smooth Move flytt & städ",
@@ -12897,7 +12992,9 @@
     "place_id": "ChIJFe6Ruj2jUUYRDe558w9eSK0",
     "data_confidence": "High – website confirmed, org-nummer verified via smoothmoving.se/hitta.se, phone confirmed",
     "sources": "smoothmoving.se | smoothmoving.se/om-oss | hitta.se/verksamhet/smooth-move-flytt-och-stad-mseijcgb",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Moverent Halland AB",
@@ -12934,7 +13031,9 @@
     "place_id": "ChIJgXYtouGjUUYR40NkLIXk414",
     "data_confidence": "High – website confirmed with adress/phone/email, org-nummer verified via allabolag.se/moverent-kontakt",
     "sources": "moverent.se | moverent.se/om-oss | moverent.se/kontakt | allabolag.se/moverent-halland-ab",
-    "last_verified": "2026-07-25"
+    "last_verified": "2026-07-25",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "MNE Housekeeping AB",
@@ -13045,7 +13144,8 @@
     "place_id": "ChIJKynMzoWjUUYRMRAdx6vZhQI",
     "data_confidence": "High – webbplats bekräftad, allabolag-data bekräftad, adress matchar",
     "sources": "https://www.stadpulsen.se/varjobbarvi/stadning-halmstad/|https://www.stadpulsen.se/om-oss/vilka-ar-vi/|https://www.allabolag.se/foretag/stadpulsen-ab/kista/stadservice/2K2NQGFI5YH6T",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true
   },
   {
     "company_name": "Välkommen Hem Städ AB",
@@ -13082,7 +13182,8 @@
     "place_id": "ChIJ89OYywKjUUYRrcloazrbJ00",
     "data_confidence": "High – webbplats bekräftad och adress matchar, allabolag-data bekräftad",
     "sources": "https://xn--vlkommenhemstd-5hbm.se/|https://xn--vlkommenhemstd-5hbm.se/om-oss/|https://www.allabolag.se/foretag/valkommenhem-halmstad-ab/halmstad/stadservice/2KH3K22I5YH6T",
-    "last_verified": "2026-07-25"
+    "last_verified": "2026-07-25",
+    "garanti": true
   },
   {
     "company_name": "Piga nu AB",
@@ -13119,7 +13220,9 @@
     "place_id": "ChIJqcVETN6iUUYRuIWyIdozrr0",
     "data_confidence": "High – webbplats bekräftad och adress matchar, registry-data bekräftad",
     "sources": "https://piga.nu/hem-halmstad/|https://piga.nu/kontakt|https://www.piga.nu/om-oss|https://www.hitta.se/verksamhet/piga-nu-abpiga-nupiganu-nnrvbjkgo",
-    "last_verified": "2026-11-08"
+    "last_verified": "2026-11-08",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Actima Sverige AB",
@@ -13230,7 +13333,8 @@
     "place_id": "ChIJRZRpuhOjUUYR-LFCAPMct6g",
     "data_confidence": "High – nationellt känd kedja, webbplats bekräftad med Halmstad-sida, adress matchar, allabolag bekräftad",
     "sources": "https://www.hemfrid.se/halmstad|https://www.allabolag.se/foretag/hemfrid-i-sverige-ab/stockholm/stadservice/2K1FNRGI5YH6T",
-    "last_verified": "2026-07-25"
+    "last_verified": "2026-07-25",
+    "garanti": true
   },
   {
     "company_name": "KZ Service & Städ AB",
@@ -13267,7 +13371,8 @@
     "place_id": "ChIJFz4ScgKjUUYRfWC5WdZVRlk",
     "data_confidence": "Medium – webbplats bekräftad, registry-data bekräftad, men grundår (2012 per hemsida vs 2007 reg.datum) är något oklart; 3 anställda verkar lågt givet webbsida",
     "sources": "https://stadfirmahalmstad.com/|https://www.allabolag.se/5567414973/adresser|https://upplysningar.syna.se/foretag/5567414973/kz-service--stad-ab|https://www.largestcompanies.se/foretag/KZ-Service--Stad-AB-461529",
-    "last_verified": "2026-07-25"
+    "last_verified": "2026-07-25",
+    "garanti": true
   },
   {
     "company_name": "Har lig Städ AB",
@@ -15785,7 +15890,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "lokalvardsguiden.se | cleanhansa.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "CQs Flytt & Städ AB",
@@ -15822,7 +15928,9 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "firmainfo.se | cqsflyttostad.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Anne Blom Städ & Service AB",
@@ -15896,7 +16004,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "syna.se | lokalvardsguiden.se | stadfirmakollen.se | vasaclean.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Novari Flyttstädning",
@@ -15933,7 +16042,9 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "starkabolag.se | lokalvardsguiden.se | novariflyttstadning.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Riddarpoolen AB",
@@ -16044,7 +16155,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "syna.se | kreditrapporten.se | stadfirmakollen.se | dinbyggostad.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Birgittas Städ i Stockholm AB",
@@ -16118,7 +16230,9 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "stadgiganten.se | lokalvardsguiden.se | boolag.se | starkabolag.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "EKOFOX AB",
@@ -16192,7 +16306,9 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "stadfirmakollen.se | lokalvardsguiden.se | vardagspartner.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "BlomQuist Städservice AB",
@@ -16229,7 +16345,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "lokalvardsguiden.se | boolag.se | overit.se | bqstad.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "flytthjalp": true
   },
   {
     "company_name": "Zoni Service Bromma",
@@ -16266,7 +16383,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "allaarsredovisningar.se | prospektly.se | starkabolag.se | zoniserviceab.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Margits Städ & Fönsterputs",
@@ -16377,7 +16495,9 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "tic.io | starkabolag.se | stadhjalpidag.se | rapidstad.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Stjärna Komfort AB",
@@ -16414,7 +16534,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "syna.se | boolag.se | brabyggfirmor.se | skomfort.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Rent Hemma i Sverige AB",
@@ -16451,7 +16572,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "stadfirmakollen.se | lokalvardsguiden.se | prospektly.se | renthemma.com",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Efecta Service AB",
@@ -16488,7 +16610,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "kollaforetaget.se | stadfirmakollen.se | lokalvardsguiden.se | efecta.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Sampaguita AB",
@@ -16562,7 +16685,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "syna.se | tic.io | starkabolag.se | svanen.se | reco.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Kasendu Städ AB",
@@ -16747,7 +16871,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "lokalvardsguiden.se | starkabolag.se | stadhjalpidag.se | cleancasa.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Fresh Home AB",
@@ -16784,7 +16909,9 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "stadfirmakollen.se | boolag.se | closerly.io | freshhomeab.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Vretens Städ AB",
@@ -16821,7 +16948,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "stadfirmakollen.se | kvalitetspartner.se | vretensstad.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Belles Golv & Städ AB",
@@ -16895,7 +17023,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "stadfirmakollen.se | sbgstadfirma.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Ren Standard i Stockholm AB",
@@ -16969,7 +17098,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "kreditrapporten.se | lokala-bolag.se | offerta.se | mlexpress.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Mercury Städ AB",
@@ -17080,7 +17210,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "prospektly.se | starkabolag.se | 55plus.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Maddes Städ AB",
@@ -17117,7 +17248,9 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "fevio.co | stadfirmakollen.se | vainu.com | maddesstad.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Isolde Allservice AB",
@@ -17154,7 +17287,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "lokalvardsguiden.se | prospektly.se | brabyggfirmor.se | isoldeallservice.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Stockholms Fönsterputs & Lokalvård AB",
@@ -17228,7 +17362,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "stadfirmakollen.se | stadhjalpidag.se | stockholmrut.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "55Plus Järfälla",
@@ -17265,7 +17400,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "prospektly.se | starkabolag.se | 55plus.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "B&B Städservice",
@@ -17302,7 +17438,9 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "flyttfirmakollen.se | lokalvardsguiden.se | logiclink.se | bbstadservice.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Cleaninglady i Sverige AB",
@@ -17339,7 +17477,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "bolagssoket.se | lokalvardsguiden.se | cleaninglady.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Flitiga Marie Hemservice AB",
@@ -17376,7 +17515,9 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "syna.se | firmainfo.se | flitigamarie.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Olsson Städ & Konsult AB",
@@ -17450,7 +17591,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "prospektly.se | starkabolag.se | 55plus.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Veterankraft Danderyd",
@@ -17487,7 +17629,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "prospektly.se | utforskadata.se | veterankraft.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Söderorts Städservice AB",
@@ -17524,7 +17667,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "bolagskontrollen.se | prospektly.se | lokalvardsguiden.se | soderorts.com",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Systrarnas Städ Team",
@@ -17598,7 +17742,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "tic.io | reco.se | dmbyggstadab.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Veterankraft Botkyrka",
@@ -17635,7 +17780,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "prospektly.se | utforskadata.se | veterankraft.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "55Plus Botkyrka",
@@ -17672,7 +17818,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "prospektly.se | starkabolag.se | 55plus.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Dalarös Eviga Städ",
@@ -17709,7 +17856,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "lokalvardsguiden.se | stadfirmakollen.se | prospektly.se | dalaroseviga.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Rendropp AB",
@@ -17746,7 +17894,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "rendropp.se | stadfirmakollen.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Clean4You Stockholm AB",
@@ -17783,7 +17932,9 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "clean4you.se | boolag.se | starkabolag.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Städängel KoA AB",
@@ -17894,7 +18045,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "lindalensstad.se | boolag.se | firmainfo.se | leadhive.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Nära & Kära Hemstäd Sverige AB",
@@ -17931,7 +18083,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "naraokara.se | nkhemstad.se | starkabolag.se | stadfirmakollen.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Brillex AB",
@@ -17968,7 +18121,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "brillex.se | vainu.com | tic.io",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "55Plus Tyresö",
@@ -18042,7 +18196,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "veterankraft.se | bolagssoket.se | lokalfavorit.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "KM Kvalitetsgaranti AB",
@@ -18079,7 +18234,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "kmkvalitetsgaranti.se | lokalvardsguiden.se | leadhive.se | stadfirmakollen.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Marinas Kontor och Hemservice AB",
@@ -18153,7 +18309,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "niccasflyttochstadtjanster.com | overit.se | tic.io",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "55Plus Upplands Väsby",
@@ -18227,7 +18384,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "veterankraft.se | bolagssoket.se | lokalfavorit.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "ProStäd i Sigtuna AB",
@@ -18449,7 +18607,9 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "rect.nu | prospektly.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Aimark Städ AB",
@@ -18523,7 +18683,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "tabyhemstad.se | tic.io | syna.se | brabyggfirmor.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Violas Team AB",
@@ -18560,7 +18721,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "violasteam.se | boolag.se | prospektly.se | 118700.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Aleo Städ AB",
@@ -18597,7 +18759,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "aleostad.se | boolag.se | starkabolag.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Tidynu AB",
@@ -18671,7 +18834,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "essplus.se | lokalvardsguiden.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "C.S Städ AB",
@@ -18708,7 +18872,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "csstadab.se | infoo.se | stadfirmakollen.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Vasastadens Städ och Fastighetsservice AB",
@@ -18745,7 +18910,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "vasastaden.nu | tic.io | kompass.com",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "We Clean Green Sweden AB",
@@ -18819,7 +18985,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "hemkart.se | stadhjalpidag.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Teknostäd Aktiebolag",
@@ -18893,7 +19060,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "vainu.com | revisionskollen.se | stadhjalpidag.se | trustpilot.com",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Cronkleven AB",
@@ -18930,7 +19098,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "cronkleven.se | prospektly.se | infoo.se | starkabolag.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Dainas Städservice AB",
@@ -18967,7 +19136,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "dainasstadservice.com | starkabolag.se | lokalvardsguiden.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Solnas Rena Ytor AB",
@@ -19004,7 +19174,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "renaytor.se | syna.se | starkabolag.se | lokalvardsguiden.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Flyttstädningsakuten AB",
@@ -19041,7 +19212,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "flyttstadningsakuten.se | kreditrapporten.se | stadfirmakollen.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Trygg Städ i Stockholm AB",
@@ -19078,7 +19250,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "tryggstad.se | prospektly.se | tic.io",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Politan Städ AB",
@@ -19115,7 +19288,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "proectafm.se | politanstad.se | starkabolag.se | kreditrapporten.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Veron Hemservice AB",
@@ -19152,7 +19326,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "veron.se | boolag.se | lokala-bolag.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Saltis Städ AB",
@@ -19263,7 +19438,9 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "renservice.se | kreditrapporten.se | starkabolag.se | boolag.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Ed's Städfirma och Byggtjänst AB",
@@ -19337,7 +19514,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "finthemstockholm.se | boolag.se | reco.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Trofast Hemservice AB",
@@ -19411,7 +19589,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "cleanpriority.se | knoppen11.se | lokalproffsen.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "ABSS",
@@ -19485,7 +19664,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "sjostadstad.se | overit.se | norscout.com | kreditrapporten.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "DM Miljö Sverige AB",
@@ -19522,7 +19702,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "dmmiljo.se | boolag.se | lokalvardsguiden.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Miljöklar Flytt och Städ",
@@ -19559,7 +19740,9 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "miljoklar.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Freska Sweden AB",
@@ -19596,7 +19779,8 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "freska.se | boolag.se | rating.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true
   },
   {
     "company_name": "Albatros 24/7 AB",
@@ -19633,7 +19817,9 @@
     "place_id": "",
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "albatros24.se | kreditrapporten.se | boolag.se",
-    "last_verified": "2026-12-09"
+    "last_verified": "2026-12-09",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "TPM Städ",
@@ -21110,7 +21296,9 @@
     "has_own_website": "Ja",
     "website_opportunity": "Nej",
     "website_type": "egen",
-    "website_notes": ""
+    "website_notes": "",
+    "garanti": true,
+    "flytthjalp": true
   },
   {
     "company_name": "Bonum Städservice",
@@ -22998,7 +23186,8 @@
     "has_own_website": "Ja",
     "website_opportunity": "Nej",
     "website_type": "Företagswebbplats",
-    "website_notes": ""
+    "website_notes": "",
+    "garanti": true
   },
   {
     "company_name": "Spick",
@@ -23100,7 +23289,7 @@
     "employees": "",
     "legal_form": "Enskild firma",
     "rut_avdrag": "Ja (50 % direkt på fakturan)",
-    "google_rating": 5.0,
+    "google_rating": 5,
     "google_reviews": 47,
     "review_snippets": "",
     "other_ratings": "",
@@ -23117,6 +23306,7 @@
     "has_own_website": "Ja",
     "website_opportunity": "Nej",
     "website_type": "Professionell webbplats",
-    "website_notes": ""
+    "website_notes": "",
+    "garanti": true
   }
 ]

@@ -40,13 +40,27 @@ export default function CompanyCard({ company, headingLevel = "h3", hideRut = fa
           ) : null}
         </div>
 
-        {(company.rutAvdrag === "Ja" && !hideRut) || (company.services && company.services.length > 0) ? (
+        {(company.rutAvdrag === "Ja" && !hideRut) ||
+        company.garanti ||
+        company.flytthjalp ||
+        (company.services && company.services.length > 0) ? (
           <ul className="firm-card-tags" style={{ marginTop: "16px" }}>
             {company.rutAvdrag === "Ja" && !hideRut && (
               <li>
                 <Tag isRut>RUT-avdrag</Tag>
               </li>
             )}
+            {company.garanti && (
+              <li>
+                <Tag style={{ background: "var(--water)", color: "var(--ink)" }}>Garanti</Tag>
+              </li>
+            )}
+            {company.flytthjalp &&
+              !(company.services || []).some((s) => /flytthjälp/i.test(s)) && (
+                <li>
+                  <Tag>Flytthjälp</Tag>
+                </li>
+              )}
             {company.services &&
               company.services.map((s) => (
                 <li key={s}>
