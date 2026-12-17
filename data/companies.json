@@ -73,7 +73,8 @@
     "place_id": "ChIJAQrRVyrLX0YRdcZK_IcGdUU",
     "data_confidence": "Low - website unconfirmed. No official company website found. Two registered legal entities at the batch address are both marked as being in or having concluded bankruptcy (konkurs), raising doubt about current active operating status despite the positive Google rating. Org number, founding year, employees, and services could not be independently confirmed beyond a third-party business directory listing.",
     "sources": "https://easeaid.se/clean-move-ab-stadfirma-i-uppsala-uppsala/|https://www.merinfo.se/foretag/Clean-Move-Uppland-AB-5593576399/2ki9r67-276ew|https://upplysningar.syna.se/foretag/5592565104/cleanmove-uppsala-ab|https://maps.google.com/?cid=5004913742015284853",
-    "last_verified": "2026-07-03"
+    "last_verified": "2026-07-03",
+    "hidden": true
   },
   {
     "company_name": "Fix & Fint Uppland AB",
