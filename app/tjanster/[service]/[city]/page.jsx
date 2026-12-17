@@ -256,34 +256,36 @@ export default async function ServiceCityPage({ params }) {
           ]}
         />
 
-        <div style={{ maxWidth: "840px", marginBottom: richContent ? "32px" : "48px" }}>
-          <h1 className="h1-city" style={{ marginBottom: "20px" }}>
-            {s.name} {prep} {cityInfo.name}
-          </h1>
-          <p className="lead" style={{ margin: 0 }}>
-            {introText}
-          </p>
-        </div>
-
-        <div id="firmor" style={{ scrollMarginTop: "24px" }}>
-          <p style={{ margin: "0 0 16px", fontSize: "15px", color: "var(--text-2)" }}>
-            Listan sorteras efter Google-betyg.
-          </p>
-
-          <div className="firm-grid" style={{ marginBottom: "48px" }}>
-            {companies.map((c) => (
-              <CompanyCard key={c.slug} company={c} hideRut={isB2B} />
-            ))}
-          </div>
-        </div>
-
-        {introRest && (
-          <div style={{ maxWidth: "68ch", marginBottom: "16px" }}>
-            <p style={{ margin: 0, fontSize: "17px", lineHeight: 1.65, color: "var(--text-2)" }}>
-              {introRest}
+        <div className={introRest ? "sc-top-flow" : undefined}>
+          <div className="sc-intro-head" style={{ maxWidth: "840px", marginBottom: introRest ? "14px" : "48px" }}>
+            <h1 className="h1-city" style={{ marginBottom: "20px" }}>
+              {s.name} {prep} {cityInfo.name}
+            </h1>
+            <p className="lead" style={{ margin: 0 }}>
+              {introText}
             </p>
           </div>
-        )}
+
+          {introRest && (
+            <div className="sc-intro-rest" style={{ maxWidth: "840px" }}>
+              <p className="lead" style={{ margin: 0 }}>
+                {introRest}
+              </p>
+            </div>
+          )}
+
+          <div id="firmor" className="sc-firm-list" style={{ scrollMarginTop: "24px" }}>
+            <p style={{ margin: "0 0 16px", fontSize: "15px", color: "var(--text-2)" }}>
+              Listan sorteras efter Google-betyg.
+            </p>
+
+            <div className="firm-grid" style={{ marginBottom: "48px" }}>
+              {companies.map((c) => (
+                <CompanyCard key={c.slug} company={c} hideRut={isB2B} />
+              ))}
+            </div>
+          </div>
+        </div>
 
         {s.slug === "flyttstadning" && cityInfo.slug === "sodermalm" && (
           <p style={{ margin: "0 0 36px", fontSize: "15.5px", color: "var(--text-2)" }}>
@@ -411,6 +413,37 @@ export default async function ServiceCityPage({ params }) {
           />
         )}
       </section>
+
+      {introRest && (
+        <style>{`
+          .sc-top-flow {
+            display: flex;
+            flex-direction: column;
+          }
+          .sc-intro-head {
+            order: 1;
+          }
+          .sc-intro-rest {
+            order: 2;
+            margin-bottom: 48px;
+          }
+          .sc-firm-list {
+            order: 3;
+          }
+          @media (max-width: 768px) {
+            .sc-intro-head {
+              margin-bottom: 24px !important;
+            }
+            .sc-firm-list {
+              order: 2;
+            }
+            .sc-intro-rest {
+              order: 3;
+              margin-bottom: 16px;
+            }
+          }
+        `}</style>
+      )}
     </>
   );
 }
