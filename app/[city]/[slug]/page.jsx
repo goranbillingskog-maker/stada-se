@@ -455,7 +455,7 @@ export default async function CompanyPage({ params }) {
 
       {/* 4. FÖRETAGSUPPGIFTER */}
       {infoRows.length > 0 && (
-        <section className="container" style={{ paddingBottom: "104px" }}>
+        <section className="container" style={{ paddingBottom: "48px" }}>
           <div className="split-layout">
             <h2 className="h2-split">Företagsuppgifter</h2>
             <div>
@@ -487,6 +487,26 @@ export default async function CompanyPage({ params }) {
           </div>
         </section>
       )}
+
+      {/* ÄR DET HÄR DITT FÖRETAG? */}
+      <section className="container" style={{ paddingBottom: "80px" }}>
+        <div className="claim-box">
+          <p className="claim-box-text">
+            <strong>Är det här ditt företag?</strong> Uppdatera profilen gratis – lägg
+            till priser, tjänster och vilka områden ni täcker.
+          </p>
+          <a
+            className="btn btn--secondary"
+            href={`mailto:info@stadtorget.se?subject=${encodeURIComponent(
+              c.orgNumber
+                ? `Uppdatera profil: ${c.name} (${c.orgNumber})`
+                : `Uppdatera profil: ${c.name}`
+            )}`}
+          >
+            Uppdatera profilen
+          </a>
+        </div>
+      </section>
 
       {/* 5. MÖRK SEKTION: KONTAKT + FLER HÖGT BETYGSATTA FIRMOR */}
       <section className="dark-section on-dark">
@@ -734,6 +754,25 @@ export default async function CompanyPage({ params }) {
           line-height: 1.05;
         }
 
+        .claim-box {
+          background: var(--white);
+          border-radius: var(--r-card);
+          padding: 24px 28px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 20px;
+          flex-wrap: wrap;
+        }
+
+        .claim-box-text {
+          margin: 0;
+          max-width: 56ch;
+          font-size: 16px;
+          line-height: 1.5;
+          color: var(--ink);
+        }
+
         .more-firm-name {
           font-size: 26px;
           font-weight: 600;
@@ -782,6 +821,10 @@ export default async function CompanyPage({ params }) {
             grid-template-columns: minmax(0, 1fr);
             gap: 4px;
             padding: 14px 0;
+          }
+          .claim-box {
+            padding: 20px;
+            align-items: flex-start;
           }
           .big-phone {
             font-size: clamp(40px, 11vw, 56px);
