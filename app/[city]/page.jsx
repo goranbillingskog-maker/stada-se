@@ -82,7 +82,7 @@ export default async function CityPage({ params }) {
 
   const rated = companies.filter((c) => c.rating);
   const avg =
-    rated.length > 0
+    rated.length >= 3
       ? (rated.reduce((a, c) => a + c.rating, 0) / rated.length).toFixed(1).replace(".", ",")
       : null;
 
@@ -92,9 +92,20 @@ export default async function CityPage({ params }) {
 
   const replacePlaceholders = (text) => {
     if (!text) return "";
-    return text
-      .replaceAll("[ANTAL FÖRETAG]", companies.length)
-      .replaceAll("[BETYG]", avg || "[VÄRDE SAKNAS]");
+    let out = text.replaceAll("[ANTAL FÖRETAG]", companies.length);
+    if (avg) {
+      return out.replaceAll("[BETYG]", avg);
+    }
+    // Om färre än 3 firmor har betyg: ta bort meningen/frasen om snittbetyg helt
+    out = out
+      .replace(/\s*Firmorna i [^.]*?\[BETYG\][^.]*\./g, "")
+      .replace(/\s*\(snittbetyg \[BETYG\] av 5\)/g, "")
+      .replace(/\s*(?:och|med)\s+ett\s+(?:starkt\s+)?(?:snittbetyg|genomsnittligt betyg)\s+på\s+\[BETYG\]\s+av\s+5/g, "")
+      .replace(/\s*\[BETYG\]/g, "")
+      .replace(/\s+\./g, ".")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+    return out;
   };
 
   const prep = placePreposition(cityInfo.slug);
@@ -102,8 +113,8 @@ export default async function CityPage({ params }) {
   const liveIntroText = custom
     ? replacePlaceholders(custom.introtext)
     : `Här hittar du ${companies.length} städfirmor ${prep} ${cityInfo.name}${
-        cityInfo.avgRating
-          ? `, med ett genomsnittligt Google-betyg på ${String(cityInfo.avgRating).replace(".", ",")} av 5`
+        avg
+          ? `, med ett genomsnittligt Google-betyg på ${avg} av 5`
           : ""
       }. ${
         withRut
