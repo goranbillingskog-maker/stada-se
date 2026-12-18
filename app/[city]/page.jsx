@@ -82,7 +82,7 @@ export default async function CityPage({ params }) {
 
   const rated = companies.filter((c) => c.rating);
   const avg =
-    rated.length > 0
+    rated.length >= 3
       ? (rated.reduce((a, c) => a + c.rating, 0) / rated.length).toFixed(1).replace(".", ",")
       : null;
 
@@ -92,9 +92,20 @@ export default async function CityPage({ params }) {
 
   const replacePlaceholders = (text) => {
     if (!text) return "";
-    return text
-      .replaceAll("[ANTAL FÖRETAG]", companies.length)
-      .replaceAll("[BETYG]", avg || "[VÄRDE SAKNAS]");
+    let out = text.replaceAll("[ANTAL FÖRETAG]", companies.length);
+    if (avg) {
+      return out.replaceAll("[BETYG]", avg);
+    }
+    // Om färre än 3 firmor har betyg: ta bort meningen/frasen om snittbetyg helt
+    out = out
+      .replace(/\s*Firmorna i [^.]*?\[BETYG\][^.]*\./g, "")
+      .replace(/\s*\(snittbetyg \[BETYG\] av 5\)/g, "")
+      .replace(/\s*(?:och|med)\s+ett\s+(?:starkt\s+)?(?:snittbetyg|genomsnittligt betyg)\s+på\s+\[BETYG\]\s+av\s+5/g, "")
+      .replace(/\s*\[BETYG\]/g, "")
+      .replace(/\s+\./g, ".")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+    return out;
   };
 
   const prep = placePreposition(cityInfo.slug);
@@ -102,8 +113,8 @@ export default async function CityPage({ params }) {
   const liveIntroText = custom
     ? replacePlaceholders(custom.introtext)
     : `Här hittar du ${companies.length} städfirmor ${prep} ${cityInfo.name}${
-        cityInfo.avgRating
-          ? `, med ett genomsnittligt Google-betyg på ${String(cityInfo.avgRating).replace(".", ",")} av 5`
+        avg
+          ? `, med ett genomsnittligt Google-betyg på ${avg} av 5`
           : ""
       }. ${
         withRut
@@ -194,35 +205,35 @@ export default async function CityPage({ params }) {
       {faqJsonLd && <JsonLd data={faqJsonLd} />}
 
       {/* 1. BRÖDSMULA & HERO */}
-      <section className="container" style={{ paddingTop: "8px", paddingBottom: "72px" }}>
+      <section className="container city-hero-section">
         <Breadcrumbs items={breadcrumbItems} />
 
         <div className="city-hero">
           <div>
-            <h1 className="h1-city" style={{ marginBottom: "24px" }}>
+            <h1 className="h1-city" style={{ marginBottom: "16px" }}>
               Städfirmor {prep} {cityInfo.name}
             </h1>
-            <p className="lead" style={{ margin: 0, maxWidth: "52ch" }}>
+            <p className="lead" style={{ margin: 0, maxWidth: "60ch" }}>
               {liveIntroText}
             </p>
           </div>
 
           <div className="city-stats">
             <div className="stat-tile" style={{ background: "var(--sun)" }}>
-              <span className="stat-tile-label">Städfirmor</span>
               <span className="stat-tile-num">{companies.length}</span>
+              <span className="stat-tile-label">Städfirmor</span>
             </div>
 
             {avg ? (
               <div className="stat-tile" style={{ background: "var(--mint)" }}>
-                <span className="stat-tile-label">Snittbetyg på Google</span>
                 <span className="stat-tile-num">{avg}</span>
+                <span className="stat-tile-label">Snittbetyg på Google</span>
               </div>
             ) : null}
 
             <div className="stat-tile" style={{ background: "var(--water)" }}>
-              <span className="stat-tile-label">Med RUT-avdrag</span>
               <span className="stat-tile-num">{withRut}</span>
+              <span className="stat-tile-label">Med RUT-avdrag</span>
             </div>
           </div>
         </div>
@@ -230,8 +241,8 @@ export default async function CityPage({ params }) {
 
       {/* 2. TJÄNSTEFILTER */}
       {serviceChips.length > 0 && (
-        <section className="container" style={{ paddingBottom: "48px" }}>
-          <h2 className="h2-filter" style={{ marginBottom: "20px" }}>
+        <section className="container city-filter-section">
+          <h2 className="h2-filter" style={{ marginBottom: "14px" }}>
             Vad behöver du städat {prep} {cityInfo.name}?
           </h2>
           <div className="filter-pills">
@@ -256,7 +267,13 @@ export default async function CityPage({ params }) {
       {/* 3. FIRMALISTAN + EV. INNEHÅLLSBLOCK */}
       <section className="container" style={{ paddingBottom: "104px" }}>
         <p style={{ margin: "0 0 16px", fontSize: "15px", color: "var(--text-2)" }}>
-          Listan sorteras efter Google-betyg.
+          Listan sorteras efter Google-betyg.{" "}
+          <Link
+            href="/sa-fungerar-stadtorget/"
+            style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: "3px" }}
+          >
+            Hur sorterar vi?
+          </Link>
         </p>
 
         <div className="firm-grid">

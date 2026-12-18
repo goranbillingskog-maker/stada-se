@@ -14,12 +14,17 @@ import RatingBadge from "../components/RatingBadge.jsx";
 import FilterPill from "../components/FilterPill.jsx";
 import Accordion from "../components/Accordion.jsx";
 
-export const metadata = {
-  title: "Hitta städfirma i din stad – jämför 600+ städfirmor | Städtorget",
-  description:
-    "Jämför städfirmor i 45 städer och områden i Sverige. Se Google-omdömen, tjänster, priser och RUT-avdrag. Hitta rätt städhjälp – hemstädning, flyttstädning och kontorsstädning.",
-  alternates: { canonical: "/" },
-};
+export function generateMetadata() {
+  const count = getAllCompanies().length;
+  return {
+    title: {
+      absolute: `Hitta städfirma i din stad – jämför ${count} städfirmor | Städtorget`,
+    },
+    description:
+      "Jämför städfirmor i 45 städer och områden i Sverige. Se Google-omdömen, tjänster, priser och RUT-avdrag. Hitta rätt städhjälp – hemstädning, flyttstädning och kontorsstädning.",
+    alternates: { canonical: "/" },
+  };
+}
 
 const FAQ = [
   {
@@ -28,7 +33,7 @@ const FAQ = [
   },
   {
     q: "Vad är RUT-avdrag och vem kan använda det?",
-    a: "RUT-avdraget ger dig som privatperson 50 % rabatt på arbetskostnaden för hushållsnära tjänster som hemstädning och flyttstädning, direkt på fakturan. De flesta seriösa städfirmor hanterar avdraget åt dig – på varje firmas sida ser du om de erbjuder RUT.",
+    a: "RUT-avdraget ger dig som privatperson 50 % rabatt på arbetskostnaden för hushållsnära tjänster som hemstädning och flyttstädning, direkt på fakturan. De flesta städfirmor hanterar avdraget åt dig – på varje firmas sida ser du om de erbjuder RUT.",
   },
   {
     q: "Hur väljer jag rätt städfirma?",
