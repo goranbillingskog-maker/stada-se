@@ -28,7 +28,7 @@ const FAQ = [
   },
   {
     q: "Vad är RUT-avdrag och vem kan använda det?",
-    a: "RUT-avdraget ger dig som privatperson 50 % rabatt på arbetskostnaden för hushållsnära tjänster som hemstädning och flyttstädning, direkt på fakturan. De flesta seriösa städfirmor hanterar avdraget åt dig – på varje firmas sida ser du om de erbjuder RUT.",
+    a: "RUT-avdraget ger dig som privatperson 50 % rabatt på arbetskostnaden för hushållsnära tjänster som hemstädning och flyttstädning, direkt på fakturan. De flesta städfirmor hanterar avdraget åt dig – på varje firmas sida ser du om de erbjuder RUT.",
   },
   {
     q: "Hur väljer jag rätt städfirma?",

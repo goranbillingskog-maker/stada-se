@@ -2,7 +2,7 @@
   "sodermalm": {
     "title": "Städfirmor på Södermalm – Jämför lokala städbolag med omdömen",
     "description": "Hitta städfirma på Södermalm. Jämför [ANTAL FÖRETAG] granskade städbolag från Hornstull till Nytorget med snittbetyg [BETYG] av 5. Boka trygg städhjälp med RUT-avdrag.",
-    "introtext": "Letar du efter en pålitlig städfirma på Södermalm? Här jämför du [ANTAL FÖRETAG] granskade städföretag som är verksamma över hela Söder — från Hornstull och Zinkensdamm till Medborgarplatsen, Nytorget och Danvikstull. Oavsett om du behöver veckovis hemstädning i en sekelskifteslägenhet, flyttstädning med besiktningsgaranti eller fönsterputs mot livliga gator, hittar du rätt städhjälp här med ett snittbetyg på [BETYG] av 5.",
+    "introtext": "Letar du efter en pålitlig städfirma på Södermalm? Här jämför du [ANTAL FÖRETAG] städfirmor som är verksamma över hela Söder — från Hornstull och Zinkensdamm till Medborgarplatsen, Nytorget och Danvikstull. Oavsett om du behöver veckovis hemstädning i en sekelskifteslägenhet, flyttstädning med besiktningsgaranti eller fönsterputs mot livliga gator, hittar du rätt städhjälp här med ett snittbetyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag för städtjänster på Södermalm",
       "text": "När du anlitar en städfirma för hemstädning, flyttstädning, storstädning eller fönsterputs i din bostad på Södermalm har du rätt till 50 % RUT-avdrag på arbetskostnaden. Avdraget dras direkt på fakturan upp till 75 000 kr per person och år. RUT gäller inte för kontorsstädning, byggstädning eller trappstädning."
@@ -18,14 +18,14 @@
       },
       {
         "q": "Sköter städfirman RUT-avdraget åt mig?",
-        "a": "Ja, alla seriösa städföretag på Södermalm drar av 50 % av arbetskostnaden direkt på fakturan och administrerar ansökan hos Skatteverket utan extra kostnad för dig."
+        "a": "Ja, de flesta städfirmor på Södermalm drar av 50 % av arbetskostnaden direkt på fakturan och administrerar ansökan hos Skatteverket utan extra kostnad för dig."
       }
     ]
   },
   "vasastan": {
     "title": "Städfirmor i Vasastan – Jämför granskade städföretag",
     "description": "Söker du städfirma i Vasastan? Jämför [ANTAL FÖRETAG] proffsiga städföretag kring Odenplan och Birkastan med snittbetyg [BETYG]/5. Sekelskiftesvana och RUT-avdrag.",
-    "introtext": "Hitta rätt städfirma i Vasastan. Vi listar [ANTAL FÖRETAG] granskade städbolag som verkar kring Odenplan, S:t Eriksplan, Birkastan och Röda bergen. Stadsdelens vackra sekelskiftesfastigheter med stuckaturer, höga golvsocklar och trägolv kräver städare med noggrannhet och känsla för detaljer. Jämför omdömen, priser och tjänster nedan för att hitta din nästa städpartner i Vasastan (snittbetyg [BETYG] av 5).",
+    "introtext": "Hitta rätt städfirma i Vasastan. Vi listar [ANTAL FÖRETAG] städfirmor som verkar kring Odenplan, S:t Eriksplan, Birkastan och Röda bergen. Stadsdelens vackra sekelskiftesfastigheter med stuckaturer, höga golvsocklar och trägolv kräver städare med noggrannhet och känsla för detaljer. Jämför omdömen, priser och tjänster nedan för att hitta din nästa städpartner i Vasastan (snittbetyg [BETYG] av 5).",
     "faktaruta": {
       "title": "RUT-avdrag för städhjälp i Vasastan",
       "text": "Privatpersoner som anlitar städfirma för hemstädning, flyttstädning, storstädning eller fönsterputs i Vasastan får 50 % RUT-avdrag på arbetskostnaden direkt på fakturan (max 75 000 kr per person och år). RUT gäller inte för kontorsstädning, byggstädning eller trappstädning."
@@ -44,7 +44,7 @@
   "bromma": {
     "title": "Städfirmor i Bromma – Jämför städbolag för villa och lägenhet",
     "description": "Jämför städfirma i Bromma. Se [ANTAL FÖRETAG] städbolag för villa i Äppelviken och lägenhet i Alvik med snittbetyg [BETYG] av 5. Hemstäd, flyttstäd och RUT-rabatt.",
-    "introtext": "I Bromma möts villakvarter i Äppelviken, Smedslätten och Nockeby med lägenhetsområden i Alvik, Traneberg och Blackeberg. Här listar vi [ANTAL FÖRETAG] granskade städfirmor som erbjuder allt från veckostädning för barnfamiljer till flyttstädning av stora villor och fönsterputsning av spröjsade verandor. Firmorna i Bromma har ett starkt snittbetyg på [BETYG] av 5.",
+    "introtext": "I Bromma möts villakvarter i Äppelviken, Smedslätten och Nockeby med lägenhetsområden i Alvik, Traneberg och Blackeberg. Här listar vi [ANTAL FÖRETAG] städfirmor som erbjuder allt från veckostädning för barnfamiljer till flyttstädning av stora villor och fönsterputsning av spröjsade verandor. Firmorna i Bromma har ett starkt snittbetyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag vid städning i Bromma",
       "text": "RUT-avdraget ger dig 50 % rabatt på arbetskostnaden vid hemstädning, flyttstädning, storstädning eller fönsterputs i din bostad i Bromma. Taket är 75 000 kr per person och år. RUT gäller inte för kontorsstädning, byggstädning eller trappstädning."
@@ -63,7 +63,7 @@
   "nacka": {
     "title": "Städfirmor i Nacka – Jämför lokala städföretag med betyg",
     "description": "Hitta städfirma i Nacka. Jämför [ANTAL FÖRETAG] städföretag i Sickla, Saltsjöbaden och Boo med snittbetyg [BETYG] av 5. Trygg städning för hus och lägenhet med RUT.",
-    "introtext": "Söker du en städfirma i Nacka? Vi samlar [ANTAL FÖRETAG] granskade och professionella städföretag verksamma i Sickla, Saltsjö-Boo, Saltsjöbaden, Älta och Orminge. Oavsett om du bor i en skärgårdsvilla, ett radhus eller en modern lägenhet vid Järla sjö kan du jämföra priser, tjänster och omdömen för att hitta rätt städhjälp (snittbetyg [BETYG] av 5).",
+    "introtext": "Söker du en städfirma i Nacka? Vi samlar [ANTAL FÖRETAG] städfirmor verksamma i Sickla, Saltsjö-Boo, Saltsjöbaden, Älta och Orminge. Oavsett om du bor i en skärgårdsvilla, ett radhus eller en modern lägenhet vid Järla sjö kan du jämföra priser, tjänster och omdömen för att hitta rätt städhjälp (snittbetyg [BETYG] av 5).",
     "faktaruta": {
       "title": "RUT-avdrag för städtjänster i Nacka",
       "text": "RUT-avdraget ger 50 % rabatt på arbetskostnaden för hemstädning, flyttstädning, storstädning och fönsterputs i bostad i Nacka, upp till 75 000 kr per person och år. Gäller ej för kontorsstädning, byggstädning eller trappstädning."
@@ -82,7 +82,7 @@
   "solna": {
     "title": "Städfirmor i Solna – Jämför städbolag med omdömen och priser",
     "description": "Städfirma i Solna: jämför [ANTAL FÖRETAG] kontrollerade städföretag verksamma i Råsunda och Arenastaden med snittbetyg [BETYG] av 5. Priser, omdömen och RUT-avdrag.",
-    "introtext": "Hitta en granskad städfirma i Solna. Här jämför du [ANTAL FÖRETAG] städföretag som utför hemstädning, flyttstädning och kontorsstädning i Råsunda, Hagalund, Bergshamra, Arenastaden och Järvastaden. Med närhet till innerstaden och många nybyggda bostadskvarter finns ett stort utbud av erfarna städare med ett genomsnittligt betyg på [BETYG] av 5.",
+    "introtext": "Hitta en städfirma i Solna. Här jämför du [ANTAL FÖRETAG] städföretag som utför hemstädning, flyttstädning och kontorsstädning i Råsunda, Hagalund, Bergshamra, Arenastaden och Järvastaden. Med närhet till innerstaden och många nybyggda bostadskvarter finns ett stort utbud av erfarna städare med ett genomsnittligt betyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag vid städhjälp i Solna",
       "text": "Du som bor i Solna får 50 % i RUT-avdrag på arbetskostnaden för hemstädning, flyttstädning, storstädning och fönsterputs i din bostad (upp till 75 000 kr/person/år). RUT gäller inte kontorsstädning, byggstädning eller trappstädning."
@@ -94,14 +94,14 @@
       },
       {
         "q": "Gäller städgaranti vid flyttstädning i Solna?",
-        "a": "Ja, seriösa städfirmor lämnar normalt 7–14 dagars besiktningsgaranti som säkerställer att hyresvärd eller köpare godkänner städningen."
+        "a": "Ja, de flesta städfirmor lämnar normalt 7–14 dagars besiktningsgaranti som säkerställer att hyresvärd eller köpare godkänner städningen."
       }
     ]
   },
   "taby": {
     "title": "Städfirmor i Täby – Jämför städbolag i Täby med omdömen",
     "description": "Söker du städfirma i Täby? Jämför [ANTAL FÖRETAG] lokala städföretag för villa och radhus i Näsby Park och Täby C med snittbetyg [BETYG]/5. F-skatt och RUT-avdrag.",
-    "introtext": "I Täby finns en stark tradition av hushållsnära tjänster och städhjälp för villor, radhus och lägenheter kring Täby Centrum, Näsby Park, Täby Kyrkby och Viggbyholm. På Städtorget jämför du [ANTAL FÖRETAG] kontrollerade städfirmor i Täby med betyg, kundrecensioner och prisuppgifter (snittbetyg [BETYG] av 5).",
+    "introtext": "I Täby finns en stark tradition av hushållsnära tjänster och städhjälp för villor, radhus och lägenheter kring Täby Centrum, Näsby Park, Täby Kyrkby och Viggbyholm. På Städtorget jämför du [ANTAL FÖRETAG] städfirmor i Täby med betyg, kundrecensioner och prisuppgifter (snittbetyg [BETYG] av 5).",
     "faktaruta": {
       "title": "RUT-avdrag för städning i Täby",
       "text": "Med RUT-avdraget dras 50 % av arbetskostnaden av direkt för hemstädning, flyttstädning, storstädning och fönsterputs i din bostad i Täby (max 75 000 kr per person och år). Gäller inte för kontorsstädning, byggstädning eller trappstädning."
@@ -120,7 +120,7 @@
   "ostermalm": {
     "title": "Städfirmor på Östermalm – Jämför granskade städbolag",
     "description": "Städfirma på Östermalm: jämför [ANTAL FÖRETAG] städbolag vana vid paradvåningar vid Karlaplan och Gärdet. Högsta diskretion, snittbetyg [BETYG]/5 och 50 % RUT-rabatt.",
-    "introtext": "Söker du en professionell städfirma på Östermalm? Här jämför du [ANTAL FÖRETAG] granskade städföretag som utför hemstädning, flyttstädning och storstädning kring Karlaplan, Stureplan, Östermalmstorg och Gärdet. Hög diskretion, noggrannhet och vana vid paradvåningar och stuckaturer kännetecknar firmorna i området (snittbetyg [BETYG] av 5).",
+    "introtext": "Söker du en professionell städfirma på Östermalm? Här jämför du [ANTAL FÖRETAG] städfirmor som utför hemstädning, flyttstädning och storstädning kring Karlaplan, Stureplan, Östermalmstorg och Gärdet. Hög diskretion, noggrannhet och vana vid paradvåningar och stuckaturer kännetecknar firmorna i området (snittbetyg [BETYG] av 5).",
     "faktaruta": {
       "title": "RUT-avdrag på Östermalm",
       "text": "RUT-avdraget ger 50 % rabatt på arbetskostnaden för hemstädning, flyttstädning, storstädning och fönsterputs i privatbostad på Östermalm (upp till 75 000 kr per person och år). Gäller inte kontorsstädning, byggstädning eller trappstädning."
@@ -135,7 +135,7 @@
   "kungsholmen": {
     "title": "Städfirmor på Kungsholmen – Jämför städbolag med omdömen",
     "description": "Hitta städfirma på Kungsholmen. Jämför [ANTAL FÖRETAG] städbolag från Fridhemsplan till Hornsberg med snittbetyg [BETYG] av 5. Kontrollerade firmor och RUT-avdrag.",
-    "introtext": "Letar du efter en trygg städfirma på Kungsholmen? Vi listar [ANTAL FÖRETAG] kontrollerade städföretag som servar boende från Rådhuset och Fridhemsplan till Stadshagen, Hornsberg och Kristineberg. Jämför betyg, tjänster och omdömen för att hitta rätt städhjälp (snittbetyg [BETYG] av 5).",
+    "introtext": "Letar du efter en trygg städfirma på Kungsholmen? Vi listar [ANTAL FÖRETAG] städfirmor som servar boende från Rådhuset och Fridhemsplan till Stadshagen, Hornsberg och Kristineberg. Jämför betyg, tjänster och omdömen för att hitta rätt städhjälp (snittbetyg [BETYG] av 5).",
     "faktaruta": {
       "title": "RUT-avdrag för städning på Kungsholmen",
       "text": "50 % RUT-avdrag gäller på arbetskostnaden för hemstädning, flyttstädning, storstädning och fönsterputs i din bostad på Kungsholmen (upp till 75 000 kr per person och år). Avdraget gäller inte för kontorsstädning, byggstädning eller trappstädning."
@@ -150,7 +150,7 @@
   "sollentuna": {
     "title": "Städfirmor i Sollentuna – Jämför städbolag för villa och lägenhet",
     "description": "Städfirma i Sollentuna: jämför [ANTAL FÖRETAG] granskade städbolag för hem och villa i Tureberg, Helenelund och Edsviken med snittbetyg [BETYG]/5 samt RUT-avdrag.",
-    "introtext": "Hitta rätt städfirma i Sollentuna. Här jämför du [ANTAL FÖRETAG] granskade städföretag med verksamhet i Tureberg, Edsberg, Silverdal, Helenelund och Rotebro. Jämför priser för hemstädning, flyttstädning med garanti och storstädning (snittbetyg [BETYG] av 5).",
+    "introtext": "Hitta rätt städfirma i Sollentuna. Här jämför du [ANTAL FÖRETAG] städfirmor med verksamhet i Tureberg, Edsberg, Silverdal, Helenelund och Rotebro. Jämför priser för hemstädning, flyttstädning med garanti och storstädning (snittbetyg [BETYG] av 5).",
     "faktaruta": {
       "title": "RUT-avdrag för städning i Sollentuna",
       "text": "Vid hemstädning, flyttstädning, storstädning och fönsterputs i privatbostad i Sollentuna dras 50 % RUT-avdrag direkt på fakturan (tak 75 000 kr per person och år). Gäller inte kontorsstädning, byggstädning eller trappstädning."
@@ -165,7 +165,7 @@
   "lidingo": {
     "title": "Städfirmor på Lidingö – Jämför lokala städföretag",
     "description": "Jämför städfirma på Lidingö. Se [ANTAL FÖRETAG] granskade städbolag från Torsvik till Gåshaga med snittbetyg [BETYG] av 5. Boka trygg städhjälp med 50 % RUT-avdrag.",
-    "introtext": "Letar du efter en pålitlig städfirma på Lidingö? Här jämför du [ANTAL FÖRETAG] granskade städföretag med lokal förankring på ön — från Torsvik, Baggeby och Hersby till Käppala, Brevik och Gåshaga. Oavsett om du söker veckostädning i villan, flyttstädning med besiktningsgaranti eller professionell fönsterputsning av spröjsade fönster med havsutsikt, hittar du rätt städhjälp här med ett snittbetyg på [BETYG] av 5.",
+    "introtext": "Letar du efter en pålitlig städfirma på Lidingö? Här jämför du [ANTAL FÖRETAG] städfirmor med lokal förankring på ön — från Torsvik, Baggeby och Hersby till Käppala, Brevik och Gåshaga. Oavsett om du söker veckostädning i villan, flyttstädning med besiktningsgaranti eller professionell fönsterputsning av spröjsade fönster med havsutsikt, hittar du rätt städhjälp här med ett snittbetyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag för städhjälp på Lidingö",
       "text": "När du anlitar en städfirma för hemstädning, flyttstädning, storstädning eller fönsterputs i din bostad på Lidingö har du rätt till 50 % RUT-avdrag på arbetskostnaden upp till 75 000 kr per person och år. Avdraget dras direkt på fakturan. RUT gäller inte för kontorsstädning, byggstädning eller trappstädning."
@@ -188,7 +188,7 @@
   "sundbyberg": {
     "title": "Städfirmor i Sundbyberg – Jämför lokala städbolag",
     "description": "Hitta städfirma i Sundbyberg. Jämför [ANTAL FÖRETAG] lokala städbolag i Centrala Sumpan och Ursvik med snittbetyg [BETYG]/5. Hemstäd, flyttstäd och RUT-rabatt.",
-    "introtext": "Söker du städfirma i Sundbyberg? Vi listar [ANTAL FÖRETAG] kontrollerade städföretag som servar bostäder och kontor över hela Sveriges mest tätbefolkade kommun — från Centrala Sundbyberg och Lilla Alby till Duvbo, Ursvik, Rissne och Hallonbergen. Här hittar du städbolag med kollektivavtal, nöjd-kund-garanti och höga kundomdömen med ett snittbetyg på [BETYG] av 5.",
+    "introtext": "Söker du städfirma i Sundbyberg? Vi listar [ANTAL FÖRETAG] städfirmor som servar bostäder och kontor över hela Sveriges mest tätbefolkade kommun — från Centrala Sundbyberg och Lilla Alby till Duvbo, Ursvik, Rissne och Hallonbergen. Här hittar du städbolag med kollektivavtal, nöjd-kund-garanti och höga kundomdömen med ett snittbetyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag vid städning i Sundbyberg",
       "text": "Privatpersoner som anlitar städfirma i Sundbyberg för hemstädning, flyttstädning, storstädning eller fönsterputs får 50 % RUT-avdrag på arbetskostnaden direkt på fakturan (max 75 000 kr per person och år). RUT gäller inte för kontorsstädning, byggstädning eller trappstädning."
@@ -204,14 +204,14 @@
       },
       {
         "q": "Ingår nöjd-kund-garanti vid flyttstädning i Sundbyberg?",
-        "a": "Ja, de seriösa flyttstädfirmorna i Sundbyberg lämnar full besiktningsgaranti som täcker eventuella anmärkningar vid överlåtelsen."
+        "a": "Ja, de flesta flyttstädfirmor i Sundbyberg lämnar full besiktningsgaranti som täcker eventuella anmärkningar vid överlåtelsen."
       }
     ]
   },
   "danderyd": {
     "title": "Städfirmor i Danderyd – Jämför städbolag för villa och hem",
     "description": "Söker du städfirma i Danderyd? Jämför [ANTAL FÖRETAG] städbolag för villa i Djursholm och Stocksund med snittbetyg [BETYG] av 5. Boka städhjälp med RUT-avdrag.",
-    "introtext": "Hitta rätt städfirma i Danderyd. Här jämför du [ANTAL FÖRETAG] granskade städföretag verksamma i Djursholm, Stocksund, Enebyberg och Danderyd/Mörby. Områdets unika karaktär med äldre sekelskiftesvillor, generösa boendeytor och exklusiva materialval kräver städföretag med hög diskretion, noggrannhet och vana vid ömtåliga underlag. Firmorna i Danderyd har ett snittbetyg på [BETYG] av 5.",
+    "introtext": "Hitta rätt städfirma i Danderyd. Här jämför du [ANTAL FÖRETAG] städfirmor verksamma i Djursholm, Stocksund, Enebyberg och Danderyd/Mörby. Områdets unika karaktär med äldre sekelskiftesvillor, generösa boendeytor och exklusiva materialval kräver städföretag med hög diskretion, noggrannhet och vana vid ömtåliga underlag. Firmorna i Danderyd har ett snittbetyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag för städtjänster i Danderyd",
       "text": "När du anlitar städfirma för hemstädning, flyttstädning, storstädning eller fönsterputs i din bostad i Danderyds kommun dras 50 % RUT-avdrag direkt på fakturan (tak 75 000 kr per person och år). RUT gäller inte för kontorsstädning, byggstädning eller trappstädning."
@@ -234,7 +234,7 @@
   "jarfalla": {
     "title": "Städfirmor i Järfälla – Jämför städföretag i Jakobsberg och Barkarby",
     "description": "Jämför städfirma i Järfälla. Se [ANTAL FÖRETAG] kontrollerade städbolag i Jakobsberg och Barkarby med snittbetyg [BETYG] av 5. Boka hemstäd och flyttstäd med RUT.",
-    "introtext": "Letar du efter en rekommenderad städfirma i Järfälla? Vi samlar [ANTAL FÖRETAG] granskade städföretag som utför uppdrag i Jakobsberg, Barkarby, Viksjö, Kallhäll och Skälby. Oavsett om du bor i nybyggd lägenhet i Barkarbystaden, radhus i Viksjö eller villa i Kallhäll hittar du prisvärda och pålitliga städlösningar med ett genomsnittligt betyg på [BETYG] av 5.",
+    "introtext": "Letar du efter en rekommenderad städfirma i Järfälla? Vi samlar [ANTAL FÖRETAG] städfirmor som utför uppdrag i Jakobsberg, Barkarby, Viksjö, Kallhäll och Skälby. Oavsett om du bor i nybyggd lägenhet i Barkarbystaden, radhus i Viksjö eller villa i Kallhäll hittar du prisvärda och pålitliga städlösningar med ett genomsnittligt betyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag vid städhjälp i Järfälla",
       "text": "Som privatperson får du 50 % RUT-avdrag på arbetskostnaden för hemstädning, flyttstädning, storstädning och fönsterputs i privatbostad i Järfälla (upp till 75 000 kr/person/år). Gäller inte kontorsstädning, byggstädning eller trappstädning."
@@ -257,7 +257,7 @@
   "huddinge": {
     "title": "Städfirmor i Huddinge – Jämför granskade städbolag",
     "description": "Hitta städfirma i Huddinge. Jämför [ANTAL FÖRETAG] granskade städföretag från Stuvsta till Kungens Kurva med snittbetyg [BETYG] av 5. Boka städhjälp med RUT-avdrag.",
-    "introtext": "Behöver du anlita en professionell städfirma i Huddinge? På Städtorget jämför du [ANTAL FÖRETAG] granskade städbolag verksamma i Huddinge Centrum, Stuvsta, Snättringe, Segeltorp, Flemingsberg, Trångsund och Skogås. Här hittar du städexperter för både regelbunden hemstädning, storstädning och flyttstädning med godkänd-garanti och ett starkt snittbetyg på [BETYG] av 5.",
+    "introtext": "Behöver du anlita en professionell städfirma i Huddinge? På Städtorget jämför du [ANTAL FÖRETAG] städfirmor verksamma i Huddinge Centrum, Stuvsta, Snättringe, Segeltorp, Flemingsberg, Trångsund och Skogås. Här hittar du städexperter för både regelbunden hemstädning, storstädning och flyttstädning med godkänd-garanti och ett starkt snittbetyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag för städning i Huddinge",
       "text": "RUT-avdraget ger 50 % skattereduktion på arbetskostnaden för hemstädning, flyttstädning, storstädning och fönsterputs i din bostad i Huddinge, upp till 75 000 kr per person och år. Gäller ej kontorsstädning, byggstädning eller trappstädning."
@@ -269,7 +269,7 @@
       },
       {
         "q": "Vad händer om jag inte är nöjd med städningen i Huddinge?",
-        "a": "Seriösa städfirmor tillämpar nöjd-kund-garanti: anmäl eventuella anmärkningar inom 24–48 timmar så åtgärdas bristerna utan extra kostnad."
+        "a": "De flesta städfirmor tillämpar nöjd-kund-garanti: anmäl eventuella anmärkningar inom 24–48 timmar så åtgärdas bristerna utan extra kostnad."
       },
       {
         "q": "Måste jag vara hemma när städfirman städar i Huddinge?",
@@ -280,7 +280,7 @@
   "botkyrka": {
     "title": "Städfirmor i Botkyrka – Jämför granskade städbolag",
     "description": "Hitta städfirma i Botkyrka. Jämför [ANTAL FÖRETAG] granskade städföretag från Tumba till Norsborg med snittbetyg [BETYG] av 5. Boka trygg städhjälp med RUT-avdrag.",
-    "introtext": "Söker du en pålitlig städfirma i Botkyrka? På Städtorget jämför du [ANTAL FÖRETAG] granskade städbolag verksamma i Tumba, Tullinge, Norsborg, Alby, Fittja och Uttran. Oavsett om du söker återkommande hemstädning i villan, flyttstädning med godkänd besiktningsgaranti eller fönsterputs, guidar vi dig till lokala experter med ett starkt snittbetyg på [BETYG] av 5.",
+    "introtext": "Söker du en pålitlig städfirma i Botkyrka? På Städtorget jämför du [ANTAL FÖRETAG] städfirmor verksamma i Tumba, Tullinge, Norsborg, Alby, Fittja och Uttran. Oavsett om du söker återkommande hemstädning i villan, flyttstädning med godkänd besiktningsgaranti eller fönsterputs, guidar vi dig till lokala experter med ett starkt snittbetyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag för städning i Botkyrka",
       "text": "RUT-avdraget ger 50 % skattereduktion på arbetskostnaden för hemstädning, flyttstädning, storstädning och fönsterputs i din bostad i Botkyrka, upp till 75 000 kr per person och år. Gäller ej kontorsstädning, byggstädning eller trappstädning."
@@ -296,14 +296,14 @@
       },
       {
         "q": "Erbjuder städföretag i Botkyrka nöjd-kund-garanti?",
-        "a": "Ja, seriösa städfirmor lämnar kvalitetsgaranti på städningen och åtgärdar eventuella brister utan extra kostnad om du anmäler dem inom 24–48 timmar."
+        "a": "Ja, de flesta städfirmor lämnar kvalitetsgaranti på städningen och åtgärdar eventuella brister utan extra kostnad om du anmäler dem inom 24–48 timmar."
       }
     ]
   },
   "haninge": {
     "title": "Städfirmor i Haninge – Jämför granskade städbolag",
     "description": "Hitta städfirma i Haninge. Jämför [ANTAL FÖRETAG] granskade städföretag från Handen till Brandbergen med snittbetyg [BETYG] av 5. Boka städhjälp med RUT-avdrag.",
-    "introtext": "Letar du efter en erfaren städfirma i Haninge? På Städtorget samlar och jämför vi [ANTAL FÖRETAG] kvalitetssäkrade städbolag som betjänar Handen, Vendelsö, Brandbergen, Vega, Västerhaninge, Jordbro och Dalarö. Hitta rätt aktör för hemstädning, flyttstädning med besiktningsgaranti eller storstädning med ett snittbetyg på [BETYG] av 5.",
+    "introtext": "Letar du efter en erfaren städfirma i Haninge? På Städtorget samlar och jämför vi [ANTAL FÖRETAG] städfirmor som betjänar Handen, Vendelsö, Brandbergen, Vega, Västerhaninge, Jordbro och Dalarö. Hitta rätt aktör för hemstädning, flyttstädning med besiktningsgaranti eller storstädning med ett snittbetyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag för städning i Haninge",
       "text": "RUT-avdraget ger 50 % skattereduktion på arbetskostnaden för hemstädning, flyttstädning, storstädning och fönsterputs i din privatbostad i Haninge, upp till 75 000 kr per person och år. Gäller ej kontorsstädning, byggstädning eller trappstädning."
@@ -326,7 +326,7 @@
   "tyreso": {
     "title": "Städfirmor i Tyresö – Jämför granskade städbolag",
     "description": "Hitta städfirma i Tyresö. Jämför [ANTAL FÖRETAG] granskade städföretag från Bollmora till Trollbäcken med snittbetyg [BETYG] av 5. Boka städhjälp med RUT-avdrag.",
-    "introtext": "Behöver du anlita en professionell städfirma i Tyresö? På Städtorget jämför du [ANTAL FÖRETAG] granskade och etablerade städfirmor med verksamhet i Bollmora, Trollbäcken, Tyresö Strand, Krusboda och Brevik. Här hittar du städare för återkommande hemstädning, fönsterputs och flyttstädning med full besiktningsgaranti och ett snittbetyg på [BETYG] av 5.",
+    "introtext": "Behöver du anlita en professionell städfirma i Tyresö? På Städtorget jämför du [ANTAL FÖRETAG] etablerade städfirmor med verksamhet i Bollmora, Trollbäcken, Tyresö Strand, Krusboda och Brevik. Här hittar du städare för återkommande hemstädning, fönsterputs och flyttstädning med full besiktningsgaranti och ett snittbetyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag för städning i Tyresö",
       "text": "RUT-avdraget ger 50 % skattereduktion på arbetskostnaden för hemstädning, flyttstädning, storstädning och fönsterputs i din privatbostad i Tyresö, upp till 75 000 kr per person och år. Gäller ej kontorsstädning, byggstädning eller trappstädning."
@@ -349,7 +349,7 @@
   "upplands-vasby": {
     "title": "Städfirmor i Upplands Väsby – Jämför granskade städbolag",
     "description": "Hitta städfirma i Upplands Väsby. Jämför [ANTAL FÖRETAG] granskade städfirmor från Runby till Bollstanäs med snittbetyg [BETYG] av 5. Boka städhjälp med RUT-avdrag.",
-    "introtext": "Söker du en trygg städfirma i Upplands Väsby? På Städtorget jämför du [ANTAL FÖRETAG] granskade städbolag verksamma i Centrala Väsby, Runby, Bollstanäs, Fresta, Odenslunda och Sigma. Välj bland erfarna firmor för hemstädning, flyttstädning med godkänd garanti och företagsstädning med ett genomsnittligt betyg på [BETYG] av 5.",
+    "introtext": "Söker du en trygg städfirma i Upplands Väsby? På Städtorget jämför du [ANTAL FÖRETAG] städfirmor verksamma i Centrala Väsby, Runby, Bollstanäs, Fresta, Odenslunda och Sigma. Välj bland erfarna firmor för hemstädning, flyttstädning med godkänd garanti och företagsstädning med ett genomsnittligt betyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag för städning i Upplands Väsby",
       "text": "RUT-avdraget ger 50 % skattereduktion på arbetskostnaden för hemstädning, flyttstädning, storstädning och fönsterputs i din bostad i Upplands Väsby, upp till 75 000 kr per person och år. Gäller ej kontorsstädning, byggstädning eller trappstädning."
@@ -361,7 +361,7 @@
       },
       {
         "q": "Har städföretagen i Upplands Väsby ansvarsförsäkring?",
-        "a": "Ja, alla granskade städfirmor på Städtorget är ansvarsförsäkrade och har F-skatt så att du kan känna dig helt trygg."
+        "a": "Kontrollera alltid direkt med firman att de har ansvarsförsäkring och F-skatt innan du bokar. F-skatt kan du även kolla gratis hos Skatteverket."
       },
       {
         "q": "Hur fungerar besiktningsgaranti vid flyttstädning i Väsby?",
@@ -372,7 +372,7 @@
   "sigtuna": {
     "title": "Städfirmor i Sigtuna – Jämför granskade städbolag",
     "description": "Hitta städfirma i Sigtuna. Jämför [ANTAL FÖRETAG] granskade städföretag från Märsta till Sigtuna stad med snittbetyg [BETYG] av 5. Boka städhjälp med RUT-avdrag.",
-    "introtext": "Letar du efter en professionell städfirma i Sigtuna kommun? På Städtorget jämför du [ANTAL FÖRETAG] kontrollerade städföretag med lokal närvaro i Märsta, Sigtuna stad, Rosersberg, Valsta och Steningehöjden. Här hittar du erfarna aktörer för regelbunden hemstädning, fönsterputs och flyttstädning med godkänd besiktningsgaranti och ett snittbetyg på [BETYG] av 5.",
+    "introtext": "Letar du efter en professionell städfirma i Sigtuna kommun? På Städtorget jämför du [ANTAL FÖRETAG] städfirmor med lokal närvaro i Märsta, Sigtuna stad, Rosersberg, Valsta och Steningehöjden. Här hittar du erfarna aktörer för regelbunden hemstädning, fönsterputs och flyttstädning med godkänd besiktningsgaranti och ett snittbetyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag för städning i Sigtuna",
       "text": "RUT-avdraget ger 50 % skattereduktion på arbetskostnaden för hemstädning, flyttstädning, storstädning och fönsterputs i din bostad i Sigtuna, upp till 75 000 kr per person och år. Gäller ej kontorsstädning, byggstädning eller trappstädning."
@@ -395,7 +395,7 @@
   "borlange": {
     "title": "Städfirmor i Borlänge – Jämför lokala städbolag med omdömen",
     "description": "Hitta städfirma i Borlänge. Jämför [ANTAL FÖRETAG] granskade städföretag från Kvarnsveden till Domnarvet med snittbetyg [BETYG] av 5. Boka städhjälp med RUT-avdrag.",
-    "introtext": "Letar du efter en erfaren och pålitlig städfirma i Borlänge? På Städtorget jämför du [ANTAL FÖRETAG] granskade städföretag som utför uppdrag i Centrum, Domnarvet, Kvarnsveden, Tjärna Ängar, Romme och närliggande orter i Dalarna. Hitta rätt hjälp för hemstädning, flyttstädning med besiktningsgaranti eller kontorsstädning med ett snittbetyg på [BETYG] av 5.",
+    "introtext": "Letar du efter en erfaren och pålitlig städfirma i Borlänge? På Städtorget jämför du [ANTAL FÖRETAG] städfirmor som utför uppdrag i Centrum, Domnarvet, Kvarnsveden, Tjärna Ängar, Romme och närliggande orter i Dalarna. Hitta rätt hjälp för hemstädning, flyttstädning med besiktningsgaranti eller kontorsstädning med ett snittbetyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag för städtjänster i Borlänge",
       "text": "När du anlitar en städfirma för hemstädning, flyttstädning, storstädning eller fönsterputs i din bostad i Borlänge har du rätt till 50 % RUT-avdrag på arbetskostnaden. Avdraget dras direkt på fakturan upp till 75 000 kr per person och år. Gäller ej kontorsstädning, byggstädning eller trappstädning."
@@ -414,7 +414,7 @@
   "falun": {
     "title": "Städfirmor i Falun – Jämför lokala städbolag med omdömen",
     "description": "Söker du städfirma i Falun? Jämför [ANTAL FÖRETAG] granskade städbolag från Elsborg till Slätta med snittbetyg [BETYG] av 5. Hemstäd, flyttstäd och RUT-rabatt.",
-    "introtext": "Hitta rätt städfirma i Falun. Vi listar [ANTAL FÖRETAG] kontrollerade städföretag verksamma i Centrum, Slätta, Kvarnberget, Hälsingberg, Grycksbo och kringliggande delar av Falu kommun. Vare sig du bor i en villa eller lägenhet kan du snabbt jämföra priser, tjänster och omdömen för professionell hemstädning och flyttstädning (snittbetyg [BETYG] av 5).",
+    "introtext": "Hitta rätt städfirma i Falun. Vi listar [ANTAL FÖRETAG] städfirmor verksamma i Centrum, Slätta, Kvarnberget, Hälsingberg, Grycksbo och kringliggande delar av Falu kommun. Vare sig du bor i en villa eller lägenhet kan du snabbt jämföra priser, tjänster och omdömen för professionell hemstädning och flyttstädning (snittbetyg [BETYG] av 5).",
     "faktaruta": {
       "title": "RUT-avdrag vid städning i Falun",
       "text": "Privatpersoner som anlitar städfirma för hemstädning, flyttstädning eller fönsterputs i Falun får 50 % skattereduktion via RUT-avdraget direkt på fakturan (max 75 000 kr per person och år). RUT gäller inte för företagsstäd eller byggstädning."
@@ -433,7 +433,7 @@
   "trollhattan": {
     "title": "Städfirmor i Trollhättan – Jämför granskade städföretag",
     "description": "Jämför städfirma i Trollhättan. Se [ANTAL FÖRETAG] lokala städbolag i Trestad med snittbetyg [BETYG] av 5. Hemstädning, flyttstäd och RUT-avdrag direkt på fakturan.",
-    "introtext": "Söker du en pålitlig städfirma i Trollhättan? På Städtorget jämför du [ANTAL FÖRETAG] granskade städbolag med lokal förankring i Trollhättan, Stavre, Hjortmossen, Dannebacken och Trestadsområdet. Hitta professionell hemstädning, flyttstädning med godkänd besiktningsgaranti eller företagsstädning med ett snittbetyg på [BETYG] av 5.",
+    "introtext": "Söker du en pålitlig städfirma i Trollhättan? På Städtorget jämför du [ANTAL FÖRETAG] städfirmor med lokal förankring i Trollhättan, Stavre, Hjortmossen, Dannebacken och Trestadsområdet. Hitta professionell hemstädning, flyttstädning med godkänd besiktningsgaranti eller företagsstädning med ett snittbetyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag för städning i Trollhättan",
       "text": "RUT-avdraget ger dig 50 % avdrag på arbetskostnaden för hemstäd, flyttstäd och fönsterputs i din bostad i Trollhättan upp till 75 000 kr per vuxen och år. Företagsstädning och byggstädning omfattas ej."
@@ -452,7 +452,7 @@
   "skovde": {
     "title": "Städfirmor i Skövde – Jämför lokala städbolag med omdömen",
     "description": "Hitta städfirma i Skövde. Jämför [ANTAL FÖRETAG] granskade städbolag från Norrmalm till Södra Ryd med snittbetyg [BETYG] av 5. Boka städhjälp med RUT-avdrag.",
-    "introtext": "Behöver du städhjälp i Skövde? På Städtorget jämför du [ANTAL FÖRETAG] granskade städföretag verksamma i Centrum, Norrmalm, Hentorp, Södra Ryd och övriga Skaraborg. Välj bland kontrollerade företag för återkommande hemstädning med samma städare, komplett flyttstädning eller kontorsvård med ett snittbetyg på [BETYG] av 5.",
+    "introtext": "Behöver du städhjälp i Skövde? På Städtorget jämför du [ANTAL FÖRETAG] städfirmor verksamma i Centrum, Norrmalm, Hentorp, Södra Ryd och övriga Skaraborg. Jämför firmor för återkommande hemstädning med samma städare, komplett flyttstädning eller kontorsvård med ett snittbetyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag för städtjänster i Skövde",
       "text": "Vid köp av hemstädning, flyttstädning eller fönsterputs i Skövde har du rätt till 50 % RUT-avdrag på arbetskostnaden. Avdraget administreras av städfirman direkt på fakturan."
@@ -471,7 +471,7 @@
   "kalmar": {
     "title": "Städfirmor i Kalmar – Jämför lokala städföretag med omdömen",
     "description": "Söker du städfirma i Kalmar? Jämför [ANTAL FÖRETAG] granskade städfirmor från Kvarnholmen till Berga med snittbetyg [BETYG] av 5. Hemstäd, flyttstäd och RUT-rabatt.",
-    "introtext": "Hitta en pålitlig städfirma i Kalmar. Vi jämför [ANTAL FÖRETAG] kontrollerade städföretag med verksamhet i Kvarnholmen, Berga, Lindsdal, Smedby och på Öland. Hitta städhjälp med personlig service, schyssta villkor och garanti vid flyttstädning med ett genomsnittligt betyg på [BETYG] av 5.",
+    "introtext": "Hitta en pålitlig städfirma i Kalmar. Vi jämför [ANTAL FÖRETAG] städfirmor med verksamhet i Kvarnholmen, Berga, Lindsdal, Smedby och på Öland. Hitta städhjälp med personlig service, schyssta villkor och garanti vid flyttstädning med ett genomsnittligt betyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag vid städning i Kalmar",
       "text": "RUT-avdraget ger privatpersoner 50 % skattereduktion på arbetskostnaden för hushållsnära städtjänster i Kalmar upp till 75 000 kr per person och år."
@@ -490,7 +490,7 @@
   "kristianstad": {
     "title": "Städfirmor i Kristianstad – Jämför lokala städbolag",
     "description": "Hitta städfirma i Kristianstad. Jämför [ANTAL FÖRETAG] granskade städföretag från Centrum till Åhus med snittbetyg [BETYG] av 5. Boka städhjälp med RUT-avdrag.",
-    "introtext": "Letar du efter en trygg städfirma i Kristianstad? På Städtorget jämför du [ANTAL FÖRETAG] granskade städföretag som utför uppdrag i Kristianstad, Åhus, Vä, Hammar och närliggande orter i nordöstra Skåne. Hitta rätt aktör för hemstädning, flyttstädning med besiktningsgaranti eller fönsterputs med ett snittbetyg på [BETYG] av 5.",
+    "introtext": "Letar du efter en trygg städfirma i Kristianstad? På Städtorget jämför du [ANTAL FÖRETAG] städfirmor som utför uppdrag i Kristianstad, Åhus, Vä, Hammar och närliggande orter i nordöstra Skåne. Hitta rätt aktör för hemstädning, flyttstädning med besiktningsgaranti eller fönsterputs med ett snittbetyg på [BETYG] av 5.",
     "faktaruta": {
       "title": "RUT-avdrag för städtjänster i Kristianstad",
       "text": "RUT-avdraget ger dig 50 % skattereduktion på arbetskostnaden för hemstäd, flyttstäd, storstäd och fönsterputs i din bostad i Kristianstads kommun upp till 75 000 kr per person och år."
