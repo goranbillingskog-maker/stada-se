@@ -696,15 +696,42 @@ a.tile:hover .tile-sub {
   }
 
   .city-hero-section {
-    padding-bottom: 20px;
+    padding-top: 4px;
+    padding-bottom: 16px;
+  }
+
+  .city-hero-section .h1-city {
+    font-size: 36px;
+    margin-bottom: 10px !important;
+  }
+
+  .city-hero-section .lead {
+    font-size: 15.5px;
+    line-height: 1.45;
   }
 
   .city-filter-section {
-    padding-bottom: 18px;
+    padding-bottom: 14px;
+  }
+
+  .city-filter-section .h2-filter {
+    font-size: 21px;
+    margin-bottom: 10px !important;
+  }
+
+  .city-filter-section .filter-pills {
+    gap: 6px;
+  }
+
+  .city-filter-section .filter-pill {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 13.5px;
+    gap: 6px;
   }
 
   .city-hero {
-    gap: 14px;
+    gap: 12px;
   }
 
   .city-stats {
@@ -714,14 +741,14 @@ a.tile:hover .tile-sub {
 
   .stat-tile {
     min-height: 0;
-    max-height: 72px;
-    padding: 9px 10px;
+    max-height: 64px;
+    padding: 8px 10px;
     border-radius: var(--r-tile);
     gap: 2px;
   }
 
   .stat-tile-label {
-    font-size: 11.5px;
+    font-size: 11px;
     line-height: 1.15;
   }
 
