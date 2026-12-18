@@ -194,35 +194,35 @@ export default async function CityPage({ params }) {
       {faqJsonLd && <JsonLd data={faqJsonLd} />}
 
       {/* 1. BRÖDSMULA & HERO */}
-      <section className="container" style={{ paddingTop: "8px", paddingBottom: "72px" }}>
+      <section className="container city-hero-section">
         <Breadcrumbs items={breadcrumbItems} />
 
         <div className="city-hero">
           <div>
-            <h1 className="h1-city" style={{ marginBottom: "24px" }}>
+            <h1 className="h1-city" style={{ marginBottom: "16px" }}>
               Städfirmor {prep} {cityInfo.name}
             </h1>
-            <p className="lead" style={{ margin: 0, maxWidth: "52ch" }}>
+            <p className="lead" style={{ margin: 0, maxWidth: "60ch" }}>
               {liveIntroText}
             </p>
           </div>
 
           <div className="city-stats">
             <div className="stat-tile" style={{ background: "var(--sun)" }}>
-              <span className="stat-tile-label">Städfirmor</span>
               <span className="stat-tile-num">{companies.length}</span>
+              <span className="stat-tile-label">Städfirmor</span>
             </div>
 
             {avg ? (
               <div className="stat-tile" style={{ background: "var(--mint)" }}>
-                <span className="stat-tile-label">Snittbetyg på Google</span>
                 <span className="stat-tile-num">{avg}</span>
+                <span className="stat-tile-label">Snittbetyg på Google</span>
               </div>
             ) : null}
 
             <div className="stat-tile" style={{ background: "var(--water)" }}>
-              <span className="stat-tile-label">Med RUT-avdrag</span>
               <span className="stat-tile-num">{withRut}</span>
+              <span className="stat-tile-label">Med RUT-avdrag</span>
             </div>
           </div>
         </div>
@@ -230,8 +230,8 @@ export default async function CityPage({ params }) {
 
       {/* 2. TJÄNSTEFILTER */}
       {serviceChips.length > 0 && (
-        <section className="container" style={{ paddingBottom: "48px" }}>
-          <h2 className="h2-filter" style={{ marginBottom: "20px" }}>
+        <section className="container city-filter-section">
+          <h2 className="h2-filter" style={{ marginBottom: "14px" }}>
             Vad behöver du städat {prep} {cityInfo.name}?
           </h2>
           <div className="filter-pills">
