@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Breadcrumbs from "../../components/Breadcrumbs.jsx";
 
 export const metadata = {
@@ -18,14 +19,24 @@ export default function OmOssPage() {
           </h1>
           <div className="article-body">
             <p>
-              Städtorget är en oberoende katalog över städfirmor i 45 städer och områden runt
-              om i Sverige. Vårt mål är enkelt: att göra det lätt att hitta en seriös
-              städfirma där du bor – utan formulär, mellanhänder eller dolda avgifter.
+              Städtorget är en oberoende katalog över städfirmor i 45 städer och områden i
+              Sverige. Här jämför du firmor, ser deras Google-betyg och kontaktar dem
+              direkt – utan formulär, mellanhänder eller avgifter.
             </p>
+
+            <h2>Vem står bakom Städtorget?</h2>
             <p>
-              För varje företag samlar vi uppgifter från offentliga källor, företagens
-              egna webbplatser och Google: tjänster, omdömen, organisationsnummer,
-              RUT-avdrag och kontaktuppgifter. Du kontaktar alltid städfirman direkt.
+              Städtorget drivs av Goran [EFTERNAMN] genom [BOLAGSNAMN] (org.nr
+              [ORG-NUMMER]) i Stockholm. Jag startade sajten för att det är svårt att få
+              en samlad bild av vilka städfirmor som finns där man bor, och vad de
+              faktiskt erbjuder.
+            </p>
+
+            <h2>Hur listorna fungerar</h2>
+            <p>
+              Ingen firma betalar för att synas eller för sin placering. Läs mer om var
+              uppgifterna kommer ifrån och hur vi sorterar på sidan{" "}
+              <Link href="/sa-fungerar-stadtorget/">Så fungerar Städtorget</Link>.
             </p>
 
             <h2>Hur aktuella är uppgifterna?</h2>
@@ -39,9 +50,10 @@ export default function OmOssPage() {
 
             <h2>För städfirmor</h2>
             <p style={{ marginBottom: 0 }}>
-              Är du städfirma och vill synas bättre på Städtorget? Vi arbetar med utökade
-              företagsprofiler. Kontakta oss på{" "}
-              <a href="mailto:info@stadtorget.se">info@stadtorget.se</a>.
+              Driver du en städfirma? Du kan uppdatera din profil gratis med priser,
+              tjänster och områden. Mejla{" "}
+              <a href="mailto:info@stadtorget.se">info@stadtorget.se</a>{" "}
+              med företagets namn och organisationsnummer.
             </p>
           </div>
         </article>
