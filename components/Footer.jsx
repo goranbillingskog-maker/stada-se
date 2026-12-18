@@ -42,6 +42,18 @@ export default function Footer() {
               Sveriges katalog över städfirmor. Vi samlar omdömen, tjänster och
               kontaktuppgifter så att du hittar rätt städhjälp där du bor.
             </p>
+            <div
+              style={{
+                marginTop: "20px",
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "18px",
+                fontSize: "15px",
+              }}
+            >
+              <Link href="/om-oss/">Om oss</Link>
+              <Link href="/sa-fungerar-stadtorget/">Så fungerar Städtorget</Link>
+            </div>
           </div>
 
           <div>

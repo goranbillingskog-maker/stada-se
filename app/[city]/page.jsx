@@ -256,7 +256,13 @@ export default async function CityPage({ params }) {
       {/* 3. FIRMALISTAN + EV. INNEHÅLLSBLOCK */}
       <section className="container" style={{ paddingBottom: "104px" }}>
         <p style={{ margin: "0 0 16px", fontSize: "15px", color: "var(--text-2)" }}>
-          Listan sorteras efter Google-betyg.
+          Listan sorteras efter Google-betyg.{" "}
+          <Link
+            href="/sa-fungerar-stadtorget/"
+            style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: "3px" }}
+          >
+            Hur sorterar vi?
+          </Link>
         </p>
 
         <div className="firm-grid">

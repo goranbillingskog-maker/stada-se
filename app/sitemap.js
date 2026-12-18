@@ -7,6 +7,7 @@ export default function sitemap() {
   const entries = [
     { url: `${SITE_URL}/`, lastModified: now, priority: 1 },
     { url: `${SITE_URL}/om-oss/`, lastModified: now, priority: 0.3 },
+    { url: `${SITE_URL}/sa-fungerar-stadtorget/`, lastModified: now, priority: 0.4 },
     { url: `${SITE_URL}/blogg/`, lastModified: now, priority: 0.6 },
   ];
   for (const article of ARTICLES) {
