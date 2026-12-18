@@ -1558,5 +1558,14 @@
   },
   "vaxjo/vaxjo-stadmiljo": {
     "logo": "/images/companies/vaxjo-vaxjo-stadmiljo-logo.png"
+  },
+  "solna/spick": {
+    "logo": "/images/companies/stockholm-spick-logo.png"
+  },
+  "lund/spick": {
+    "logo": "/images/companies/stockholm-spick-logo.png"
+  },
+  "boras/spick": {
+    "logo": "/images/companies/stockholm-spick-logo.png"
   }
 }
