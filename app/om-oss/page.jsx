@@ -26,10 +26,13 @@ export default function OmOssPage() {
 
             <h2>Vem står bakom Städtorget?</h2>
             <p>
-              Städtorget drivs av Goran Billingskog genom Gorito AB (org.nr
-              559333-0227) i Stockholm. Jag startade sajten för att det är svårt att få
-              en samlad bild av vilka städfirmor som finns där man bor, och vad de
-              faktiskt erbjuder.
+              Städtorget drivs av{" "}
+              <a href="https://billingskog.com" target="_blank" rel="noopener">
+                Goran Billingskog
+              </a>{" "}
+              genom Gorito AB (org.nr 559333-0227) i Stockholm. Jag startade sajten för
+              att det är svårt att få en samlad bild av vilka städfirmor som finns där
+              man bor, och vad de faktiskt erbjuder.
             </p>
 
             <h2>Hur listorna fungerar</h2>
