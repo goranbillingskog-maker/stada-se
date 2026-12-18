@@ -14,12 +14,17 @@ import RatingBadge from "../components/RatingBadge.jsx";
 import FilterPill from "../components/FilterPill.jsx";
 import Accordion from "../components/Accordion.jsx";
 
-export const metadata = {
-  title: "Hitta städfirma i din stad – jämför 600+ städfirmor | Städtorget",
-  description:
-    "Jämför städfirmor i 45 städer och områden i Sverige. Se Google-omdömen, tjänster, priser och RUT-avdrag. Hitta rätt städhjälp – hemstädning, flyttstädning och kontorsstädning.",
-  alternates: { canonical: "/" },
-};
+export function generateMetadata() {
+  const count = getAllCompanies().length;
+  return {
+    title: {
+      absolute: `Hitta städfirma i din stad – jämför ${count} städfirmor | Städtorget`,
+    },
+    description:
+      "Jämför städfirmor i 45 städer och områden i Sverige. Se Google-omdömen, tjänster, priser och RUT-avdrag. Hitta rätt städhjälp – hemstädning, flyttstädning och kontorsstädning.",
+    alternates: { canonical: "/" },
+  };
+}
 
 const FAQ = [
   {
