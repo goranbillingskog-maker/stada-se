@@ -23226,11 +23226,12 @@
     "place_id": "",
     "data_confidence": "High",
     "sources": "https://spick.se/ | https://spick.se/kundvillkor | https://spick.se/press | Bolagsverket (org.nr 559402-4522) | Trustpilot | Direktuppgift från företaget | Google Maps",
-    "last_verified": "2026-12-19",
+    "last_verified": "2026-12-29",
     "has_own_website": "Ja",
     "website_opportunity": "Nej",
     "website_type": "Digital plattform / app",
-    "website_notes": ""
+    "website_notes": "",
+    "garanti": true
   },
   {
     "company_name": "Haynes Cleaning AB",
@@ -23346,11 +23347,12 @@
     "place_id": "",
     "data_confidence": "High",
     "sources": "https://spick.se/hemstadning-solna | https://spick.se/ | https://spick.se/kundvillkor | https://spick.se/press | Bolagsverket (org.nr 559402-4522) | Trustpilot | Direktuppgift från företaget | Google Maps",
-    "last_verified": "2026-12-19",
+    "last_verified": "2026-12-29",
     "has_own_website": "Ja",
     "website_opportunity": "Nej",
     "website_type": "Digital plattform / app",
-    "website_notes": ""
+    "website_notes": "",
+    "garanti": true
   },
   {
     "company_name": "Spick",
@@ -23387,11 +23389,12 @@
     "place_id": "",
     "data_confidence": "High",
     "sources": "https://spick.se/hemstadning-lund | https://spick.se/storstadning-lund | https://spick.se/ | https://spick.se/kundvillkor | https://spick.se/press | Bolagsverket (org.nr 559402-4522) | Trustpilot | Direktuppgift från företaget | Google Maps",
-    "last_verified": "2026-12-19",
+    "last_verified": "2026-12-29",
     "has_own_website": "Ja",
     "website_opportunity": "Nej",
     "website_type": "Digital plattform / app",
-    "website_notes": ""
+    "website_notes": "",
+    "garanti": true
   },
   {
     "company_name": "Spick",
@@ -23428,10 +23431,11 @@
     "place_id": "",
     "data_confidence": "High",
     "sources": "https://spick.se/flyttstadning-boras | https://spick.se/ | https://spick.se/kundvillkor | https://spick.se/press | Bolagsverket (org.nr 559402-4522) | Trustpilot | Direktuppgift från företaget | Google Maps",
-    "last_verified": "2026-12-19",
+    "last_verified": "2026-12-29",
     "has_own_website": "Ja",
     "website_opportunity": "Nej",
     "website_type": "Digital plattform / app",
-    "website_notes": ""
+    "website_notes": "",
+    "garanti": true
   }
 ]
