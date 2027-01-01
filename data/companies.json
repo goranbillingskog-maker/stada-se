@@ -18124,7 +18124,8 @@
     "data_confidence": "Granskad mot offentliga källor 2026-12-09",
     "sources": "brillex.se | vainu.com | tic.io",
     "last_verified": "2026-12-09",
-    "garanti": true
+    "garanti": true,
+    "has_own_website": "Ja"
   },
   {
     "company_name": "55Plus Tyresö",
